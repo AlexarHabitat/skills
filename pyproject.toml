@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "skill-manager"
+version = "0.1.0"
+description = "Local-first, cross-harness dynamic Agent Skills registry, router and MCP server"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = []
+
+[project.scripts]
+skillman = "skill_manager.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

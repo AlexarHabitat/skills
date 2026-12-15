@@ -1,0 +1,29 @@
+{
+  "tags": [
+    "art",
+    "visual",
+    "design",
+    "color",
+    "direction"
+  ],
+  "phases": [
+    "art-direction",
+    "planning"
+  ],
+  "triggers": "art direction, color script, mood board, visual style",
+  "compatibility": {
+    "renderer": [
+      "webgl2"
+    ],
+    "platform": [
+      "browser",
+      "douyin-minigame"
+    ],
+    "requires_dom": false,
+    "engines": [
+      "threejs"
+    ],
+    "verification": "verified"
+  },
+  "relations": {}
+}

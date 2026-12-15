@@ -1,0 +1,29 @@
+{
+  "tags": [
+    "audio",
+    "sound",
+    "webaudio",
+    "music",
+    "threejs"
+  ],
+  "phases": [
+    "gameplay",
+    "polish"
+  ],
+  "triggers": "audio, sound, music, positional audio",
+  "compatibility": {
+    "renderer": [
+      "webgl2"
+    ],
+    "platform": [
+      "browser",
+      "douyin-minigame"
+    ],
+    "requires_dom": false,
+    "engines": [
+      "threejs"
+    ],
+    "verification": "verified"
+  },
+  "relations": {}
+}

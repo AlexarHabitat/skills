@@ -1,0 +1,33 @@
+{
+  "tags": [
+    "hud",
+    "ui",
+    "layout",
+    "canvas",
+    "menu"
+  ],
+  "phases": [
+    "ui",
+    "polish"
+  ],
+  "triggers": "hud, health bar, minimap, menu, ui layout",
+  "compatibility": {
+    "renderer": [
+      "webgl2"
+    ],
+    "platform": [
+      "browser",
+      "douyin-minigame"
+    ],
+    "requires_dom": false,
+    "engines": [
+      "threejs"
+    ],
+    "verification": "verified"
+  },
+  "relations": {
+    "alternatives": [
+      "canvas-ui"
+    ]
+  }
+}

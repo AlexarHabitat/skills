@@ -1,0 +1,30 @@
+{
+  "tags": [
+    "ui",
+    "canvas",
+    "widgets",
+    "minigame",
+    "hud"
+  ],
+  "phases": [
+    "ui",
+    "polish"
+  ],
+  "triggers": "canvas ui, button, dialog, no dom",
+  "compatibility": {
+    "renderer": [
+      "webgl2",
+      "canvas2d"
+    ],
+    "platform": [
+      "browser",
+      "douyin-minigame"
+    ],
+    "requires_dom": false,
+    "engines": [
+      "threejs"
+    ],
+    "verification": "verified"
+  },
+  "relations": {}
+}

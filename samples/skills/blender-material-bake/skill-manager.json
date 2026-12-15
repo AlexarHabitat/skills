@@ -1,0 +1,25 @@
+{
+  "tags": [
+    "blender",
+    "bake",
+    "texture",
+    "pbr",
+    "material"
+  ],
+  "phases": [
+    "asset-production"
+  ],
+  "triggers": "bake, texture, pbr, ao, normal map",
+  "compatibility": {
+    "renderer": [],
+    "platform": [
+      "desktop"
+    ],
+    "requires_dom": false,
+    "engines": [
+      "blender"
+    ],
+    "verification": "verified"
+  },
+  "relations": {}
+}

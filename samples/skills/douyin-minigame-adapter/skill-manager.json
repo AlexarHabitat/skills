@@ -1,0 +1,28 @@
+{
+  "tags": [
+    "douyin",
+    "minigame",
+    "adapter",
+    "webgl2",
+    "mobile"
+  ],
+  "phases": [
+    "setup",
+    "release"
+  ],
+  "triggers": "douyin, mini game, tt API, no dom, package size",
+  "compatibility": {
+    "renderer": [
+      "webgl2"
+    ],
+    "platform": [
+      "douyin-minigame"
+    ],
+    "requires_dom": false,
+    "engines": [
+      "threejs"
+    ],
+    "verification": "verified"
+  },
+  "relations": {}
+}

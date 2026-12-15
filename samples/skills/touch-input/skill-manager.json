@@ -1,0 +1,29 @@
+{
+  "tags": [
+    "touch",
+    "input",
+    "mobile",
+    "joystick",
+    "controls"
+  ],
+  "phases": [
+    "gameplay",
+    "ui"
+  ],
+  "triggers": "touch, joystick, tap, swipe, gesture",
+  "compatibility": {
+    "renderer": [
+      "webgl2"
+    ],
+    "platform": [
+      "browser",
+      "douyin-minigame"
+    ],
+    "requires_dom": false,
+    "engines": [
+      "threejs"
+    ],
+    "verification": "verified"
+  },
+  "relations": {}
+}

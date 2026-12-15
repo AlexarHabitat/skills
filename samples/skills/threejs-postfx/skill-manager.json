@@ -1,0 +1,33 @@
+{
+  "tags": [
+    "postfx",
+    "postprocessing",
+    "threejs",
+    "bloom",
+    "rendering"
+  ],
+  "phases": [
+    "polish",
+    "render"
+  ],
+  "triggers": "postprocessing, bloom, dof, composer",
+  "compatibility": {
+    "renderer": [
+      "webgl2"
+    ],
+    "platform": [
+      "browser",
+      "douyin-minigame"
+    ],
+    "requires_dom": false,
+    "engines": [
+      "threejs"
+    ],
+    "verification": "verified"
+  },
+  "relations": {
+    "depends_on": [
+      "webgl2-shaders"
+    ]
+  }
+}

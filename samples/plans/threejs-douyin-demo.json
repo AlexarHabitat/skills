@@ -1,0 +1,9 @@
+{
+  "project": "urban-courier-demo",
+  "stages": [
+    {"id": "setup", "needs": ["抖音小游戏适配 no dom WebGL2 包体"]},
+    {"id": "render", "needs": ["Three.js PBR 材质 光照 环境贴图"]},
+    {"id": "ui", "needs": ["触控输入 虚拟摇杆 HUD 布局"]},
+    {"id": "polish", "needs": ["Three.js 性能优化 帧率 draw call"]}
+  ]
+}

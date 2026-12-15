@@ -1,0 +1,26 @@
+{
+  "tags": [
+    "blender",
+    "mesh",
+    "optimization",
+    "lod",
+    "retopology"
+  ],
+  "phases": [
+    "asset-production",
+    "optimization"
+  ],
+  "triggers": "mesh, decimate, lod, retopology, triangle budget",
+  "compatibility": {
+    "renderer": [],
+    "platform": [
+      "desktop"
+    ],
+    "requires_dom": false,
+    "engines": [
+      "blender"
+    ],
+    "verification": "verified"
+  },
+  "relations": {}
+}

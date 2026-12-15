@@ -1,0 +1,33 @@
+test_chinese_synonym_search (test_core.ImportAndSearchTests.test_chinese_synonym_search) ... ok
+test_constraint_filtering_webgpu_under_webgl2_profile (test_core.ImportAndSearchTests.test_constraint_filtering_webgpu_under_webgl2_profile) ... ok
+test_empty_result_is_legal (test_core.ImportAndSearchTests.test_empty_result_is_legal) ... ok
+test_fts_rebuild_consistency (test_core.ImportAndSearchTests.test_fts_rebuild_consistency) ... ok
+test_import_counts_and_doctor (test_core.ImportAndSearchTests.test_import_counts_and_doctor) ... ok
+test_import_idempotent (test_core.ImportAndSearchTests.test_import_idempotent) ... ok
+test_unverified_real_skill_needs_verification (test_core.ImportAndSearchTests.test_unverified_real_skill_needs_verification) ... ok
+test_chinese_expansion (test_core.ParserTests.test_chinese_expansion) ... ok
+test_estimate_tokens_deterministic (test_core.ParserTests.test_estimate_tokens_deterministic) ... ok
+test_frontmatter_folded_and_nested (test_core.ParserTests.test_frontmatter_folded_and_nested) ... ok
+test_budget_exceeded (test_core.ResolveTests.test_budget_exceeded) ... ok
+test_conflict (test_core.ResolveTests.test_conflict) ... ok
+test_cycle_and_missing_dependency (test_core.ResolveTests.test_cycle_and_missing_dependency) ... ok
+test_dependency_order (test_core.ResolveTests.test_dependency_order) ... ok
+test_incompatible (test_core.ResolveTests.test_incompatible) ... ok
+test_plan_create (test_core.ResolveTests.test_plan_create) ... ok
+test_load_records_activation (test_core.SecurityAndLifecycleTests.test_load_records_activation) ... ok
+test_quarantine_high_risk_script (test_core.SecurityAndLifecycleTests.test_quarantine_high_risk_script) ... ok
+test_reference_traversal_blocked (test_core.SecurityAndLifecycleTests.test_reference_traversal_blocked) ... ok
+test_same_name_different_source_collision (test_core.SecurityAndLifecycleTests.test_same_name_different_source_collision) ... ok
+test_update_rollback_and_hash (test_core.SecurityAndLifecycleTests.test_update_rollback_and_hash) ... ok
+test_adapter_snippets (test_mcp_cli.CliAndAdapterTests.test_adapter_snippets) ... ok
+test_cli_conflict_nonzero_and_error_code (test_mcp_cli.CliAndAdapterTests.test_cli_conflict_nonzero_and_error_code) ... ok
+test_cli_search_show_doctor (test_mcp_cli.CliAndAdapterTests.test_cli_search_show_doctor) ... ok
+test_01_handshake_and_tools (test_mcp_cli.McpStdioTests.test_01_handshake_and_tools) ... ok
+test_02_search_load_references_report (test_mcp_cli.McpStdioTests.test_02_search_load_references_report) ... ok
+test_03_unknown_tool_and_empty_search (test_mcp_cli.McpStdioTests.test_03_unknown_tool_and_empty_search) ... ok
+test_04_logs_and_db_side_effects (test_mcp_cli.McpStdioTests.test_04_logs_and_db_side_effects) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 8.750s
+
+OK

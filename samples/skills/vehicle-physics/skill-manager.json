@@ -1,0 +1,27 @@
+{
+  "tags": [
+    "vehicle",
+    "physics",
+    "car",
+    "threejs",
+    "gameplay"
+  ],
+  "phases": [
+    "gameplay"
+  ],
+  "triggers": "vehicle, suspension, steering, drift, wheel",
+  "compatibility": {
+    "renderer": [
+      "webgl2"
+    ],
+    "platform": [
+      "browser"
+    ],
+    "requires_dom": false,
+    "engines": [
+      "threejs"
+    ],
+    "verification": "verified"
+  },
+  "relations": {}
+}

@@ -1,0 +1,28 @@
+{
+  "tags": [
+    "webgpu",
+    "compute",
+    "particle",
+    "shader",
+    "rendering"
+  ],
+  "phases": [
+    "render",
+    "polish"
+  ],
+  "triggers": "webgpu, compute shader, particle, wgsl",
+  "compatibility": {
+    "renderer": [
+      "webgpu"
+    ],
+    "platform": [
+      "browser"
+    ],
+    "requires_dom": true,
+    "engines": [
+      "threejs"
+    ],
+    "verification": "verified"
+  },
+  "relations": {}
+}

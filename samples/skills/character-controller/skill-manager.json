@@ -1,0 +1,27 @@
+{
+  "tags": [
+    "character",
+    "controller",
+    "physics",
+    "threejs",
+    "gameplay"
+  ],
+  "phases": [
+    "gameplay"
+  ],
+  "triggers": "character controller, movement, jump, state machine",
+  "compatibility": {
+    "renderer": [
+      "webgl2"
+    ],
+    "platform": [
+      "browser"
+    ],
+    "requires_dom": false,
+    "engines": [
+      "threejs"
+    ],
+    "verification": "verified"
+  },
+  "relations": {}
+}

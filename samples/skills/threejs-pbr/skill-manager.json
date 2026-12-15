@@ -1,0 +1,35 @@
+{
+  "tags": [
+    "threejs",
+    "webgl2",
+    "pbr",
+    "lighting",
+    "material",
+    "rendering"
+  ],
+  "phases": [
+    "render",
+    "rendering",
+    "polish"
+  ],
+  "triggers": "pbr, lighting, materials, environment map, tone mapping",
+  "compatibility": {
+    "renderer": [
+      "webgl2"
+    ],
+    "platform": [
+      "browser",
+      "douyin-minigame"
+    ],
+    "requires_dom": false,
+    "engines": [
+      "threejs"
+    ],
+    "verification": "verified"
+  },
+  "relations": {
+    "alternatives": [
+      "legacy-phong-lighting"
+    ]
+  }
+}

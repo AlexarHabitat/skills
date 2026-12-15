@@ -1,0 +1,25 @@
+{
+  "tags": [
+    "cocos-creator",
+    "ui",
+    "prefab",
+    "widget",
+    "minigame"
+  ],
+  "phases": [
+    "ui"
+  ],
+  "triggers": "cocos creator, prefab, widget, safe area",
+  "compatibility": {
+    "renderer": [],
+    "platform": [
+      "browser"
+    ],
+    "requires_dom": true,
+    "engines": [
+      "cocos-creator"
+    ],
+    "verification": "verified"
+  },
+  "relations": {}
+}

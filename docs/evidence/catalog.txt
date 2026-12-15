@@ -1,0 +1,28 @@
+SKILL MANAGER CATALOG EVIDENCE (generated from data/skillman-home)
+schema_version: 1
+total skills: 251 total versions: 251
+
+per namespace:
+  arjun988-blender   95
+  cloudai-threejs    13
+  el4cteo-blender    32
+  gamedev            18
+  gamedev-awesome    83
+  majid-threejs-game 10
+
+sources:
+  arjun988-blender   type=git license=MIT revision=7b6c2b12b00c url=https://github.com/arjun988/blender-skills
+  cloudai-threejs    type=git license=MIT revision=0e181866f095 url=https://github.com/CloudAI-X/threejs-skills
+  el4cteo-blender    type=git license=MIT revision=ab56338e2c78 url=https://github.com/EL4CTEO/blender-skills
+  gamedev            type=local license=MIT revision=local url=D:\skills\samples\skills
+  gamedev-awesome    type=git license=Apache-2.0 revision=b673603e9cbb url=https://github.com/gamedev-skills/awesome-gamedev-agent-skills
+  majid-threejs-game type=git license=MIT revision=def2d5b2525b url=https://github.com/majidmanzarpour/threejs-game-skills
+
+statuses:
+  imported: 251
+
+profiles:
+  blender-assets: {"engine": "blender"} budget=12000
+  cocos-creator: {"engine": "cocos-creator"} budget=10000
+  threejs-browser: {"engine": "threejs", "renderer": "webgl2", "platform": "browser"} budget=12000
+  threejs-douyin: {"engine": "threejs", "renderer": "webgl2", "platform": "douyin-minigame", "requires_dom": false} budget=8000

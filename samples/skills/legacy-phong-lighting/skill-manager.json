@@ -1,0 +1,31 @@
+{
+  "tags": [
+    "legacy",
+    "lighting",
+    "phong",
+    "threejs",
+    "webgl2"
+  ],
+  "phases": [
+    "render"
+  ],
+  "triggers": "phong, blinn, legacy lighting",
+  "compatibility": {
+    "renderer": [
+      "webgl2"
+    ],
+    "platform": [
+      "browser"
+    ],
+    "requires_dom": false,
+    "engines": [
+      "threejs"
+    ],
+    "verification": "verified"
+  },
+  "relations": {
+    "conflicts_with": [
+      "threejs-pbr"
+    ]
+  }
+}

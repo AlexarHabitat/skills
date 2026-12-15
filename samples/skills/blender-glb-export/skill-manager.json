@@ -1,0 +1,30 @@
+{
+  "tags": [
+    "blender",
+    "export",
+    "glb",
+    "gltf",
+    "asset"
+  ],
+  "phases": [
+    "asset-production",
+    "release"
+  ],
+  "triggers": "glb export, gltf, apply transform, pack textures",
+  "compatibility": {
+    "renderer": [],
+    "platform": [
+      "desktop"
+    ],
+    "requires_dom": false,
+    "engines": [
+      "blender"
+    ],
+    "verification": "verified"
+  },
+  "relations": {
+    "depends_on": [
+      "blender-material-bake"
+    ]
+  }
+}

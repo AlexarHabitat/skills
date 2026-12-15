@@ -1,0 +1,30 @@
+{
+  "tags": [
+    "performance",
+    "optimization",
+    "threejs",
+    "webgl2",
+    "profiling"
+  ],
+  "phases": [
+    "optimization",
+    "polish",
+    "release"
+  ],
+  "triggers": "performance, fps, draw calls, instancing, memory",
+  "compatibility": {
+    "renderer": [
+      "webgl2"
+    ],
+    "platform": [
+      "browser",
+      "douyin-minigame"
+    ],
+    "requires_dom": false,
+    "engines": [
+      "threejs"
+    ],
+    "verification": "verified"
+  },
+  "relations": {}
+}

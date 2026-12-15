@@ -1,0 +1,23 @@
+{
+  "total": 62,
+  "passed": 62,
+  "recall_at_5": 1.0,
+  "forbidden_hits": [],
+  "deterministic": true,
+  "latency_ms": {
+    "p50": 6.76,
+    "p95": 17.31,
+    "mean": 9.26,
+    "max": 75.68
+  },
+  "failures": [],
+  "tasks_file": "D:\\skills\\evals\\benchmark_tasks.jsonl",
+  "scale": {
+    "n": 1000,
+    "queries": 40,
+    "p50_ms": 17.97,
+    "p95_ms": 139.44,
+    "mean_ms": 37.1,
+    "max_ms": 141.51
+  }
+}
