@@ -695,9 +695,9 @@ SOURCES = [
     {
         "namespace": "local", "repo": None, "dir": None, "local_path": ".opencode/skills",
         "license": "MIT", "stars": None, "installs_ref": None, "base_score": 88,
-        "note": "本仓库技能（.opencode/skills）：FairyGUI UI Design，从 p_one_more_pack 项目拆分而来（含 references 与 XML 生成/校验脚本）。",
+        "note": "本仓库技能（.opencode/skills）：FairyGUI UI Design，从 p_one_more_pack 项目同步（含 references、Window 弹窗/列表推理/设计图定位参考、design_locator 与 XML 生成/校验脚本）。",
         "default_dirs": ["fairygui", "canvas-dom-ui", "ui-animation"],
-        "skills": {"fgui-ui-design": {"score": 88, "kw": ["FairyGUI UI Design", "FGUI 包搭建", "设计图还原", "控制器/Gear", "组件 XML", "列表", "发布", "UI 动画"]}},
+        "skills": {"fgui-ui-design": {"score": 88, "kw": ["FairyGUI UI Design", "FGUI 包搭建", "设计图还原", "设计图元素定位", "design_locator", "控制器/Gear", "组件 XML", "GList 列表", "列表推理", "Window 弹窗", "窗口系统", "SVN 素材同步", "发布", "UI 动画"]}},
     },
 ]
 

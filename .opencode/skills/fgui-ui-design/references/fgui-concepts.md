@@ -80,6 +80,30 @@ ui://<package-id(8)><item-id(5)>      e.g. ui://y7zuv8qoi0008
 | `opaque="false"` | modal/popup views should let the page show behind |
 | `extention="Button"` | **FGUI's spelling**; required for button behavior |
 | `mask="childName"` | clip to a named graph (e.g. card icon) |
+| `designImage="ui://..."` | **required** editor-only design reference image; never published. Every component must set it. |
+| `designImageOffsetX/Y` | design image top-left in component-local coordinates; omit when 0. Non-full-screen components reverse-place the design (offset = local_center − design_center). |
+| `designImageAlpha` | editor overlay opacity 0–100 (new placements: 40; existing hand-tuned pages keep 12–66). |
+| `designImageLayer` | `1` = design drawn above content, omit/`0` = below content. |
+
+### Design image (editor-only reference)
+
+The design image is the full 750×1334 design screenshot shown behind/over the
+component while editing. It is **not** UI artwork and is excluded from publish
+(only `designImage` references it). Put it in every component:
+
+- full-screen page/shell: design at `(0, 0)`, e.g.
+  `<component size="750,1334" ... designImage="ui://...i001i" designImageAlpha="40" designImageLayer="1">`;
+- non-full-screen component: identify where its content sits in the design
+  screenshot (background subtraction `block`, exact-asset `template`, or
+  palette/HSV `panel`) and shift the design so that region aligns:
+  `designImageOffsetX = local_center_x - design_center_x`,
+  `designImageOffsetY = local_center_y - design_center_y`. A child with no
+  independent footprint derives `origin = parent_origin + local_xy`.
+  Do not hand-measure offsets; `tools/fgui_cards/design_locator.py` computes
+  them from anchors. See `references/design-image-locating.md`.
+- After XML edits, sync `UIProject/.objs/metas/<packageId>/<componentId>.info`
+  (`{"designImages": ["ui://..."]}`); the editor also uses it for the design
+  image panel.
 
 ### Display objects
 
@@ -167,6 +191,22 @@ local state controller is already using the component attribute.
   the runtime applies the value. Use per-instance instances if the mockup must
   show different knob positions.
 
+### Window content components (no `extention="Window"`)
+
+The editor has no Window extension: **Window = exported content component +
+runtime `fgui.Window`**. Conventions (full details in `window-system.md`):
+
+- Content component size = window size, no pivot, **no full-screen mask**.
+- Direct child `frame` (usually `extention="Label"`), containing direct
+  children `title` (Label title), `closeButton` (Button), `dragArea` (blank
+  Graph, touchable), `contentArea` (blank Graph, only for `ShowModalWait`).
+- Runtime: `win.contentPane = UIPackage.createObject(pkg, comp).asCom;
+  win.modal = true; win.centerOn(GRoot.inst); win.show();`
+- `closeButton` click → `hide()`; `dragArea` → window drag;
+  `GRoot`'s modal layer draws the dim color (`UIConfig.modalLayerColor`).
+- Lifecycle: `onInit` → `doShowAnimation` → `onShown`; `doHideAnimation` →
+  `hideImmediately()` → `onHide`. Never call `onHide()` manually.
+
 ## 4. Controllers and gears (the state machine)
 
 A controller is a named list of pages. Page records are `id,name` pairs:
@@ -237,6 +277,10 @@ standard for the 750×1334 → 750×1672 adaptation.
 
 ## 6. Lists
 
+> Decision framework, viewport math, generic-item vs variant design, runtime
+> expansion and the checklist live in `list-reasoning.md`. The notes below
+> are the XML-level summary.
+
 ```xml
 <list id="n11" name="inventory" xy="30,1005" size="690,120"
       defaultItem="ui://y7zuv8qoc0008" overflow="visible"
@@ -247,15 +291,41 @@ standard for the 750×1334 → 750×1672 adaptation.
 ```
 
 - `defaultItem` is a component URL (`ui://`), never a file path.
-- Layouts: omitted/single column, `flow_hz` (grid), `flow_vt`, `pagination`.
+- Layout values: omitted = **single column**, `row` = **single row**,
+  `flow_hz` = horizontal flow/grid, `flow_vt` = vertical flow, `pagination`.
+- Horizontal single-row row (tabs/filters that can grow):
+  `layout="row" overflow="scroll" scroll="horizontal" scrollBarFlags="0"`,
+  with a viewport sized for today's items and extra items overflowing
+  horizontally. `overflow="scroll"` alone defaults to vertical scroll.
+  Keep `scrollBarFlags="0"` to hide the bar; use `colGap` for item spacing,
+  or a negative value to overlap.
+- Generic item: name the label loader `icon` and text `title`; set them via
+  `<item icon="ui://..." selectedIcon="ui://..." title="..."/>`. Do not put
+  `gearIcon` on the `icon` loader when using per-item `icon`/`selectedIcon`
+  (gearIcon would overwrite the item URL on state changes). Background
+  `gearIcon` on the item's `button` controller is fine.
 - `overflow`: `visible`, `hidden`, `scroll`; scroll panes add
   `scrollBarFlags`/`scrollBar` and allow `scrollPane` APIs at runtime.
-- Items are empty `<item/>` in the design; the editor instantiates
-  `defaultItem`. For different item visuals use `itemProvider` at runtime.
-- A list whose item is a `Radio` button can act as a radio group
-  (`selectionMode="single"` + selection controller).
+- `selectionMode="single"` + `selectionController="filter"` (or `faction`)
+  links the list selection to a controller. The selected item must be a
+  `Button`; the list sets `GButton.selected`, which drives the item's
+  `button` controller (down page) and any `gearDisplay`/`gearIcon`/
+  `selectedIcon` inside it. Set the initial selection from code
+  (`list.selectedIndex = 0`) or with an item `controllers="button,1"`
+  override for the design preview.
+- Items can be mixed resources:
+  `<item url="ui://...c0011" icon="ui://..." controllers="button,1"/>`.
+  `url` picks the item component, `icon` sets its `icon` child, `title` its
+  `title` child, and `controllers` overrides controller pages. This is how
+  faction tabs can share one generic item (icon/selectedIcon per item) or use
+  one component variant per faction without duplicating the list.
 - Use a `Button` item when the row needs a pressed/selected state; otherwise a
-  plain component is enough.
+  plain component (e.g. `MemberChip` Label items in `BondItem.memberList`) is
+  enough. `<item title="刘备"/>` sets the item's `title` text; at runtime
+  `item.text`/`item.title` updates it in `itemRenderer`.
+- Lists can be nested: `BondItem` is an item of `PageBond.bondList`, and its
+  member chips are a horizontal `memberList` inside it. Prefer a nested list
+  over fixed `member0/1/2` children whenever the inner count can vary.
 
 ## 7. Buttons: patterns used here
 
@@ -264,10 +334,15 @@ standard for the 750×1334 → 750×1672 adaptation.
    a single `anniu` active indicator with `gearXY`.
 2. **Icon plaque** — `IconPlaque` is a Button with a plaque image and an `icon`
    loader; instances supply `sz/ph/sbl`.
-3. **Stateful filter/faction tab** — `FactionTab`/`FilterBtn` are Buttons with
-   two controllers: `button` for press feedback and `state` for
-   selected/unselected art. The instance sets `controller="state,0|1"`;
-   a separate `filter`/`faction` controller is the runtime selection source.
+3. **Filter/faction list item** — a `Radio` Button with the `button`
+   controller; the background `loader`/label uses `gearIcon` on pages `1,3`
+   (selected/down) so the list's `selected` state drives the selected art.
+   Put these items in a horizontal `<list layout="row" overflow="scroll"
+   scroll="horizontal">` with `selectionMode="single"` and
+   `selectionController="filter"`/`faction`; add items via `numItems` +
+   `itemRenderer`, `<item icon=.../>`, or mixed `<item url=.../>` resources.
+   This is the preferred shape for rows that will grow; avoid fixed
+   standalone button instances for faction/filter rows.
 4. **Popup action** — `PrimaryBtn` is a Button with a `title` child; instances
    set `title` and optionally `gearText` for a "copied" state.
 5. **Close/utility** — `CloseBtn`/`IconBtn` are Buttons with a transparent hit
@@ -280,8 +355,10 @@ standard for the 750×1334 → 750×1672 adaptation.
 - `发布` regenerates atlases and the description; `仅发布定义` updates only the
   descriptor (fast iteration when images didn't change).
 - Exported components are the roots of the publish closure. Unused images that
-  are merely declared in `package.xml` (e.g. the five 750×1334 design
-  screenshots mirrored from `art/ui`) should not end up in an atlas; verify.
+  are merely declared in `package.xml` should not end up in an atlas; verify.
+  Root `designImage` attributes are editor-only and do not pull the 750×1334
+  design screenshots into the publish closure (they are not `<image>` children
+  and never appear in the runtime bin or atlas).
 - Exclude test-only images through the publish "资源排除设置" if they are
   referenced but should not ship.
 - After publishing, refresh Cocos AssetDB and run `npm run recompile`
@@ -298,3 +375,10 @@ standard for the 750×1334 → 750×1672 adaptation.
   in the published runtime.
 - `switch_controller` on the open document is the fastest way to validate
   states; `list_controllers` confirms names and page counts.
+- Design images only render on the **editor canvas** (above content when
+  `designImageLayer="1"`, at `designImageAlpha`%). Preview/publish never show
+  them. If a component's design overlay is missing after editing XML, reload
+  the project (and ensure `.objs/metas/<pkgId>/<componentId>.info` has the
+  `designImages` URL) before reopening the component.
+- When applying design images with `design_locator.py`, close open documents
+  first: the editor caches open docs and may overwrite disk XML on save.

@@ -73,7 +73,7 @@
 | 新增技能 | 导入 152 个策展技能（总计 403），其中 223 个带标注；人工复核 1 个启发式误隔离技能（crain99 安装说明含 nvm 管道语句）并标记 reviewed 后放行 |
 | 过滤检索 | CLI `search --direction --min-score --keyword --sort relevance\|recommend\|name`；`list --direction --min-score`；MCP `search_skills` 同名参数；`skillman annotate --file curated/annotations.json` 可增量重打标（实测证据：`docs/evidence/direction-filters.txt`） |
 | 中文检索 | 繁体→简体归一化（OpenCC 字符表生成的 `zhconv.py`，3221 对），避免「頓幀/打擊感/螢幕震動」类繁体技能在简体查询下漏检；补充游戏动效/打击感/转场等中英同义词；低相关候选按 `MIN_RELEVANCE_SCORE=0.06` 过滤，避免空任务被策展技能噪声命中 |
-| 本地技能迁移 | `.opencode/skills/fgui-ui-design/` 从用户提供的 `E:\p_one_more_pack\code\p_one_more_pack\.opencode\skills\fgui-ui-design\` 原样迁入，附 `skill-manager.json` sidecar（方向 fairygui/canvas-dom-ui/ui-animation，score 86，含 MCP 建议），DB ID `local.fairygui-ui-design` |
+| 本地技能迁移/更新 | `.opencode/skills/fgui-ui-design/` 从用户提供的 `E:\p_one_more_pack\code\p_one_more_pack\.opencode\skills\fgui-ui-design\` 原样迁入，附 `skill-manager.json` sidecar（方向 fairygui/canvas-dom-ui/ui-animation，score 88，含 MCP 建议），DB ID `local.fairygui-ui-design`；2026-12-15 17:05 源技能更新后再次同步（新增 Window 弹窗、GList 列表推理、设计图元素定位 3 份 references 与 `design_locator.py`，SKILL.md/脚本同步更新），重新 import 生成新 revision `local-210a8ee29452`，MCP `get_reference` 实测可读取新增脚本 |
 | 复现 | `python scripts/build_curation.py` 生成策展数据与文档；`python scripts/curate.py --home <home>` 按 commit 克隆并导入/打标（可 `--clones-dir` 复用缓存） |
 
 诚实边界：`recommend_score` 是策展推荐分，不是实测质量分；部分来源仓库许可证未能确认（kevinbadi-blender、zpqq-skills、fairygui-automation、skill-fgui 等，已在目录中标注），下游使用前需自行核实；GitHub 搜索 API 触发限流后部分元数据来自既有缓存与本地浅克隆，来源 commit 已固定但仓库后续变更未跟踪。

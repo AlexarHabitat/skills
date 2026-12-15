@@ -1,6 +1,6 @@
 # 精选技能目录（按方向标注 / 打分）
 
-生成时间：2026-12-15T06:11:32+00:00
+生成时间：2026-12-15T09:07:03+00:00
 
 > 评分（0–100，S≥90 / A≥80 / B≥70 / C<70）是**面向本用户关注方向的策展推荐分**，综合来源热度（stars / skills.sh 安装量）、维护活跃度、许可证清晰度、与方向的贴合度与技能内容完整度；不是效果实测分。
 > 许可证以仓库实际 LICENSE 为准；标为 `UNKNOWN`/`custom` 的仅建议本地个人使用，再分发/商用前请自行确认。
@@ -199,7 +199,7 @@
 
 | 技能 ID | 推荐分 | 来源 / 许可 | 关键词 | 推荐理由 | MCP |
 |---|---|---|---|---|---|
-| `local.fairygui-ui-design` | 88 (A) | None / MIT | FairyGUI UI Design、FGUI 包搭建、设计图还原、控制器/Gear、组件 XML、列表、发布、UI 动画 | 本仓库 .opencode/skills（license=MIT）。本仓库技能（.opencode/skills）：FairyGUI UI Design，从 p_one_more_pack 项目拆分而来（含 references 与 XML 生成/校验脚本）。 | kaohum-fairygui-mcp, fgui-agent-bridge-mcp, playwright-mcp, chrome-devtools-mcp |
+| `local.fairygui-ui-design` | 88 (A) | None / MIT | FairyGUI UI Design、FGUI 包搭建、设计图还原、设计图元素定位、design_locator、控制器/Gear、组件 XML、GList 列表 | 本仓库 .opencode/skills（license=MIT）。本仓库技能（.opencode/skills）：FairyGUI UI Design，从 p_one_more_pack 项目同步（含 references、Window 弹窗/列表推理/设计图定位参考、design_locator 与 XML 生成/校验脚本）。 | kaohum-fairygui-mcp, fgui-agent-bridge-mcp, playwright-mcp, chrome-devtools-mcp |
 | `fgui-agent-bridge.fgui-agent-bridge` | 84 (A) | 957685825/fgui-agent-bridge / MIT | FairyGUI MCP、FGUI CLI、组件包、验收、fgui、agent、bridge、fairygui | 957685825/fgui-agent-bridge（★1，license=MIT，commit 1bc110258a）。FairyGUI Agent Bridge（MIT）：带 MCP/CLI/Skill 的 FairyGUI 工程操作方案，含 TypeScript/Python 源码与回归测试。 | kaohum-fairygui-mcp, fgui-agent-bridge-mcp, playwright-mcp |
 | `openfairygui.fairygui-editor` | 84 (A) | OpenFairyGUI/FairyGUI-Skills / MIT | FairyGUI 编辑器、Controllers/Gears、Relations、列表、Transitions、发布、fairygui、editor | OpenFairyGUI/FairyGUI-Skills（★16，license=MIT，commit 815ec8622c）。OpenFairyGUI 官方参考技能（MIT，★16，仓库已归档；参考价值高，持续工具见 OpenFairyGUI 项目）。 | kaohum-fairygui-mcp, fgui-agent-bridge-mcp |
 | `openfairygui.fairygui-runtime` | 84 (A) | OpenFairyGUI/FairyGUI-Skills / MIT | FairyGUI 运行时、Unity C#、Cocos Creator、ThreeJS、Puerts、包加载、fairygui、runtime | OpenFairyGUI/FairyGUI-Skills（★16，license=MIT，commit 815ec8622c）。OpenFairyGUI 官方参考技能（MIT，★16，仓库已归档；参考价值高，持续工具见 OpenFairyGUI 项目）。 | kaohum-fairygui-mcp, fgui-agent-bridge-mcp |
@@ -230,7 +230,7 @@
 
 | 技能 ID | 推荐分 | 来源 / 许可 | 关键词 | 推荐理由 | MCP |
 |---|---|---|---|---|---|
-| `local.fairygui-ui-design` | 88 (A) | None / MIT | FairyGUI UI Design、FGUI 包搭建、设计图还原、控制器/Gear、组件 XML、列表、发布、UI 动画 | 本仓库 .opencode/skills（license=MIT）。本仓库技能（.opencode/skills）：FairyGUI UI Design，从 p_one_more_pack 项目拆分而来（含 references 与 XML 生成/校验脚本）。 | kaohum-fairygui-mcp, fgui-agent-bridge-mcp, playwright-mcp, chrome-devtools-mcp |
+| `local.fairygui-ui-design` | 88 (A) | None / MIT | FairyGUI UI Design、FGUI 包搭建、设计图还原、设计图元素定位、design_locator、控制器/Gear、组件 XML、GList 列表 | 本仓库 .opencode/skills（license=MIT）。本仓库技能（.opencode/skills）：FairyGUI UI Design，从 p_one_more_pack 项目同步（含 references、Window 弹窗/列表推理/设计图定位参考、design_locator 与 XML 生成/校验脚本）。 | kaohum-fairygui-mcp, fgui-agent-bridge-mcp, playwright-mcp, chrome-devtools-mcp |
 | `mblode-agent-skills.ui-design` | 86 (A) | mblode/agent-skills / MIT | UI 设计、ui、design、UI动画、UI 动效、微交互、micro-interactions、按钮反馈 | mblode/agent-skills（skills.sh 安装量参考 11774，license=MIT，commit 63e973e12d）。UI 动画/设计/验证技能集（MIT，63 技能，ui-animation 安装量 1.2万）。 | playwright-mcp, chrome-devtools-mcp, kaohum-fairygui-mcp, fgui-agent-bridge-mcp |
 | `mblode-agent-skills.ui-verification` | 86 (A) | mblode/agent-skills / MIT | UI 验证、截图回归、ui、verification、UI动画、UI 动效、微交互、micro-interactions | mblode/agent-skills（skills.sh 安装量参考 11774，license=MIT，commit 63e973e12d）。UI 动画/设计/验证技能集（MIT，63 技能，ui-animation 安装量 1.2万）。 | playwright-mcp, chrome-devtools-mcp, kaohum-fairygui-mcp, fgui-agent-bridge-mcp |
 | `agentic-gamedev-skills.auditing-game-screen-readability` | 84 (A) | abagames/agentic-gamedev-skills / MIT | 可读性、UI 可读性、auditing、game、screen、readability、UI动画、UI 动效 | abagames/agentic-gamedev-skills（skills.sh 安装量参考 113，license=MIT，commit 23cc9763a2）。abagames 的游戏设计与实验技能集（MIT，76 技能）：最大化 game feel、玩法验证、最小规则、可读性/排版、原型迭代等。 | playwright-mcp, chrome-devtools-mcp, kaohum-fairygui-mcp, fgui-agent-bridge-mcp |
@@ -373,7 +373,7 @@
 |---|---|---|---|---|---|
 | `lottiefiles-motion-design.motion-design` | 90 (S) | LottieFiles/motion-design-skill / MIT | motion design、easing、timing、choreography、Lottie、motion、design、游戏动效 | LottieFiles/motion-design-skill（★4558，skills.sh 安装量参考 36504，license=MIT，commit d77a9fc8cb）。LottieFiles 通用动效设计技能（MIT，★4558，skills.sh 安装量 3.6万）：timing/easing/编排/迪士尼动画原则，适合 UI 动画与游戏动效。 | playwright-mcp, chrome-devtools-mcp |
 | `iart-motion-skills.animation-principles` | 88 (A) | iart-ai/motion-skills / MIT | 动画原则、easing、timing、迪士尼原则、animation、principles、游戏动效、animation principles | iart-ai/motion-skills（★3120，skills.sh 安装量参考 1269，license=MIT，commit eaa73411fc）。iart.ai 动效技能集（MIT，★3120）：动画原则、动态视觉方向、JS 动画等，适用于游戏动效/UI 动效/交互反馈。 | playwright-mcp, chrome-devtools-mcp, funplay-unity-mcp |
-| `local.fairygui-ui-design` | 88 (A) | None / MIT | FairyGUI UI Design、FGUI 包搭建、设计图还原、控制器/Gear、组件 XML、列表、发布、UI 动画 | 本仓库 .opencode/skills（license=MIT）。本仓库技能（.opencode/skills）：FairyGUI UI Design，从 p_one_more_pack 项目拆分而来（含 references 与 XML 生成/校验脚本）。 | kaohum-fairygui-mcp, fgui-agent-bridge-mcp, playwright-mcp, chrome-devtools-mcp |
+| `local.fairygui-ui-design` | 88 (A) | None / MIT | FairyGUI UI Design、FGUI 包搭建、设计图还原、设计图元素定位、design_locator、控制器/Gear、组件 XML、GList 列表 | 本仓库 .opencode/skills（license=MIT）。本仓库技能（.opencode/skills）：FairyGUI UI Design，从 p_one_more_pack 项目同步（含 references、Window 弹窗/列表推理/设计图定位参考、design_locator 与 XML 生成/校验脚本）。 | kaohum-fairygui-mcp, fgui-agent-bridge-mcp, playwright-mcp, chrome-devtools-mcp |
 | `mblode-agent-skills.ui-animation` | 88 (A) | mblode/agent-skills / MIT | UI 动画、Web 动效、交互反馈、ui、animation、UI动画、UI 动效、微交互 | mblode/agent-skills（skills.sh 安装量参考 11774，license=MIT，commit 63e973e12d）。UI 动画/设计/验证技能集（MIT，63 技能，ui-animation 安装量 1.2万）。 | playwright-mcp, chrome-devtools-mcp |
 | `dylantarre-animation-principles.animation-principles-universal-reference` | 86 (A) | dylantarre/animation-principles / MIT | 动画原则、universal reference、animation、principles、universal、reference、游戏动效、animation principles | dylantarre/animation-principles（skills.sh 安装量参考 3002，license=MIT，commit 83597134ba）。动画原则技能库（MIT，144 技能，安装量 600–3000）：timing/反馈/转场/微交互/无障碍动效等，适合 UI 动画与转场特效。 | playwright-mcp, chrome-devtools-mcp |
 | `dylantarre-animation-principles.micro-interactions` | 86 (A) | dylantarre/animation-principles / MIT | 微交互、micro-interactions、micro、interactions、UI动画、UI 动效、按钮反馈、弹层动画 | dylantarre/animation-principles（skills.sh 安装量参考 3002，license=MIT，commit 83597134ba）。动画原则技能库（MIT，144 技能，安装量 600–3000）：timing/反馈/转场/微交互/无障碍动效等，适合 UI 动画与转场特效。 | playwright-mcp, chrome-devtools-mcp, funplay-unity-mcp |

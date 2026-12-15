@@ -4,6 +4,20 @@
 
 Use this when starting a new package. For the concrete Cards package see
 `code/p_one_more_pack/tools/fgui_cards/build_cards.py`.
+
+Window dialogs are ordinary exported components whose first child is a
+`frame` component (Label) containing direct children `title`, `closeButton`,
+`dragArea` and `contentArea`; the runtime wraps them with `fgui.Window`.
+See `references/window-system.md` — there is no `extention="Window"`.
+
+Growable rows (faction, filter, bond members, cards) are `<list>` elements;
+use `hlist_node` for a horizontal single-row list. Decision rules and runtime
+expansion are in `references/list-reasoning.md`.
+
+Every component root carries a design image (`design_image=...`; editor-only,
+never published). Full-screen components use offset (0, 0); non-full-screen
+components reverse-place the design from a detected element/block anchor (see
+`references/design-image-locating.md`).
 """
 from __future__ import annotations
 
@@ -145,8 +159,32 @@ def list_node(name, x, y, w, h, default_url, items=0, layout=None,
     return n
 
 
+def hlist_node(name, x, y, w, h, default_url, items=None, col_gap=0,
+               selection_controller=None, **extra):
+    """Horizontal single-row list (layout=row, overflow=scroll, horizontal).
+
+    items: list of dicts for <item .../>; e.g.
+      [{"icon": "ui://...a", "selectedIcon": "ui://...b"},
+       {"icon": "ui://...c", "selectedIcon": "ui://...d"}]
+    Viewport (w) is the visible clip width, not the content width; keep it
+    sized for today's items so later items overflow and scroll. See
+    references/list-reasoning.md.
+    """
+    a = dict(layout="row", overflow="scroll", scroll="horizontal",
+             scrollBarFlags="0")
+    if selection_controller:
+        a.update(selectionMode="single",
+                 selectionController=selection_controller)
+    a.update(extra)
+    n = list_node(name, x, y, w, h, default_url, items=0, col_gap=col_gap, **a)
+    for item_attrs in (items if items is not None else [{}]):
+        n.add(Node("item", **item_attrs))
+    return n
+
+
 def component(size, display_list, ctrls=None, ext=None, transitions=None,
-              pivot=None, opaque=None, **root_attrs):
+              pivot=None, opaque=None, design_image=None, design_offset=None,
+              design_alpha=40, design_layer=1, **root_attrs):
     a = {"size": f"{size[0]},{size[1]}"}
     if pivot:
         a["pivot"] = pivot
@@ -154,6 +192,17 @@ def component(size, display_list, ctrls=None, ext=None, transitions=None,
         a["extention"] = ext  # FGUI spelling
     if opaque is not None:
         a["opaque"] = opaque
+    if design_image:
+        a["designImage"] = design_image
+        dx, dy = design_offset or (0, 0)
+        if dx:
+            a["designImageOffsetX"] = dx
+        if dy:
+            a["designImageOffsetY"] = dy
+        if design_alpha is not None:
+            a["designImageAlpha"] = design_alpha
+        if design_layer is not None:
+            a["designImageLayer"] = design_layer
     a.update(root_attrs)
     n = Node("component", **a)
     n.add(*(ctrls or []))

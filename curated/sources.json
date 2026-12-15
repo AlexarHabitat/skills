@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T06:11:32+00:00",
+  "generated_at": "2026-12-15T09:07:03+00:00",
   "sources": [
     {
       "namespace": "cesartevisual-threejs",
@@ -6919,7 +6919,7 @@
       "stars": null,
       "installs_ref": null,
       "base_score": 88,
-      "note": "本仓库技能（.opencode/skills）：FairyGUI UI Design，从 p_one_more_pack 项目拆分而来（含 references 与 XML 生成/校验脚本）。",
+      "note": "本仓库技能（.opencode/skills）：FairyGUI UI Design，从 p_one_more_pack 项目同步（含 references、Window 弹窗/列表推理/设计图定位参考、design_locator 与 XML 生成/校验脚本）。",
       "skills": [
         {
           "id": "local.fairygui-ui-design",
@@ -6935,9 +6935,15 @@
             "FairyGUI UI Design",
             "FGUI 包搭建",
             "设计图还原",
+            "设计图元素定位",
+            "design_locator",
             "控制器/Gear",
             "组件 XML",
-            "列表",
+            "GList 列表",
+            "列表推理",
+            "Window 弹窗",
+            "窗口系统",
+            "SVN 素材同步",
             "发布",
             "UI 动画",
             "fairygui",
@@ -6976,7 +6982,7 @@
           ],
           "score": 88,
           "level": "A",
-          "reason": "本仓库 .opencode/skills（license=MIT）。本仓库技能（.opencode/skills）：FairyGUI UI Design，从 p_one_more_pack 项目拆分而来（含 references 与 XML 生成/校验脚本）。",
+          "reason": "本仓库 .opencode/skills（license=MIT）。本仓库技能（.opencode/skills）：FairyGUI UI Design，从 p_one_more_pack 项目同步（含 references、Window 弹窗/列表推理/设计图定位参考、design_locator 与 XML 生成/校验脚本）。",
           "mcp": [
             "kaohum-fairygui-mcp",
             "fgui-agent-bridge-mcp",

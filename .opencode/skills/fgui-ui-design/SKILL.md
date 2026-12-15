@@ -1,6 +1,6 @@
 ---
 name: FairyGUI UI Design
-description: Use when building, extending or reviewing FairyGUI (FGUI) UI in this project from design screenshots and element images — package layout, svn:externals image sync, component/extension selection, naming conventions, controllers/gears (state machines), button linkage, lists, XML generation, editor preview and package publishing.
+description: Use when building, extending or reviewing FairyGUI (FGUI) UI in this project from design screenshots and element images — package layout, svn:externals image sync, component/extension selection, naming conventions, controllers/gears (state machines), button linkage, lists, Window content components and frame templates, XML generation, editor preview and package publishing.
 ---
 
 # FairyGUI UI Design
@@ -19,6 +19,19 @@ The concrete example for this repo is the `Cards` package:
 
 - `references/fgui-concepts.md` — FGUI component model, extensions, fixed
   child names, controllers/gears, button linkage, relations, lists, publish.
+- `references/list-reasoning.md` — when a row must be a `<list>`, layout vs
+  overflow vs scroll direction, viewport/gap math, generic vs variant items,
+  `icon`/`selectedIcon`/`url` item overrides, selection + `selectionController`,
+  runtime expansion/virtual lists, checklist and Cards list table.
+- `references/window-system.md` — **Window** model, `frame` / `title` /
+  `closeButton` / `dragArea` / `contentArea` conventions, modal layer,
+  lifecycle, drag/close wiring, fairygui-cc runtime usage and pitfalls.
+- `references/design-image-locating.md` — **design image in every component**:
+  background subtraction (`block`), alpha-masked FFT template matching
+  (`template`), palette/HSV gamut panel detection (`panel`), derived child
+  anchors, centre-alignment formula (`offset = local_center - design_center`),
+  reverse-locating the design image from component geometry, and
+  `design_locator.py` usage.
 - `references/cards-package-map.md` — this project's `Cards` package layout,
   screen/asset mapping, controller table and runtime hooks.
 
@@ -63,9 +76,11 @@ Cards/
     └── 拆卡界面/
 ```
 
-- One screen = one full-size component, 750×1334, `pivot="0.5,0.5"`.
-- Shared visuals = components in `com/`; do not copy the same button XML into
-  every screen.
+- One page = one full-size component, 750×1334, `pivot="0.5,0.5"`.
+- One dialog = one **exported Window content component** (size = window size,
+  no pivot, direct child `frame`) in `view/`; it is NOT embedded in the root.
+- Shared visuals = components in `com/` (including the Window `Frame`
+  template); do not copy the same button XML into every screen.
 - Dynamic art (card face, pack front) = `loader`, never a baked `<image>`, so
   the game can set `url` / `texture` at runtime.
 - Preview placeholders live in `img/` and are clearly named `*_sample.png`.
@@ -79,10 +94,12 @@ Cards/
 | Progress/value | `extention="ProgressBar"` |
 | Drag/value slider | `extention="Slider"` |
 | Repeated rows/grid | `<list>` + `defaultItem` |
+| Growable tab/filter row | horizontal `<list layout="row" overflow="scroll" scroll="horizontal" scrollBarFlags="0">` + `selectionMode="single"` + `selectionController`; items are Radio Buttons |
 | Page/tab/state changes | `<controller>` + `gearDisplay`/`gearXY`/... |
 | Responsive anchoring | `<relation sidePair="...">` |
 | Dynamic image | `<loader>` |
 | Flat color/rounded panel/mask | `<graph>` |
+| Modal/draggable dialog with show/hide lifecycle | exported **Window content component** (`frame` child) + runtime `fgui.Window`; never a root `popup` controller |
 
 Fixed child names that the extensions discover:
 
@@ -99,14 +116,48 @@ Fixed child names that the extensions discover:
 Sketch the controllers before placing children:
 
 ```text
-CardsRoot
+CardsRoot (page shell only)
   page  : 0 拆卡 | 1 羁绊 | 2 图鉴 | 3 市场 | 4 成就
-  popup : 0 none | 1 设置 | 2 赠与 | 3 升级
 
 NavBar.tab : 0 羁绊 | 1 图鉴 | 2 拆卡 | 3 市场 | 4 成就
 LevelBar.progress : 0..10 segments
-Settings/Gift/Upgrade : local step/state controllers
+PageBond.faction : 0 三国 | 1 西游       (factionList, layout=row, h-scroll)
+PageCollection.faction : 0 三国 | 1 西游 (factionList, layout=row, h-scroll)
+PageCollection.filter  : 0 全部 .. 5 群   (filterList, layout=row, h-scroll)
+BondItem.state : 0 locked | 1 claimable | 2 claimed
+
+Window content components (exported, opened through fgui.Window):
+  SettingsWnd : —
+  GiftWnd     : state 0 normal | 1 copied
+  UpgradeWnd  : step 0 idle | 1 upgrade | 2 done
 ```
+
+Growable faction/filter rows are **lists**, not ad-hoc button rows:
+
+```xml
+<list name="filterList" xy="24,1143" size="580,58"
+      layout="row" overflow="scroll" scroll="horizontal" scrollBarFlags="0"
+      selectionMode="single" selectionController="filter"
+      defaultItem="ui://...FilterBtn">
+  <item icon="ui://...qb" controllers="button,1"/>
+  <item icon="ui://...cf"/>
+  ...
+</list>
+```
+
+- `layout="row"` is the single-row layout; omitted layout is single-column.
+- `scroll="horizontal"` + `overflow="scroll"` makes the overflow slide
+  horizontally; `scrollBarFlags="0"` hides the scrollbar. Keep the viewport
+  narrower than the total item width when the row can grow.
+- Use `selectionController` so selection syncs with the page controller;
+  set the initial `list.selectedIndex` in code (and optionally item
+  `controllers="button,1"` for the design preview).
+- For mixed item resources use `<item url="ui://...">`; for one generic item
+  use `<item icon="ui://..." title="..."/>`. A faction tab item can use
+  `<item icon="brown-label" selectedIcon="white-label"/>` where the component
+  has an `icon` loader and a `button` controller driving the selected bg; the
+  Button's `selectedIcon` swaps the label when the list selects it. Do not
+  encode a growable row as fixed sibling buttons.
 
 Rules that keep the editor and runtime consistent:
 
@@ -131,16 +182,124 @@ Rules that keep the editor and runtime consistent:
   - Runtime alternative: `button.relatedController = c; button.relatedPageId =
     c.getPageId(2)`.
 
+## 5b. Window content components (modal dialogs)
+
+FGUI has no editor-side "Window" extension: **Window = content component +
+runtime `fgui.Window`**. Follow the convention exactly
+(details and source notes in `references/window-system.md`):
+
+```text
+Exported content component (size = window size, pivot 0,0)
+└── frame                  direct child, extention="Label" (shared template)
+    ├── title              Label title (frame instance: <Label title="设置"/>)
+    ├── closeButton        Button, direct child of frame; Window wires click -> hide()
+    ├── dragArea           transparent Graph, touchable=true, title-bar area; Window wires drag
+    └── contentArea        transparent Graph, touchable=false, body area; ShowModalWait lock rect
+```
+
+- Keep one shared `Frame` template in `com/` with a 9-slice panel and
+  relations; resize the frame instance per window (`516×600`, `516×900`,
+  `550×620`) instead of duplicating chrome.
+- The content component has **no full-screen mask, no duplicate title/close**:
+  GRoot's `modal` layer draws the dim background (`win.modal = true`).
+- Body elements go after the `frame` instance and below the title bar
+  (`y >= 77`).
+- Do not put dialogs in a root `popup` controller / gearDisplay layer. Export
+  each dialog and open it with `fgui.Window` (`contentPane = createObject(...)`,
+  `modal = true`, `centerOn(GRoot.inst)`, `show()`).
+- `doShowAnimation` → play transition → `onShown()`;
+  `doHideAnimation` → play transition → `hideImmediately()` (never call
+  `onHide()` yourself; GRoot calls it when the window leaves the stage).
+- Runtime helper in this repo: `assets/cards_scripts/ui/CardsWindows.ts`
+  (`openCardsWindow`, `closeCardsWindow`, `CardsWindow`).
+- Scaling a child **component instance** as a whole uses `scale` (e.g.
+  `CardFaceBig` 600×880 at `scale="0.6,0.6"` → 360×528); resizing an instance
+  with `size` does not scale its internally positioned children unless they
+  have relations.
+
+## 5c. Design image in every component (locate, then reverse-place)
+
+Every component root carries a `designImage` (editor-only overlay; never
+published). Do not add components without it, and **do not hand-measure
+`designImageOffsetX/Y` one by one**. Details and formulas:
+`references/design-image-locating.md`.
+
+- **Full-screen component** (750×1334 page/shell): `designImage` = its screen
+  design, offset `(0, 0)`.
+- **Non-full-screen component**: place the same design screenshot inside the
+  component and shift it so the component's design footprint aligns:
+  - identify the design block/element first:
+    - `block`: design screenshot minus the page background (`bj.jpg`/`bj.png`)
+      + connected components → exact UI block rects (cards, rows, headers,
+      buttons, nav, etc.);
+    - `template`: alpha-masked FFT template match of an exact element PNG
+      (title bars `bt.png`, icons, badges `1..8.png`, grips `db3.png`, `x.png`,
+      nav labels `ck.png`, `side tab sc.png`, `zuo.png`);
+    - `panel`: palette / HSV color-family detection of a 9-slice or recolored
+      panel (`db.png`, `kuang.png`, `db6.png`, `anniu.png`);
+    - `derived`: parent design origin + child local `(x, y)` for small children
+      with no independent footprint (`AchievementProgress`, `exp_step`).
+  - reverse-place with **centre alignment**:
+    `offset = local_box_center - detected_design_box_center` (local box defaults
+    to the component size; for exact-size icons/badges use the child box).
+  - new placements use `designImageAlpha="40" designImageLayer="1"` (overlay on
+    top). `designImageLayer="1"` = above content; omit/`0` = below. Hand-tuned
+    existing pages keep their alpha (CardsRoot 66, PageOpen 24, NavBar 12,
+    LevelBar 44, PackThumb below).
+- Tool: `py tools/fgui_cards/design_locator.py --dry-run` / without `--dry-run`.
+  It holds an `ANCHORS` table (component → screen + detector + footprint
+  predicate, no pixel coordinates), patches the XML root attributes, syncs
+  `.objs/metas/<pkg>/<id>.info` and writes `design_refs.json`. Close open FGUI
+  docs before running; reload afterwards. To add a component, add its anchor
+  entry and rerun — never type offsets by hand.
+- `validate_package.py` fails if any component lacks `designImage` or the URL
+  does not resolve to an image.
+
+### List reasoning quick rules
+
+Read `references/list-reasoning.md` before placing any repeated row.
+
+- If the row can grow or its item count/content varies (faction, filter,
+  cards, bonds, bond members, rewards, packs, achievements), it **must** be a
+  `<list>`, never N ad-hoc sibling instances. This applies to nested rows too:
+  `BondItem.memberList` is a horizontal list inside each `BondItem`.
+- Label-only list items (e.g. `MemberChip`) do not need a Button root;
+  `<item title="刘备"/>` sets their `title`/text; use `itemRenderer` with
+  `item.text` at runtime. Selection lists still require Button items.
+- Single row: `layout="row"`; omitted layout means single column.
+- Horizontal slide: `layout="row" overflow="scroll" scroll="horizontal"`
+  and `scrollBarFlags="0"` for no scrollbar. `overflow="scroll"` alone is not
+  enough to make a row slide horizontally.
+- Viewport = what today's items need (plus the design width), not the total
+  future content; extra items must overflow. Check gap math:
+  `total = n*itemW + (n-1)*colGap` (negative `colGap` is legal for overlap).
+- Selectable item = `Button` with `button` controller; list selection sets
+  `selected` (down page) and `selectedIcon`. Background uses `gearIcon` on
+  pages `1,3`. Do not put `gearIcon` on the `icon` loader when items need
+  per-item `icon`/`selectedIcon`.
+- Generic item: `icon`/`title` children + `<item icon="..." selectedIcon="..."
+  title="..."/>`. Structural variants use `<item url="ui://...">`; virtual
+  lists use `itemProvider`.
+- `selectionMode="single"` + `selectionController="faction|filter"`;
+  initialize `list.selectedIndex` in code (item `controllers="button,1"` is
+  only a design preview). Expand data with `numItems` + `itemRenderer`.
+
 ## 6. Generate XML with a script, not by hand
 
 A package of 30+ components and 90+ images must be reproducible. Use:
 
 - `scripts/fgui_xml.py` — a minimal generic builder (`Node`, gears,
-  controllers, relations, list, component, package writer).
+  controllers, relations, list, component with `design_image`/`design_offset`
+  attrs, package writer).
 - `code/p_one_more_pack/tools/fgui_cards/build_cards.py` — the full Cards
-  generator (asset scan, 9-grid table, component registry, all views).
+  bootstrap generator (asset scan, 9-grid table, component registry, all
+  views). It refuses to overwrite an editor-modified package.
+- `scripts/design_locator.py` / `tools/fgui_cards/design_locator.py` — detects
+  design elements/blocks and writes every component's `designImage` +
+  `designImageOffsetX/Y` (see `references/design-image-locating.md`).
 - `scripts/validate_package.py` — checks `src`/`fileName`/`ui://`/list
-  `defaultItem` references without opening the editor.
+  `defaultItem` references, list naming rules, and the required root
+  `designImage` (must resolve to an image resource) without opening the editor.
 
 Run:
 
@@ -152,6 +311,15 @@ py tools/fgui_cards/validate_package.py UIProject/assets/Cards
 Every file that exists in the package folder must be registered in
 `package.xml`, and every registered file must exist. List item URLs are
 `ui://<package-id><item-id>` (13 chars for the 8+5 id convention used here).
+
+**ID safety:** the editor may import artist files with its own 6-character IDs
+(e.g. `fe0410`) and append them to `package.xml`; it may also add components
+(e.g. `exp_step`). `build_cards.py` currently assigns IDs by scan order, so
+running it against an editor-modified package can renumber resources and break
+references. Treat the editor's `package.xml` as the source of truth after
+artist imports: either edit the XML by hand, or extend the generator to read
+and preserve existing `(path,name) -> id` mappings before running it. Do not
+blindly regenerate after new files appear in `art/ui`.
 
 ## 7. Editor loop
 
@@ -167,6 +335,11 @@ py scripts/fg_editor.py screenshot CardsRoot
 ```
 
 - `reload` = `App.RefreshProject()` after writing XML.
+- If documents are open in the editor while you rewrite their XML, close the
+  tabs first (or reopen the component) before reloading: the editor keeps
+  in-memory docs and can overwrite disk files on close/save. `list_components`
+  can also report cached sizes for previously opened docs — trust the opened
+  preview's `content_size` in the screenshot result (`wnd_*.png`) instead.
 - `list_components` catches parse failures and wrong sizes.
 - `switch_controller` tests every state; take a screenshot per state.
 - `GetScreenShot` on the document clips to the editor canvas viewport and
@@ -198,8 +371,10 @@ Then verify:
 
 Runtime hooks to document for the programmer:
 
-- `GetController("page").selectedPage` — `拆卡/羁绊/图鉴/市场/成就`.
-- `GetController("popup").selectedPage` — `none/设置/赠与/升级`.
+- `CardsRoot`: `GetController("page").selectedPage` — `拆卡/羁绊/图鉴/市场/成就`
+  (keep the child `NavBar.tab` controller in sync, or listen to it).
+- Dialogs: `openCardsWindow("SettingsWnd" | "GiftWnd" | "UpgradeWnd")` from
+  `assets/cards_scripts/ui/CardsWindows.ts`; no root popup controller.
 - `pack.getChild("packArt").url`, `card.getChild("cardArt").url`.
 - `CardTile`, `ShopPackCard`, `AchievementItem` are buttons/list items; bind
   clicks on the item root.
@@ -220,3 +395,18 @@ Runtime hooks to document for the programmer:
   unassigned resource and publish will miss it.
 - Using `image` for runtime-swappable art; use `loader`.
 - Treating editor overlays as UI in screenshots.
+- Dialogs as a root `popup` controller + full-screen mask: wrong for FGUI
+  Window; export the content component and let `fgui.Window`/GRoot manage
+  modal layer, stacking, drag, close and show/hide lifecycle.
+- `frame` not a direct child of the window content, or `closeButton` nested
+  inside another component: `Window` looks them up with direct `getChild`.
+- Window content with `pivot="0.5,0.5"` or a fullscreen size: content shifts
+  or the modal layer/size is wrong.
+- Calling `onHide()` directly in `doHideAnimation` instead of
+  `hideImmediately()`; or resizing a component instance and expecting its
+  children to scale (use `scale` or relations).
+- Forgetting the design image on a component (or leaving offset `(0,0)` on a
+  small non-full-screen component so it shows the page's top-left corner);
+  hand-nudging `designImageOffsetX/Y` one by one instead of adding an anchor
+  and re-running `design_locator.py`. Design images are editor-only — never
+  expect them in preview/publish.

@@ -96,7 +96,7 @@ python skillman.py --home data/skillman-home list --direction unpack-decompile -
 python skillman.py --home data/skillman-home show local.fairygui-ui-design
 ```
 
-- **迁移的 fgui 技能**：`local.fairygui-ui-design`（源目录 `.opencode/skills/fgui-ui-design/`，从 `E:/p_one_more_pack/.../.opencode/skills/fgui-ui-design/` 原样拆分，含 `references/` 与 XML 生成/校验脚本；`SKILL.md` 的 name 为 `FairyGUI UI Design`，故 Skill Manager ID 为 `local.fairygui-ui-design`）。
+- **本地 fgui 技能**：`local.fairygui-ui-design`（源目录 `.opencode/skills/fgui-ui-design/`，从 `E:/p_one_more_pack/.../.opencode/skills/fgui-ui-design/` 同步；含 `references/` 与 XML 生成/校验脚本，以及 Window 弹窗、GList 列表推理、设计图元素定位与 `scripts/design_locator.py`。`SKILL.md` 的 name 为 `FairyGUI UI Design`，故 Skill Manager ID 为 `local.fairygui-ui-design`。更新后重新 `import .opencode/skills --namespace local` 即生成新版本，MCP `get_reference` 可读取新增引用）。
 - **MCP 与技能搭配**：每个技能返回 `mcp` 建议（如 `blender-mcp`、`meshy-mcp`、`funplay-cocos-mcp`、`kaohum-fairygui-mcp`、`playwright-mcp`）；按方向的 MCP 调研见 `docs/mcp-recommendations.md`（18 个主 MCP + 2 个辅助）。
 - **评分口径**：0–100，S≥90 / A≥80 / B≥70 / C<70，综合来源热度（stars / skills.sh 安装量）、维护活跃度、许可证清晰度、与关注方向的贴合度和内容完整度；是**策展推荐分，不是效果实测分**。许可证标为 `UNKNOWN`/`custom` 的仅建议本地个人使用。
 - **复现**：`python scripts/build_curation.py --clones <克隆目录> --home data/skillman-home` 生成 `curated/*.json` 与 `docs/curated-catalog.md`；`python scripts/curate.py --home data/skillman-home` 按 `curated/sources.json` 的固定 commit 克隆/导入并应用标注（`skillman annotate --file curated/annotations.json` 可只更新标注）。
@@ -227,7 +227,7 @@ python skillman.py --home data/skillman-home eval --tasks evals/benchmark_tasks.
 
 ```text
 skillman.py                  # 免安装 launcher
-.opencode/skills/fgui-ui-design/  # 从 p_one_more_pack 拆分的 FairyGUI UI Design 技能（含 references/scripts）
+.opencode/skills/fgui-ui-design/  # 从 p_one_more_pack 同步的 FairyGUI UI Design 技能（含 references/scripts/design_locator.py）
 src/skill_manager/           # parser / registry / router / profiles / mcp_server / adapters / evaluator / cli / zhconv
 samples/skills/              # 18 个内置样本技能（含 sidecar 元数据与引用文件）
 samples/plans/               # 阶段计划示例
