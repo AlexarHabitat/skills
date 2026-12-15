@@ -1,0 +1,11 @@
+{"type":"thread.started","thread_id":"01a27805-ae48-78e0-ad54-a3b8802cfc8e"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"I’ll use Skillman to load the top match and check its first heading.","phase":"commentary"}}
+{"type":"item.started","item":{"id":"item_1","type":"tool_call","tool":"exec"}}
+{"type":"item.completed","item":{"id":"item_1","type":"tool_call","tool":"exec"}}
+{"type":"item.started","item":{"id":"item_2","type":"tool_call","tool":"exec"}}
+{"type":"item.started","item":{"id":"item_3","type":"mcp_tool_call","server":"skillman","tool":"search_skills","arguments":{"task":"threejs webgl2 pbr lighting"},"result":null,"error":null,"status":"in_progress"}}
+{"type":"item.completed","item":{"id":"item_3","type":"mcp_tool_call","server":"skillman","tool":"search_skills","arguments":{"task":"threejs webgl2 pbr lighting"},"result":null,"error":{"message":"MCP tool call requires approval, but approval policy is never"},"status":"failed"}}
+{"type":"item.completed","item":{"id":"item_2","type":"tool_call","tool":"exec"}}
+{"type":"item.completed","item":{"id":"item_4","type":"agent_message","text":"Skillman search was blocked by the approval policy.","phase":"final_answer"}}
+{"type":"turn.completed","usage":{"input_tokens":36680,"cached_input_tokens":33917,"cache_write_input_tokens":0,"output_tokens":109,"reasoning_output_tokens":0}}

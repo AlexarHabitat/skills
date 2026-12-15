@@ -1,0 +1,15 @@
+{"type":"thread.started","thread_id":"01a27805-26fd-7971-9358-ecb3b2f4c404"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"I’ll search Skillman and load the top result to check its first heading.","phase":"commentary"}}
+{"type":"item.started","item":{"id":"item_1","type":"tool_call","tool":"exec"}}
+{"type":"item.completed","item":{"id":"item_1","type":"tool_call","tool":"exec"}}
+{"type":"item.started","item":{"id":"item_2","type":"tool_call","tool":"exec"}}
+{"type":"item.started","item":{"id":"item_3","type":"mcp_tool_call","server":"skillman","tool":"search_skills","arguments":{"task":"threejs webgl2 pbr lighting"},"result":null,"error":null,"status":"in_progress"}}
+{"type":"item.completed","item":{"id":"item_3","type":"mcp_tool_call","server":"skillman","tool":"search_skills","arguments":{"task":"threejs webgl2 pbr lighting"},"result":null,"error":{"message":"MCP tool call cancelled: interactive approval is unavailable in exec mode"},"status":"failed"}}
+{"type":"item.completed","item":{"id":"item_2","type":"tool_call","tool":"exec"}}
+{"type":"item.started","item":{"id":"item_4","type":"tool_call","tool":"exec"}}
+{"type":"item.started","item":{"id":"item_5","type":"mcp_tool_call","server":"skillman","tool":"search_skills","arguments":{"task":"threejs webgl2 pbr lighting"},"result":null,"error":null,"status":"in_progress"}}
+{"type":"item.completed","item":{"id":"item_5","type":"mcp_tool_call","server":"skillman","tool":"search_skills","arguments":{"task":"threejs webgl2 pbr lighting"},"result":null,"error":{"message":"MCP tool call cancelled: interactive approval is unavailable in exec mode"},"status":"failed"}}
+{"type":"item.completed","item":{"id":"item_4","type":"tool_call","tool":"exec"}}
+{"type":"item.completed","item":{"id":"item_6","type":"agent_message","text":"Skillman search was blocked because interactive approval is unavailable.","phase":"final_answer"}}
+{"type":"turn.completed","usage":{"input_tokens":52086,"cached_input_tokens":48495,"cache_write_input_tokens":0,"output_tokens":157,"reasoning_output_tokens":0}}

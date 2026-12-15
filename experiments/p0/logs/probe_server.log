@@ -1,0 +1,7 @@
+{"ts": 1797309904.2405422, "method": "initialize", "id": 1, "params": {"protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "p0-probe", "version": "0.1"}}}
+{"ts": 1797309904.2421153, "method": "notifications/initialized", "id": null, "params": {}}
+{"ts": 1797309904.2429123, "method": "tools/list", "id": 2, "params": {}}
+{"ts": 1797309904.243719, "method": "tools/call", "id": 3, "params": {"name": "search_skills", "arguments": {"task": "threejs webgl2 pbr lighting", "limit": 3}}}
+{"ts": 1797309904.245232, "tool": "search_skills", "result_ids": ["threejs-pbr", "blender-glb-export"]}
+{"ts": 1797309904.246203, "method": "tools/call", "id": 4, "params": {"name": "load_skill", "arguments": {"id": "threejs-pbr"}}}
+{"ts": 1797309904.2470806, "tool": "load_skill", "id_arg": "threejs-pbr", "status": "ok"}

@@ -1,0 +1,4 @@
+{"ts": 1797310144.770033, "method": "server/discover", "id": 0, "params": {"_meta": {"io.modelcontextprotocol/protocolVersion": "2026-07-28", "io.modelcontextprotocol/clientInfo": {"name": "codex-mcp-client", "title": "Codex", "version": "0.178.0-alpha.5"}, "io.modelcontextprotocol/clientCapabilities": {"experimental": {"codex/auth-change": {}}, "extensions": {"codex/connection-lease": {}}, "elicitation": {"form": {}, "url": {}}}}}}
+{"ts": 1797310144.7726038, "method": "initialize", "id": 1, "params": {"protocolVersion": "2025-06-18", "capabilities": {"experimental": {"codex/auth-change": {}}, "extensions": {"codex/connection-lease": {}}, "elicitation": {"form": {}, "url": {}}}, "clientInfo": {"name": "codex-mcp-client", "title": "Codex", "version": "0.178.0-alpha.5"}}}
+{"ts": 1797310144.7739375, "method": "notifications/initialized", "id": null, "params": {}}
+{"ts": 1797310144.774884, "method": "tools/list", "id": 2, "params": {"_meta": {"progressToken": 0}}}
