@@ -1,0 +1,14 @@
+{
+  "directions": ["fairygui", "canvas-dom-ui", "ui-animation"],
+  "keywords": ["FairyGUI UI Design", "FGUI 包搭建", "设计图还原", "控制器/Gear", "组件 XML", "GList", "发布", "UI 动画", "FairyGUI 编辑器", "FairyGUI 运行时"],
+  "triggers": ["搭建 FairyGUI 包", "从设计图做 FGUI 界面", "FGUI 组件/控制器/Gear", "FairyGUI 列表与弹窗", "FGUI 包发布与预览"],
+  "tags": ["fairygui", "fgui", "ui", "canvas", "design", "xml", "gear", "controller"],
+  "phases": ["ui", "design", "polish"],
+  "aliases": ["fgui-ui", "fairygui-ui-design"],
+  "recommendation": {
+    "score": 88,
+    "level": "A",
+    "reason": "从 p_one_more_pack 项目拆分出的实战 FairyGUI UI 设计与制作技能：覆盖设计图清点、9-slice、SVN 素材同步、组件/控制器/Gear、列表、XML 生成、编辑器预览与发布，附 references 与 Python 校验/编辑脚本。"
+  },
+  "mcp": ["kaohum-fairygui-mcp", "fgui-agent-bridge-mcp", "playwright-mcp"]
+}

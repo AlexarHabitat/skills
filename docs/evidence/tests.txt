@@ -1,3 +1,9 @@
+test_apply_annotations_and_show (test_core.CurationAnnotationTests.test_apply_annotations_and_show) ... ok
+test_direction_min_score_and_keyword_filters (test_core.CurationAnnotationTests.test_direction_min_score_and_keyword_filters) ... ok
+test_gbk_skill_md_fallback (test_core.CurationAnnotationTests.test_gbk_skill_md_fallback) ... ok
+test_import_path_accepts_annotations (test_core.CurationAnnotationTests.test_import_path_accepts_annotations) ... ok
+test_list_skills_filters (test_core.CurationAnnotationTests.test_list_skills_filters) ... ok
+test_sort_by_recommendation (test_core.CurationAnnotationTests.test_sort_by_recommendation) ... ok
 test_chinese_synonym_search (test_core.ImportAndSearchTests.test_chinese_synonym_search) ... ok
 test_constraint_filtering_webgpu_under_webgl2_profile (test_core.ImportAndSearchTests.test_constraint_filtering_webgpu_under_webgl2_profile) ... ok
 test_empty_result_is_legal (test_core.ImportAndSearchTests.test_empty_result_is_legal) ... ok
@@ -26,8 +32,9 @@ test_01_handshake_and_tools (test_mcp_cli.McpStdioTests.test_01_handshake_and_to
 test_02_search_load_references_report (test_mcp_cli.McpStdioTests.test_02_search_load_references_report) ... ok
 test_03_unknown_tool_and_empty_search (test_mcp_cli.McpStdioTests.test_03_unknown_tool_and_empty_search) ... ok
 test_04_logs_and_db_side_effects (test_mcp_cli.McpStdioTests.test_04_logs_and_db_side_effects) ... ok
+test_05_annotation_filters_over_mcp (test_mcp_cli.McpStdioTests.test_05_annotation_filters_over_mcp) ... ok
 
 ----------------------------------------------------------------------
-Ran 28 tests in 8.750s
+Ran 35 tests in 12.048s
 
 OK

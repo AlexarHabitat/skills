@@ -9,9 +9,10 @@
   profiles/ manifests/ overrides/ quarantine/ benchmarks/ runtime/ adapters/ logs/
 ```
 
-- Schema 版本存于 SQLite `PRAGMA user_version`（当前 `1`，见 `src/skill_manager/db.py` `SCHEMA_VERSION`）。
+- Schema 版本存于 SQLite `PRAGMA user_version`（当前 `2`，见 `src/skill_manager/db.py` `SCHEMA_VERSION`）。
+- **v1 → v2 自动迁移**：`init_workspace()` / `connect()` 调用 `migrate()`；当 `user_version < 2` 时给 `skills` 表追加 `directions_json / keywords_json / recommend_score / recommend_level / recommend_reason / mcp_json` 列并更新 `user_version`。已有技能数据不受影响；升级后建议运行 `doctor` 并重建一次 FTS（`registry.rebuild_all_fts`）。
 - `doctor` 校验 `schema_version`、目录、FTS 计数、store 文件存在性、所有 active 版本的内容哈希。
-- **迁移约定**：新版本 schema 变更时，在 `db.py` 中递增 `SCHEMA_VERSION` 并追加一次性迁移函数（`ALTER TABLE` / 重建 FTS）；本仓库 v1 尚无需迁移脚本。迁移前先做 `.sqlite` 文件备份（见下节）。
+- 迁移前先做 `.sqlite` 文件备份（见下节）。
 
 ## 2. 重建索引
 
@@ -61,6 +62,14 @@ python skillman.py --home <new-home> doctor
 - **版本锁定**：`plan create` 生成的 `manifests/<name>.json` 固定每个 need 的 `id / version_id / revision / content_hash / status / score`；`load_skill` 支持传 `revision`（revision、content_hash 或其前缀、version_id）锁定读取。
 - **回滚**：`rollback <skill-id> [--to-version <n>]` 原子切换 `skills.active_version_id`，同步 compat 并重建 FTS；回滚后 `doctor` 验证 active 哈希与 store 一致。
 - **生命周期**：`review <id> --status reviewed|tested|stable|deprecated|quarantined`（作用于当前 active 版本）。`deprecated`/`quarantined` 不参与检索与解析。
+
+## 4.1 策展标注（directions / score / mcp）
+
+- 标注来源：技能目录内 sidecar `skill-manager.json`（解析器读取 `directions/keywords/recommendation/mcp`），或集中标注文件 `curated/annotations.json`（键为技能 ID）。
+- 更新标注：`python skillman.py --home <home> annotate --file curated/annotations.json`。`import_path(..., annotations={id: {...}})` 也会在导入时写入。
+- 重建精选集：`python scripts/build_curation.py --clones <克隆目录> --home <home>` 生成 `curated/sources.json|annotations.json|mcp.json` 与 `docs/curated-catalog.md`；`python scripts/curate.py --home <home> [--clones-dir <缓存>]` 按 `sources.json` 的固定 commit 克隆/导入并应用标注（可重复执行，内容哈希幂等）。
+- 许可证 `UNKNOWN`（无 LICENSE 文件）的仓库只做本地导入参考；标 `reviewed` 的隔离技能记录在 `curated/sources.json` 的 `reviewed_ids`（目前仅 crain99，命中 `curl|bash` 为 nvm 官方安装说明，已人工复核）。
+- 修改阈值/同义词后需重建 FTS 才对新索引生效：`registry.rebuild_all_fts(conn, home)`（繁简归一化在入索引与查询时都会应用）。
 
 ## 5. 来源与许可
 

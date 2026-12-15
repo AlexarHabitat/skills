@@ -1,28 +1,86 @@
-SKILL MANAGER CATALOG EVIDENCE (generated from data/skillman-home)
-schema_version: 1
-total skills: 251 total versions: 251
+SKILL MANAGER CATALOG EVIDENCE (data/skillman-home)
+
+total skills: 403
+annotated skills: 223
+curated sources: 46 (local=1, github=45)
+curated new skills: 152
+mcp servers: 18 main + 2 auxiliary
+schema_version: 2
 
 per namespace:
-  arjun988-blender   95
-  cloudai-threejs    13
-  el4cteo-blender    32
-  gamedev            18
-  gamedev-awesome    83
-  majid-threejs-game 10
+  agentic-gamedev-skills         12
+  apex-re                        1
+  arjun988-blender               95
+  blender-ai-character           1
+  cc-blender-skill               8
+  cesartevisual-threejs          5
+  ch3aly-juice                   1
+  claudedesignskills             1
+  cloudai-threejs                13
+  crain99-cocos-re               1
+  dailiduzhou-cocos              1
+  dream-loop                     1
+  dylantarre-animation-principles 11
+  effekseer-vfx                  2
+  el4cteo-blender                32
+  experience-engine              1
+  fairygui-automation            1
+  fgui-agent-bridge              1
+  full-aigc-blender              9
+  funplay-skill                  2
+  game-re-skills                 2
+  gamedev                        18
+  gamedev-awesome                83
+  generative-media-skills        4
+  gstack-game                    12
+  hsiaozzz-cocos                 1
+  iart-motion-design-skills      3
+  iart-motion-skills             3
+  iart-webgl-animation           3
+  il2cpp-to-csharp               1
+  image-to-sculpt                1
+  kevinbadi-blender              8
+  local                          1
+  lottiefiles-motion-design      1
+  majid-blender-game             1
+  majid-threejs-game             10
+  mblode-agent-skills            3
+  meshy-3d-agent                 1
+  openfairygui                   2
+  pixijs                         3
+  pomodiary-wechat               1
+  reversemcp                     12
+  secskills                      2
+  skill-fgui                     1
+  unity-asset-extraction         1
+  unity-juice-skills             12
+  vajoy-douyin                   1
+  wade-awesome-cn                7
+  wechat-decompile               1
+  wondelai-skills                1
+  xyreverse                      2
+  zpqq-skills                    2
 
-sources:
-  arjun988-blender   type=git license=MIT revision=7b6c2b12b00c url=https://github.com/arjun988/blender-skills
-  cloudai-threejs    type=git license=MIT revision=0e181866f095 url=https://github.com/CloudAI-X/threejs-skills
-  el4cteo-blender    type=git license=MIT revision=ab56338e2c78 url=https://github.com/EL4CTEO/blender-skills
-  gamedev            type=local license=MIT revision=local url=D:\skills\samples\skills
-  gamedev-awesome    type=git license=Apache-2.0 revision=b673603e9cbb url=https://github.com/gamedev-skills/awesome-gamedev-agent-skills
-  majid-threejs-game type=git license=MIT revision=def2d5b2525b url=https://github.com/majidmanzarpour/threejs-game-skills
+direction coverage (skills per direction, multi-label):
+  threejs-rendering    43
+  blender-procedural   40
+  game-paradigm        34
+  ui-animation         26
+  game-motion          24
+  unpack-decompile     23
+  game-feel            22
+  ai-3d-generation     19
+  vfx-particles        14
+  cocos-creator        14
+  canvas-dom-ui        13
+  rigging-animation    9
+  transition-fx        9
+  fairygui             6
+  minigame             6
+  pixi                 4
 
-statuses:
-  imported: 251
-
-profiles:
-  blender-assets: {"engine": "blender"} budget=12000
-  cocos-creator: {"engine": "cocos-creator"} budget=10000
-  threejs-browser: {"engine": "threejs", "renderer": "webgl2", "platform": "browser"} budget=12000
-  threejs-douyin: {"engine": "threejs", "renderer": "webgl2", "platform": "douyin-minigame", "requires_dom": false} budget=8000
+recommendation levels:
+  -: 180
+  A: 142
+  B: 44
+  S: 37

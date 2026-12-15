@@ -1,0 +1,408 @@
+{
+  "generated_at": "2026-12-15T06:11:32+00:00",
+  "directions": [
+    {
+      "id": "threejs-rendering",
+      "name": "Three.js 高端渲染管线",
+      "description": "PBR 材质、后处理、Shader、WebGPU、粒子与 Three.js 性能/画面表现"
+    },
+    {
+      "id": "blender-procedural",
+      "name": "Blender 程序化建模",
+      "description": "Geometry Nodes、程序化/参考驱动建模、重拓扑、雕刻、材质烘焙与资产流水线"
+    },
+    {
+      "id": "ai-3d-generation",
+      "name": "公开模型下载 + AI 模型生成 / 图生模型",
+      "description": "Meshy/Tripo/Hunyuan3D 等 AI 3D 生成、图生 3D、Poly Haven/Sketchfab 公开素材"
+    },
+    {
+      "id": "rigging-animation",
+      "name": "骨骼绑定与动画",
+      "description": "角色绑定、蒙皮权重、IK、面部 Shape Key、动画与动作制作"
+    },
+    {
+      "id": "vfx-particles",
+      "name": "动效与粒子特效",
+      "description": "粒子系统、Shader 特效、VFX 制作与评审（Effekseer/WebGL/Niagara 等）"
+    },
+    {
+      "id": "cocos-creator",
+      "name": "Cocos Creator 编辑器与调试",
+      "description": "Cocos Creator 3.x/2.x 开发、编辑器与 CLI 调试、UI/分包/热更/DrawCall/构建"
+    },
+    {
+      "id": "fairygui",
+      "name": "FairyGUI 编辑器与运行时",
+      "description": "FairyGUI/FGUI 包与组件 XML、编辑器自动化、运行时接入与发布"
+    },
+    {
+      "id": "pixi",
+      "name": "Pixi.js",
+      "description": "PixiJS v8 核心、场景/粒子、3D 与音频（官方技能）"
+    },
+    {
+      "id": "minigame",
+      "name": "抖音 / 微信小游戏",
+      "description": "抖音/微信小游戏接入、分包、审核、发布、调试与反编译"
+    },
+    {
+      "id": "canvas-dom-ui",
+      "name": "单一 Canvas 的 DOM UI 转化",
+      "description": "DOM/CSS 界面 → 单 Canvas/FairyGUI 的组件映射、布局、状态、动效与验收"
+    },
+    {
+      "id": "unpack-decompile",
+      "name": "项目解包与反编译",
+      "description": "Three.js/Web、Unity、Cocos Creator、UE、Godot 的资产/脚本解包、IL2CPP 与逆向分析"
+    },
+    {
+      "id": "game-paradigm",
+      "name": "游戏开发范式",
+      "description": "游戏设计宪法/体验引擎、玩法与规则设计、原型迭代、平衡与可玩性评审、生产流程"
+    },
+    {
+      "id": "game-motion",
+      "name": "游戏动效",
+      "description": "动画原则、Timing/Easing、节奏与编排、动态视觉方向、程序化动效与反馈"
+    },
+    {
+      "id": "game-feel",
+      "name": "打击感调校",
+      "description": "顿帧/受击反馈/屏幕震动/挤压拉伸/闪白/镜头与音效反馈/juice 手感调校与审计"
+    },
+    {
+      "id": "ui-animation",
+      "name": "UI 动画",
+      "description": "微交互、按钮/列表/弹层/加载态动画、入场退场、反馈指示与 UI 动效验收"
+    },
+    {
+      "id": "transition-fx",
+      "name": "转场特效",
+      "description": "页面/场景转场序列、过渡动效、加载与入场/退场切换、转场视觉风格"
+    }
+  ],
+  "direction_mcp": {
+    "threejs-rendering": [
+      "playwright-mcp",
+      "chrome-devtools-mcp"
+    ],
+    "blender-procedural": [
+      "blender-mcp"
+    ],
+    "ai-3d-generation": [
+      "blender-mcp",
+      "meshy-mcp",
+      "tripo-mcp",
+      "sozai-search-mcp",
+      "sketchfab-mcp"
+    ],
+    "rigging-animation": [
+      "blender-mcp"
+    ],
+    "vfx-particles": [
+      "blender-mcp",
+      "playwright-mcp",
+      "chrome-devtools-mcp"
+    ],
+    "cocos-creator": [
+      "funplay-cocos-mcp",
+      "cc-3-8-x-mcp",
+      "cocos-mcp-server",
+      "cocos-ai-mcp"
+    ],
+    "fairygui": [
+      "kaohum-fairygui-mcp",
+      "fgui-agent-bridge-mcp"
+    ],
+    "pixi": [
+      "playwright-mcp",
+      "chrome-devtools-mcp"
+    ],
+    "minigame": [
+      "wechat-devtools-mcp",
+      "wechat-dev-mcp",
+      "playwright-mcp"
+    ],
+    "canvas-dom-ui": [
+      "kaohum-fairygui-mcp",
+      "fgui-agent-bridge-mcp",
+      "playwright-mcp"
+    ],
+    "unpack-decompile": [
+      "ghidra-mcp",
+      "ida-pro-mcp",
+      "chrome-devtools-mcp"
+    ],
+    "game-paradigm": [
+      "playwright-mcp"
+    ],
+    "game-motion": [
+      "playwright-mcp",
+      "chrome-devtools-mcp"
+    ],
+    "game-feel": [
+      "funplay-unity-mcp",
+      "playwright-mcp"
+    ],
+    "ui-animation": [
+      "playwright-mcp",
+      "chrome-devtools-mcp"
+    ],
+    "transition-fx": [
+      "playwright-mcp",
+      "chrome-devtools-mcp"
+    ]
+  },
+  "mcps": {
+    "blender-mcp": {
+      "name": "Blender MCP (mcp-for-blender)",
+      "repo": "ahujasid/mcp-for-blender",
+      "url": "https://github.com/ahujasid/mcp-for-blender",
+      "license": "GPL-3.0",
+      "stars": 39070,
+      "directions": [
+        "blender-procedural",
+        "rigging-animation",
+        "vfx-particles",
+        "ai-3d-generation"
+      ],
+      "summary": "社区最流行的 Blender MCP：让 Agent 直接操作 Blender 场景、建模、材质与渲染（需安装 Blender 插件）。",
+      "usage": "配合 blender-mcp-setup / Blender 类技能使用；GPL-3.0 注意分发约束。"
+    },
+    "sozai-search-mcp": {
+      "name": "Sozai Search MCP",
+      "repo": "kanaworksai-hue/sozai-search-mcp",
+      "url": "https://github.com/kanaworksai-hue/sozai-search-mcp",
+      "license": "MIT",
+      "stars": 64,
+      "directions": [
+        "ai-3d-generation"
+      ],
+      "summary": "搜索约 36,000 个免费（多为 CC0）3D 模型、材质和 HDRI，并返回真实尺寸，适合“公开模型下载”。",
+      "usage": "检索 CC0 素材后让 Blender 脚本/人工下载导入。"
+    },
+    "sketchfab-mcp": {
+      "name": "Sketchfab MCP",
+      "repo": "gregkop/sketchfab-mcp-server",
+      "url": "https://github.com/gregkop/sketchfab-mcp-server",
+      "license": "UNKNOWN (no LICENSE file)",
+      "stars": 51,
+      "directions": [
+        "ai-3d-generation"
+      ],
+      "summary": "发现、浏览并下载 Sketchfab 3D 模型（需要 Sketchfab API 凭据）。",
+      "usage": "公开模型检索/下载；使用前确认模型许可与仓库许可证。"
+    },
+    "meshy-mcp": {
+      "name": "Meshy MCP Server",
+      "repo": "meshy-dev/meshy-mcp-server",
+      "url": "https://github.com/meshy-dev/meshy-mcp-server",
+      "license": "MIT",
+      "stars": 109,
+      "directions": [
+        "ai-3d-generation"
+      ],
+      "summary": "Meshy AI 3D 生成平台 MCP：文生/图生 3D、任务查询与模型下载。",
+      "usage": "需要 Meshy API Key；生成资产可交给 Blender 技能后处理。"
+    },
+    "tripo-mcp": {
+      "name": "Tripo Studio MCP",
+      "repo": "tripo-developer/tripo-studio-mcp",
+      "url": "https://github.com/tripo-developer/tripo-studio-mcp",
+      "license": "见仓库 LICENSE",
+      "stars": null,
+      "directions": [
+        "ai-3d-generation"
+      ],
+      "summary": "Tripo 3D 生成（文生/图生模型）与资产管理 MCP。",
+      "usage": "需要 Tripo 账号/API；与 tripo-3d 技能配套。"
+    },
+    "playwright-mcp": {
+      "name": "Playwright MCP",
+      "repo": "microsoft/playwright-mcp",
+      "url": "https://github.com/microsoft/playwright-mcp",
+      "license": "Apache-2.0",
+      "stars": 41043,
+      "directions": [
+        "threejs-rendering",
+        "pixi",
+        "canvas-dom-ui",
+        "minigame",
+        "vfx-particles",
+        "unpack-decompile"
+      ],
+      "summary": "浏览器自动化 MCP：导航、截图、点击、读取控制台，适合验证 WebGL/Canvas 渲染与交互回归。",
+      "usage": "Three.js/Pixi/单 Canvas UI 的截图与交互验收；也可用于 H5 小游戏调试。"
+    },
+    "chrome-devtools-mcp": {
+      "name": "Chrome DevTools MCP",
+      "repo": "ChromeDevTools/chrome-devtools-mcp",
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "license": "BSD-3-Clause",
+      "stars": 63672,
+      "directions": [
+        "threejs-rendering",
+        "pixi",
+        "canvas-dom-ui",
+        "minigame",
+        "unpack-decompile"
+      ],
+      "summary": "Chrome DevTools for agents：性能 trace、网络、Console、DOM 与 WebGL 调试。",
+      "usage": "定位 Three.js/Pixi 帧率与 Draw Call 问题；Web 端 JS 逆向时抓请求与调试。"
+    },
+    "funplay-cocos-mcp": {
+      "name": "Funplay Cocos MCP",
+      "repo": "FunplayAI/funplay-cocos-mcp",
+      "url": "https://github.com/FunplayAI/funplay-cocos-mcp",
+      "license": "MIT",
+      "stars": 462,
+      "directions": [
+        "cocos-creator"
+      ],
+      "summary": "Cocos Creator 编辑器 MCP：execute_javascript、资源依赖、截图、prompts/resources。",
+      "usage": "Cocos Creator 3.x 编辑器内操作与检查；MIT 可商用评估。"
+    },
+    "cc-3-8-x-mcp": {
+      "name": "Cocos Creator 3.8.x MCP (cc-3-8-x-mcp)",
+      "repo": "HappyLifeOk/cc-3-8-x-mcp",
+      "url": "https://github.com/HappyLifeOk/cc-3-8-x-mcp",
+      "license": "Apache-2.0",
+      "stars": 165,
+      "directions": [
+        "cocos-creator"
+      ],
+      "summary": "Cocos Creator 3.8.x 的 MCP 服务 + 离线 CLI：场景/资源/预览/构建/进程控制，含 headless prefab 读写。",
+      "usage": "适合自动化构建与 prefab/场景检查。"
+    },
+    "cocos-mcp-server": {
+      "name": "Cocos MCP Server (DaxianLee)",
+      "repo": "DaxianLee/cocos-mcp-server",
+      "url": "https://github.com/DaxianLee/cocos-mcp-server",
+      "license": "UNKNOWN (no LICENSE file)",
+      "stars": 1519,
+      "directions": [
+        "cocos-creator"
+      ],
+      "summary": "Cocos Creator 3.8+ 的 MCP 服务插件（社区流行）。",
+      "usage": "无 LICENSE 文件，商用/再分发前需评估许可。"
+    },
+    "cocos-ai-mcp": {
+      "name": "Cocos AI MCP (chenShengBiao)",
+      "repo": "chenShengBiao/cocos-ai-mcp",
+      "url": "https://github.com/chenShengBiao/cocos-ai-mcp",
+      "license": "MIT",
+      "stars": 35,
+      "directions": [
+        "cocos-creator"
+      ],
+      "summary": "Cocos Creator 3.8 全流程 MCP（42 个工具）+ Skill。",
+      "usage": "MIT，工具覆盖广，适合与 Cocos 技能协同。"
+    },
+    "kaohum-fairygui-mcp": {
+      "name": "FairyGUI MCP (kaohum)",
+      "repo": "kaohum/FairyGUI-MCP",
+      "url": "https://github.com/kaohum/FairyGUI-MCP",
+      "license": "MIT",
+      "stars": 42,
+      "directions": [
+        "fairygui",
+        "canvas-dom-ui"
+      ],
+      "summary": "FairyGUI 编辑器自动化 MCP 工具集，让 AI 操作编辑器。",
+      "usage": "MIT；配合 fairygui-editor / fgui-ui-design 技能。"
+    },
+    "fgui-agent-bridge-mcp": {
+      "name": "FairyGUI Agent Bridge",
+      "repo": "Wilson520403/fgui-agent-bridge",
+      "url": "https://github.com/Wilson520403/fgui-agent-bridge",
+      "license": "MIT",
+      "stars": 93,
+      "directions": [
+        "fairygui",
+        "canvas-dom-ui"
+      ],
+      "summary": "通过 MCP、CLI 与本地 JSON 队列安全操作 FairyGUI Editor；另有 957685825/fgui-agent-bridge 持续维护版。",
+      "usage": "适合需要可审计操作队列的 FairyGUI 自动化场景。"
+    },
+    "wechat-devtools-mcp": {
+      "name": "WeChat DevTools MCP (WaterTian)",
+      "repo": "WaterTian/wechat-devtools-mcp",
+      "url": "https://github.com/WaterTian/wechat-devtools-mcp",
+      "license": "MIT",
+      "stars": 179,
+      "directions": [
+        "minigame"
+      ],
+      "summary": "MCP server + Skill for WeChat DevTools：编译、预览、调试与自动测试小程序/小游戏。",
+      "usage": "微信小游戏/小程序开发调试；需要本机微信开发者工具。"
+    },
+    "wechat-dev-mcp": {
+      "name": "WeChat Dev MCP (jiawei686)",
+      "repo": "jiawei686/wechat-dev-mcp",
+      "url": "https://github.com/jiawei686/wechat-dev-mcp",
+      "license": "MIT",
+      "stars": 21,
+      "directions": [
+        "minigame"
+      ],
+      "summary": "微信开发者工具调试 MCP：截图、模拟触控、读日志、一键重开。",
+      "usage": "配合 wechat-devtools-mcp 或独立使用；配套 wechat-dev-skill。"
+    },
+    "ghidra-mcp": {
+      "name": "GhidraMCP",
+      "repo": "LaurieWired/GhidraMCP",
+      "url": "https://github.com/LaurieWired/GhidraMCP",
+      "license": "Apache-2.0",
+      "stars": 12268,
+      "directions": [
+        "unpack-decompile"
+      ],
+      "summary": "Ghidra MCP：暴露反编译/反汇编/函数与交叉引用，让 Agent 辅助二进制逆向。",
+      "usage": "Unity IL2CPP/UE/原生库分析；需要 Ghidra 与插件。"
+    },
+    "ida-pro-mcp": {
+      "name": "IDA Pro MCP",
+      "repo": "mrexodia/ida-pro-mcp",
+      "url": "https://github.com/mrexodia/ida-pro-mcp",
+      "license": "MIT",
+      "stars": 13758,
+      "directions": [
+        "unpack-decompile"
+      ],
+      "summary": "IDA Pro MCP：AI 助手查询反编译结果、重命名、查看交叉引用等。",
+      "usage": "需要 IDA Pro 许可证；与 apex-re / reversemcp 技能配合。"
+    },
+    "funplay-unity-mcp": {
+      "name": "Funplay Unity MCP",
+      "repo": "FunplayAI/funplay-unity-mcp",
+      "url": "https://github.com/FunplayAI/funplay-unity-mcp",
+      "license": "MIT",
+      "stars": 339,
+      "directions": [
+        "game-feel",
+        "ui-animation"
+      ],
+      "summary": "Unity Editor MCP：execute_code、输入模拟、截图、Play 模式自动化，适合验证打击感/UI 动效调整效果。",
+      "usage": "配合 unity-juice-skills 等 Unity 手感/UI 动画技能做 Play 模式验证。"
+    }
+  },
+  "auxiliary_mcps": {
+    "godot-mcp": {
+      "name": "Godot MCP (Coding-Solo)",
+      "repo": "Coding-Solo/godot-mcp",
+      "url": "https://github.com/Coding-Solo/godot-mcp",
+      "license": "MIT",
+      "stars": 7078,
+      "summary": "Godot 引擎启动/运行/调试 MCP（Godot 项目验证，不直接解包 PCK）。"
+    },
+    "unreal-mcp": {
+      "name": "Unreal MCP (ChiR24)",
+      "repo": "ChiR24/Unreal_mcp",
+      "url": "https://github.com/ChiR24/Unreal_mcp",
+      "license": "MIT",
+      "stars": 1102,
+      "summary": "UE MCP（C++ 自动化桥）：控制/检查 Unreal Engine 编辑器。"
+    }
+  }
+}

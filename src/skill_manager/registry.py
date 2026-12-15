@@ -17,9 +17,9 @@ from .db import DEFAULT_DIRS, connect, init_workspace
 from .textsearch import build_index_tokens
 
 VALID_STATUSES = ("discovered", "imported", "reviewed", "tested", "stable", "deprecated", "quarantined")
-MAX_FILES = 300
-MAX_FILE_BYTES = 2 * 1024 * 1024
-MAX_TOTAL_BYTES = 20 * 1024 * 1024
+MAX_FILES = 2000
+MAX_FILE_BYTES = 8 * 1024 * 1024
+MAX_TOTAL_BYTES = 30 * 1024 * 1024
 SKIP_DIRS = {".git", "node_modules", ".venv", "venv", "__pycache__", ".mypy_cache", ".pytest_cache"}
 
 
@@ -266,6 +266,114 @@ def _upsert_source(conn, source_id: str, src_type: str, url: str, revision: str 
         )
 
 
+def _level_for(score: int | None) -> str | None:
+    if score is None:
+        return None
+    if score >= 90:
+        return "S"
+    if score >= 80:
+        return "A"
+    if score >= 70:
+        return "B"
+    return "C"
+
+
+def _normalize_annotation(ann: dict | None) -> dict | None:
+    if not ann:
+        return None
+    rec = ann.get("recommendation") if isinstance(ann.get("recommendation"), dict) else {}
+    score_raw = ann.get("score", ann.get("recommend_score", rec.get("score")))
+    try:
+        score = int(score_raw) if score_raw is not None and str(score_raw).strip() != "" else None
+    except (TypeError, ValueError):
+        score = None
+    level = ann.get("level", ann.get("recommend_level", rec.get("level"))) or _level_for(score)
+    reason = ann.get("reason", ann.get("recommend_reason", rec.get("reason")))
+    directions = []
+    for d in ann.get("directions") or []:
+        d = str(d).strip().lower()
+        if d and d not in directions:
+            directions.append(d)
+    keywords = []
+    for k in ann.get("keywords") or []:
+        k = str(k).strip()
+        if k and k not in keywords:
+            keywords.append(k)
+    mcp = []
+    for m in ann.get("mcp") or []:
+        m = str(m).strip().lower()
+        if m and m not in mcp:
+            mcp.append(m)
+    return {
+        "directions": directions,
+        "keywords": keywords,
+        "score": score,
+        "level": str(level) if level else None,
+        "reason": str(reason) if reason else None,
+        "mcp": mcp,
+    }
+
+
+def _merge_annotation(parsed: dict, ann: dict | None) -> dict | None:
+    base = {
+        "directions": [str(d).lower() for d in parsed.get("directions", [])],
+        "keywords": list(parsed.get("keywords", [])),
+        "score": parsed.get("recommend_score"),
+        "level": parsed.get("recommend_level"),
+        "reason": parsed.get("recommend_reason"),
+        "mcp": [str(m).lower() for m in parsed.get("mcp", [])],
+    }
+    norm = _normalize_annotation(ann)
+    if norm is None:
+        return base if any(base.values()) else None
+    merged = dict(base)
+    for key in ("directions", "keywords", "mcp"):
+        if norm.get(key):
+            merged[key] = norm[key]
+    for key in ("score", "level", "reason"):
+        if norm.get(key) is not None:
+            merged[key] = norm[key]
+    if merged.get("level") is None:
+        merged["level"] = _level_for(merged.get("score"))
+    return merged
+
+
+def _write_annotation(conn, skill_id: str, ann: dict) -> None:
+    conn.execute(
+        """UPDATE skills SET directions_json=?, keywords_json=?, recommend_score=?, recommend_level=?,
+               recommend_reason=?, mcp_json=?, updated_at=? WHERE id=?""",
+        (
+            json.dumps(ann.get("directions", []), ensure_ascii=False),
+            json.dumps(ann.get("keywords", []), ensure_ascii=False),
+            ann.get("score"),
+            ann.get("level"),
+            ann.get("reason"),
+            json.dumps(ann.get("mcp", []), ensure_ascii=False),
+            now_iso(),
+            skill_id,
+        ),
+    )
+
+
+def apply_annotations(conn, annotations: dict) -> dict:
+    """Apply curation annotations (directions/keywords/score/reason/mcp) to existing skills."""
+    updated: list[str] = []
+    missing: list[str] = []
+    for skill_id, raw in (annotations or {}).items():
+        if not conn.execute("SELECT 1 FROM skills WHERE id=?", (skill_id,)).fetchone():
+            missing.append(skill_id)
+            continue
+        ann = _normalize_annotation(raw)
+        if not ann:
+            continue
+        if ann.get("level") is None:
+            ann["level"] = _level_for(ann.get("score"))
+        _write_annotation(conn, skill_id, ann)
+        updated.append(skill_id)
+    conn.commit()
+    return {"updated": len(updated), "updated_ids": updated, "missing": missing}
+
+
 def import_path(
     conn,
     home: Path,
@@ -275,6 +383,8 @@ def import_path(
     source_type: str | None = None,
     license_override: str | None = None,
     status: str = "imported",
+    annotations: dict | None = None,
+    revision_override: str | None = None,
 ) -> dict:
     home = Path(home).expanduser().resolve()
     src_dir = Path(src_dir).expanduser().resolve()
@@ -284,11 +394,15 @@ def import_path(
         raise ValueError(f"invalid status: {status}")
     namespace = skill_parser.slugify(namespace or src_dir.name)
     source_id = namespace
-    if source_type == "git" or (src_dir / ".git").exists():
-        revision = git_head(src_dir)
+    if revision_override:
+        revision = revision_override
+        src_type = source_type or "git"
     else:
-        revision = None
-    src_type = source_type or ("git" if revision else "local")
+        if source_type == "git" or (src_dir / ".git").exists():
+            revision = git_head(src_dir)
+        else:
+            revision = None
+        src_type = source_type or ("git" if revision else "local")
     detected_license = license_override or detect_license(src_dir)
     if revision is None:
         revision = "local"
@@ -333,7 +447,10 @@ def import_path(
                         same2 = conn.execute("SELECT id FROM versions WHERE skill_id=? AND content_hash=?", (skill_id, content_hash)).fetchone()
                         if same2:
                             result = "unchanged"
+        ann = _merge_annotation(parsed, (annotations or {}).get(skill_id))
         if result == "unchanged":
+            if ann:
+                _write_annotation(conn, skill_id, ann)
             summary["unchanged"] += 1
             summary["skills"].append({"id": skill_id, "path": rel_path, "result": "unchanged", "content_hash": content_hash})
             continue
@@ -401,6 +518,8 @@ def import_path(
                     json.dumps(parsed["aliases"]), json.dumps(parsed["triggers"]), created, created,
                 ),
             )
+        if ann:
+            _write_annotation(conn, skill_id, ann)
         for rel in parsed["relations"]:
             target = _resolve_relation_target(conn, namespace, rel["target"])
             conn.execute(
@@ -426,12 +545,13 @@ def import_path(
 
 
 def import_source(conn, home: Path, source: str, namespace: str | None = None, ref: str | None = None,
-                  license_override: str | None = None, status: str = "imported") -> dict:
+                  license_override: str | None = None, status: str = "imported",
+                  annotations: dict | None = None) -> dict:
     """Import from a local path or a Git URL (shallow clone into a temp dir)."""
     from .utils import is_git_url  # local import to avoid cycles
     if not is_git_url(source):
         return import_path(conn, home, Path(source), namespace=namespace, source_url=str(Path(source).resolve()),
-                           license_override=license_override, status=status)
+                           license_override=license_override, status=status, annotations=annotations)
     tmp = Path(tempfile.mkdtemp(prefix="skillman-git-"))
     try:
         cmd = ["git", "clone", "--depth", "1", "-q"]
@@ -443,7 +563,7 @@ def import_source(conn, home: Path, source: str, namespace: str | None = None, r
             raise RuntimeError(f"git clone failed: {proc.stderr.strip() or proc.stdout.strip()}")
         ns = namespace or skill_parser.slugify(re.sub(r"\.git$", "", source.rstrip("/").split("/")[-1]))
         return import_path(conn, home, tmp / "repo", namespace=ns, source_url=source, source_type="git",
-                           license_override=license_override, status=status)
+                           license_override=license_override, status=status, annotations=annotations)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 

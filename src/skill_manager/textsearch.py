@@ -8,6 +8,8 @@ from __future__ import annotations
 
 import re
 
+from .zhconv import t2s
+
 ASCII_TOKEN_RE = re.compile(r"[a-z0-9]+")
 CJK_RUN_RE = re.compile(r"[\u4e00-\u9fff]+")
 
@@ -59,6 +61,16 @@ SYNONYM_GROUPS: list[list[str]] = [
     ["品牌", "brand", "branding"],
     ["幻灯片", "slides", "presentation"],
     ["设计", "design", "design-system"],
+    ["顿帧", "卡肉", "hitstop", "hit-stop", "hit pause", "freeze frame"],
+    ["打击感", "手感", "game feel", "juice"],
+    ["屏幕震动", "震屏", "screen shake", "shake"],
+    ["受击", "受击反馈", "hit reaction", "impact"],
+    ["转场", "transition", "transitioning"],
+    ["微交互", "microinteraction", "microinteractions"],
+    ["动效", "motion", "motion design"],
+    ["缓动", "easing", "tween"],
+    ["游戏", "game"],
+    ["范式", "paradigm"],
 ]
 
 SYNONYM_MAP: dict[str, set[str]] = {}
@@ -68,10 +80,10 @@ for _group in SYNONYM_GROUPS:
 
 
 def raw_tokens(text: str) -> list[str]:
-    """ASCII words + CJK bigrams (unigram for single-char runs)."""
+    """ASCII words + CJK bigrams (unigram for single-char runs), normalized to Simplified Chinese."""
     if not text:
         return []
-    text = text.lower()
+    text = t2s(text).lower()
     out: list[str] = []
     for m in ASCII_TOKEN_RE.finditer(text):
         tok = m.group(0)

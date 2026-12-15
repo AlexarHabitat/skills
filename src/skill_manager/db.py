@@ -18,7 +18,17 @@ DEFAULT_DIRS = (
     "logs",
 )
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
+
+# Columns added in schema v2 (curation: directions / keywords / recommendation / mcp).
+SKILL_ANNOTATION_COLUMNS = {
+    "directions_json": "TEXT NOT NULL DEFAULT '[]'",
+    "keywords_json": "TEXT NOT NULL DEFAULT '[]'",
+    "recommend_score": "INTEGER",
+    "recommend_level": "TEXT",
+    "recommend_reason": "TEXT",
+    "mcp_json": "TEXT NOT NULL DEFAULT '[]'",
+}
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS sources (
@@ -44,6 +54,12 @@ CREATE TABLE IF NOT EXISTS skills (
   phases_json TEXT NOT NULL DEFAULT '[]',
   aliases_json TEXT NOT NULL DEFAULT '[]',
   triggers_json TEXT NOT NULL DEFAULT '[]',
+  directions_json TEXT NOT NULL DEFAULT '[]',
+  keywords_json TEXT NOT NULL DEFAULT '[]',
+  recommend_score INTEGER,
+  recommend_level TEXT,
+  recommend_reason TEXT,
+  mcp_json TEXT NOT NULL DEFAULT '[]',
   created_at TEXT NOT NULL,
   updated_at TEXT NOT NULL
 );
@@ -162,13 +178,28 @@ def db_path(home: Path) -> Path:
     return Path(home) / "registry" / "skills.sqlite"
 
 
+def migrate(conn: sqlite3.Connection) -> int:
+    """Apply forward migrations in place. Returns the resulting user_version."""
+    version = conn.execute("PRAGMA user_version").fetchone()[0]
+    if version < SCHEMA_VERSION:
+        cols = {row[1] for row in conn.execute("PRAGMA table_info(skills)")}
+        for name, ddl in SKILL_ANNOTATION_COLUMNS.items():
+            if name not in cols:
+                conn.execute(f"ALTER TABLE skills ADD COLUMN {name} {ddl}")
+        conn.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")
+        conn.commit()
+        version = SCHEMA_VERSION
+    return version
+
+
 def init_workspace(home: Path) -> Path:
     home = Path(home).expanduser().resolve()
     for d in DEFAULT_DIRS:
         (home / d).mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(str(db_path(home)))
+    conn.row_factory = sqlite3.Row
     conn.executescript(SCHEMA)
-    conn.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")
+    migrate(conn)
     conn.commit()
     conn.close()
     return home
@@ -183,4 +214,5 @@ def connect(home: Path) -> sqlite3.Connection:
     conn = sqlite3.connect(str(path))
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
+    migrate(conn)
     return conn

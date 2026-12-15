@@ -184,6 +184,17 @@ def _norm_list(values: list[str]) -> list[str]:
     return seen
 
 
+def read_text_auto(path: Path) -> str:
+    """Read text that may be UTF-8 or legacy GBK/GB18030 (common in Chinese-authored skills)."""
+    data = Path(path).read_bytes()
+    for enc in ("utf-8", "gb18030"):
+        try:
+            return data.decode(enc)
+        except UnicodeDecodeError:
+            continue
+    return data.decode("utf-8", errors="replace")
+
+
 def scan_security(skill_dir: Path) -> list[dict]:
     """Heuristic static scan of all text files in a skill dir. Not a security guarantee."""
     flags: list[dict] = []
@@ -214,7 +225,7 @@ def parse_skill_dir(skill_dir: Path) -> dict:
     skill_md = skill_dir / "SKILL.md"
     if not skill_md.is_file():
         raise ValueError(f"SKILL.md not found in {skill_dir}")
-    text = skill_md.read_text(encoding="utf-8", errors="replace")
+    text = read_text_auto(skill_md)
     meta, body, had_fm = parse_frontmatter(text)
     warnings: list[str] = []
     if not had_fm:
@@ -235,7 +246,7 @@ def parse_skill_dir(skill_dir: Path) -> dict:
     sidecar_path = skill_dir / "skill-manager.json"
     if sidecar_path.is_file():
         try:
-            loaded = json.loads(sidecar_path.read_text(encoding="utf-8"))
+            loaded = json.loads(read_text_auto(sidecar_path))
             if isinstance(loaded, dict):
                 sidecar = loaded
             else:
@@ -289,6 +300,18 @@ def parse_skill_dir(skill_dir: Path) -> dict:
 
     security = scan_security(skill_dir)
     body_tokens = estimate_tokens(body)
+
+    directions = _norm_list(_as_list(sidecar.get("directions")) + _as_list(md_meta.get("directions")))
+    keywords = _as_list(sidecar.get("keywords")) + _as_list(md_meta.get("keywords"))
+    mcp_list = _norm_list(_as_list(sidecar.get("mcp")))
+    rec = sidecar.get("recommendation") if isinstance(sidecar.get("recommendation"), dict) else {}
+    rec_score_raw = sidecar.get("recommend_score", rec.get("score"))
+    try:
+        rec_score = int(rec_score_raw) if rec_score_raw is not None and str(rec_score_raw).strip() != "" else None
+    except (TypeError, ValueError):
+        rec_score = None
+    rec_level = sidecar.get("recommend_level") or rec.get("level")
+    rec_reason = sidecar.get("recommend_reason") or rec.get("reason")
     return {
         "name": name,
         "slug": slugify(name),
@@ -300,6 +323,12 @@ def parse_skill_dir(skill_dir: Path) -> dict:
         "triggers": _norm_list(triggers),
         "phases": _norm_list(phases),
         "aliases": _norm_list(aliases),
+        "directions": directions,
+        "keywords": _as_list(keywords),
+        "recommend_score": rec_score,
+        "recommend_level": str(rec_level) if rec_level else None,
+        "recommend_reason": str(rec_reason) if rec_reason else None,
+        "mcp": mcp_list,
         "compat": {
             "renderer": renderer,
             "platform": platform,

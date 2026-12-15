@@ -27,6 +27,10 @@ TOOLS = [
                 "constraints": {"type": "object", "description": "Hard constraints, e.g. {renderer:'webgl2', platform:'douyin-minigame', requires_dom:false}"},
                 "limit": {"type": "integer", "default": 5, "minimum": 1, "maximum": 20},
                 "allow_unverified": {"type": "boolean", "default": False},
+                "direction": {"type": "string", "description": "Filter by focus direction id, e.g. threejs-rendering, blender-procedural, unpack-decompile"},
+                "min_score": {"type": "integer", "description": "Only return skills whose curated recommendation score >= min_score (0-100)"},
+                "keyword": {"type": "string", "description": "Filter by keyword/direction/tag/name/description substring"},
+                "sort": {"type": "string", "enum": ["relevance", "recommend", "name"], "default": "relevance"},
             },
             "required": ["task"],
         },
@@ -118,6 +122,8 @@ class Server:
                 self.conn, self.home, task=str(args.get("task", "")), phase=args.get("phase"),
                 profile_name=args.get("profile"), constraints=args.get("constraints"),
                 limit=int(args.get("limit", 5)), allow_unverified=bool(args.get("allow_unverified", False)),
+                direction=args.get("direction"), min_score=args.get("min_score"), keyword=args.get("keyword"),
+                sort=str(args.get("sort", "relevance")),
             )
         if name == "resolve_skills":
             ids = args.get("ids") or []

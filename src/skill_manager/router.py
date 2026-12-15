@@ -11,6 +11,8 @@ from .textsearch import build_index_tokens, expand_tokens, fts_match_expr, raw_t
 from .utils import envelope_error, envelope_ok
 
 MAX_REFERENCE_BYTES = 64 * 1024
+# Below this weighted match score a hit is treated as noise (keeps "no match" semantics honest).
+MIN_RELEVANCE_SCORE = 0.06
 
 
 def _skill_record(conn, skill_id: str) -> dict | None:
@@ -147,8 +149,32 @@ def _body_token_set(conn, home: Path, skill_id: str, version_row) -> set[str]:
     return tokens
 
 
+def _annotation_filter(skill, direction: str | None, min_score: int | None, keyword: str | None):
+    reasons: list[str] = []
+    if direction:
+        dirs = [str(d).lower() for d in json.loads(skill["directions_json"] or "[]")]
+        if direction.strip().lower() not in dirs:
+            reasons.append(f"direction_filter: not in {direction}")
+    if min_score is not None:
+        sc = skill["recommend_score"]
+        if sc is None or sc < int(min_score):
+            reasons.append(f"min_score_filter: {sc} < {min_score}")
+    if keyword:
+        kw = keyword.strip().lower()
+        blob = " ".join(
+            json.loads(skill["keywords_json"] or "[]")
+            + json.loads(skill["directions_json"] or "[]")
+            + json.loads(skill["tags_json"] or "[]")
+        ).lower() + " " + (skill["original_name"] or "").lower() + " " + (skill["description"] or "").lower()
+        if kw not in blob:
+            reasons.append(f"keyword_filter: {keyword}")
+    return (len(reasons) == 0), reasons
+
+
 def search(conn, home: Path, task: str, phase: str | None = None, profile_name: str | None = None,
-           constraints: dict | None = None, limit: int = 5, allow_unverified: bool = False) -> dict:
+           constraints: dict | None = None, limit: int = 5, allow_unverified: bool = False,
+           direction: str | None = None, min_score: int | None = None, keyword: str | None = None,
+           sort: str = "relevance") -> dict:
     home = Path(home)
     limit = max(1, min(int(limit or 5), 20))
     profile = profiles_mod.get_profile(conn, profile_name) if profile_name else None
@@ -178,7 +204,7 @@ def search(conn, home: Path, task: str, phase: str | None = None, profile_name: 
 
     try:
         rows = conn.execute(
-            "SELECT skill_id FROM skill_fts WHERE tokens MATCH ? LIMIT 250",
+            "SELECT skill_id FROM skill_fts WHERE tokens MATCH ? ORDER BY bm25(skill_fts) LIMIT 400",
             (fts_match_expr(q_expanded),),
         ).fetchall()
     except Exception as exc:  # noqa: BLE001
@@ -198,6 +224,10 @@ def search(conn, home: Path, task: str, phase: str | None = None, profile_name: 
         skill, ver = rec["skill"], rec["version"]
         if ver["status"] in ("quarantined", "deprecated"):
             excluded.append({"id": sid, "reasons": [f"status: {ver['status']}"]})
+            continue
+        a_ok, a_reasons = _annotation_filter(skill, direction, min_score, keyword)
+        if not a_ok:
+            excluded.append({"id": sid, "reasons": a_reasons})
             continue
         compat = _compat_dict(rec["compat"])
         cstatus, creasons = _constraint_check(compat, merged_constraints)
@@ -277,6 +307,12 @@ def search(conn, home: Path, task: str, phase: str | None = None, profile_name: 
             "estimated_tokens": ver["body_tokens"],
             "compatibility": compat,
             "tags": tags_list,
+            "directions": json.loads(skill["directions_json"] or "[]"),
+            "keywords": json.loads(skill["keywords_json"] or "[]"),
+            "recommend_score": skill["recommend_score"],
+            "recommend_level": skill["recommend_level"],
+            "recommend_reason": skill["recommend_reason"],
+            "mcp": json.loads(skill["mcp_json"] or "[]"),
             "score_parts": {
                 "lexical": round(lexical, 4), "phase": round(phase_score, 4),
                 "context": round(context_score, 4), "quality": round(quality_score, 4),
@@ -284,7 +320,14 @@ def search(conn, home: Path, task: str, phase: str | None = None, profile_name: 
             },
         })
 
-    scored.sort(key=lambda x: (-x["score"], x["id"]))
+    low_relevance_dropped = sum(1 for x in scored if x["score"] < MIN_RELEVANCE_SCORE)
+    scored = [x for x in scored if x["score"] >= MIN_RELEVANCE_SCORE]
+    if sort == "recommend":
+        scored.sort(key=lambda x: (-(x["recommend_score"] if x["recommend_score"] is not None else -1), -x["score"], x["id"]))
+    elif sort == "name":
+        scored.sort(key=lambda x: (x["id"],))
+    else:
+        scored.sort(key=lambda x: (-x["score"], x["id"]))
     candidates: list[dict] = []
     alternatives: list[dict] = []
     for item in scored:
@@ -313,6 +356,7 @@ def search(conn, home: Path, task: str, phase: str | None = None, profile_name: 
         "alternatives": alternatives,
         "excluded": excluded[:30],
         "excluded_total": len(excluded),
+        "low_relevance_dropped": low_relevance_dropped,
         "total_matched": len(matched_ids),
         "query_tokens": q_expanded[:24],
         "constraints": merged_constraints,
@@ -563,7 +607,7 @@ def show_skill(conn, home: Path, skill_id: str) -> dict | None:
             sdir = skill_dir_for_version(conn, home, skill_id, ver)
             md = sdir / "SKILL.md"
             if md.is_file():
-                text = md.read_text(encoding="utf-8", errors="replace")
+                text = skill_parser.read_text_auto(md)
                 _m, body, _h = skill_parser.parse_frontmatter(text)
         except Exception:  # noqa: BLE001
             body = ""
@@ -578,6 +622,12 @@ def show_skill(conn, home: Path, skill_id: str) -> dict | None:
         "phases": json.loads(skill["phases_json"] or "[]"),
         "aliases": json.loads(skill["aliases_json"] or "[]"),
         "triggers": json.loads(skill["triggers_json"] or "[]"),
+        "directions": json.loads(skill["directions_json"] or "[]"),
+        "keywords": json.loads(skill["keywords_json"] or "[]"),
+        "recommend_score": skill["recommend_score"],
+        "recommend_level": skill["recommend_level"],
+        "recommend_reason": skill["recommend_reason"],
+        "mcp": json.loads(skill["mcp_json"] or "[]"),
         "version": dict(ver) if ver else None,
         "compat": _compat_dict(rec["compat"]),
         "relations": rec["relations"],
@@ -586,9 +636,21 @@ def show_skill(conn, home: Path, skill_id: str) -> dict | None:
     }
 
 
-def list_skills(conn) -> list[dict]:
+def list_skills(conn, direction: str | None = None, min_score: int | None = None) -> list[dict]:
     rows = conn.execute(
-        """SELECT s.id, s.original_name, s.namespace, s.description, s.source_id, v.status, v.body_tokens, v.revision
+        """SELECT s.id, s.original_name, s.namespace, s.description, s.source_id, v.status, v.body_tokens,
+                  v.revision, s.directions_json, s.keywords_json, s.recommend_score, s.recommend_level, s.mcp_json
            FROM skills s LEFT JOIN versions v ON v.id = s.active_version_id ORDER BY s.id"""
     ).fetchall()
-    return [dict(r) for r in rows]
+    out: list[dict] = []
+    for r in rows:
+        item = dict(r)
+        item["directions"] = json.loads(item.pop("directions_json") or "[]")
+        item["keywords"] = json.loads(item.pop("keywords_json") or "[]")
+        item["mcp"] = json.loads(item.pop("mcp_json") or "[]")
+        if direction and direction.strip().lower() not in [str(d).lower() for d in item["directions"]]:
+            continue
+        if min_score is not None and (item["recommend_score"] is None or item["recommend_score"] < int(min_score)):
+            continue
+        out.append(item)
+    return out

@@ -4,7 +4,7 @@ import sys
 import unittest
 
 from common import ROOT, cleanup, import_samples, new_home
-from skill_manager import adapters
+from skill_manager import adapters, registry
 from skill_manager.db import connect
 
 
@@ -13,6 +13,11 @@ class McpStdioTests(unittest.TestCase):
     def setUpClass(cls):
         cls.home = new_home()
         conn, _ = import_samples(cls.home)
+        registry.apply_annotations(conn, {
+            "gamedev.threejs-pbr": {"directions": ["threejs-rendering"], "keywords": ["PBR", "光照"], "score": 92},
+            "gamedev.webgl2-shaders": {"directions": ["threejs-rendering"], "keywords": ["GLSL"], "score": 80},
+            "gamedev.game-hud": {"directions": ["canvas-dom-ui"], "keywords": ["HUD"], "score": 85},
+        })
         conn.close()
         cls.proc = subprocess.Popen(
             [sys.executable, str(ROOT / "skillman.py"), "serve-mcp", "--home", str(cls.home)],
@@ -103,6 +108,20 @@ class McpStdioTests(unittest.TestCase):
         is_err, data = self.call_tool("no_such_tool", {})
         self.assertTrue(is_err)
         self.assertEqual(data["error_code"], "UNKNOWN_TOOL")
+
+    def test_05_annotation_filters_over_mcp(self):
+        is_err, res = self.call_tool("search_skills", {
+            "task": "光照 PBR", "direction": "threejs-rendering", "min_score": 90, "sort": "recommend"})
+        self.assertFalse(is_err)
+        ids = [c["id"] for c in res["data"]["candidates"]]
+        self.assertEqual(ids[0], "gamedev.threejs-pbr")
+        top = res["data"]["candidates"][0]
+        self.assertEqual(top["recommend_score"], 92)
+        self.assertEqual(top["directions"], ["threejs-rendering"])
+
+        is_err, res2 = self.call_tool("search_skills", {"task": "光照 PBR", "direction": "canvas-dom-ui"})
+        self.assertFalse(is_err)
+        self.assertNotIn("gamedev.threejs-pbr", [c["id"] for c in res2["data"]["candidates"]])
 
     def test_04_logs_and_db_side_effects(self):
         self.send("ping")

@@ -5,19 +5,19 @@
   "forbidden_hits": [],
   "deterministic": true,
   "latency_ms": {
-    "p50": 6.76,
-    "p95": 17.31,
-    "mean": 9.26,
-    "max": 75.68
+    "p50": 15.27,
+    "p95": 32.45,
+    "mean": 19.81,
+    "max": 186.84
   },
   "failures": [],
   "tasks_file": "D:\\skills\\evals\\benchmark_tasks.jsonl",
   "scale": {
     "n": 1000,
     "queries": 40,
-    "p50_ms": 17.97,
-    "p95_ms": 139.44,
-    "mean_ms": 37.1,
-    "max_ms": 141.51
+    "p50_ms": 22.96,
+    "p95_ms": 162.55,
+    "mean_ms": 47.51,
+    "max_ms": 180.57
   }
 }

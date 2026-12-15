@@ -71,9 +71,19 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--limit", type=int, default=5)
     p.add_argument("--constraints", help="JSON object of hard constraints")
     p.add_argument("--allow-unverified", action="store_true")
+    p.add_argument("--direction", help="Filter by curated direction id (e.g. threejs-rendering)")
+    p.add_argument("--min-score", type=int, help="Minimum recommendation score (0-100)")
+    p.add_argument("--keyword", help="Filter by keyword/direction/tag/name substring")
+    p.add_argument("--sort", choices=["relevance", "recommend", "name"], default="relevance")
     p.add_argument("--json", action="store_true")
 
     p = add("list", help="List skills in the registry")
+    p.add_argument("--direction")
+    p.add_argument("--min-score", type=int)
+    p.add_argument("--json", action="store_true")
+
+    p = add("annotate", help="Apply curation annotations (directions/keywords/score/mcp) from a JSON file")
+    p.add_argument("--file", default=str(adapters.REPO_ROOT / "curated" / "annotations.json"))
     p.add_argument("--json", action="store_true")
 
     p = add("show", help="Show one skill's details")
@@ -148,13 +158,16 @@ def cmd_search(args) -> int:
     constraints = json.loads(args.constraints) if args.constraints else None
     env = router.search(conn, _home(args), task=" ".join(args.task), phase=args.phase,
                         profile_name=args.profile, constraints=constraints, limit=args.limit,
-                        allow_unverified=args.allow_unverified)
+                        allow_unverified=args.allow_unverified, direction=args.direction,
+                        min_score=args.min_score, keyword=args.keyword, sort=args.sort)
     def text(e):
         out = []
         if not e["data"]["candidates"]:
             out.append("(no qualified candidates)")
         for i, c in enumerate(e["data"]["candidates"], 1):
-            out.append(f"{i}. {c['id']}  score={c['score']}  status={c['status']}  ~{c['estimated_tokens']}t  [{c['reason']}]")
+            rec = f" rec={c.get('recommend_score')}/{c.get('recommend_level')}" if c.get("recommend_score") is not None else ""
+            dirs = f" dirs={','.join(c.get('directions') or [])}" if c.get("directions") else ""
+            out.append(f"{i}. {c['id']}  score={c['score']}{rec}{dirs}  status={c['status']}  ~{c['estimated_tokens']}t  [{c['reason']}]")
         if e["data"].get("alternatives"):
             out.append("alternatives: " + ", ".join(a["id"] for a in e["data"]["alternatives"][:8]))
         if e["data"].get("excluded"):
@@ -199,6 +212,11 @@ def cmd_show(args) -> int:
         print(f"{detail['id']}  [{ver.get('status')}]  revision={ver.get('revision')}")
         print(f"description: {detail['description']}")
         print(f"tags: {', '.join(detail['tags'])}")
+        print(f"directions: {', '.join(detail.get('directions') or [])}")
+        if detail.get("recommend_score") is not None:
+            print(f"recommendation: {detail['recommend_score']} ({detail.get('recommend_level')}) {detail.get('recommend_reason') or ''}")
+        if detail.get("mcp"):
+            print(f"mcp: {', '.join(detail['mcp'])}")
         print(f"compat: {json.dumps(detail['compat'], ensure_ascii=False)}")
         print(f"versions: {', '.join(str(v['id']) + ':' + str(v['content_hash'])[:8] for v in detail['versions'])}")
         if args.body:
@@ -233,13 +251,28 @@ def main(argv: list[str] | None = None) -> int:
             return cmd_search(args)
         if cmd == "list":
             conn = connect(_home(args))
-            rows = router.list_skills(conn)
+            rows = router.list_skills(conn, direction=args.direction, min_score=args.min_score)
             if args.json:
                 print(json.dumps(rows, ensure_ascii=False, indent=2))
             else:
                 for r in rows:
-                    print(f"{r['id']:55s} {r['status'] or '-':11s} ~{r['body_tokens'] or 0}t")
+                    rec = f"{r['recommend_score']}/{r['recommend_level']}" if r.get("recommend_score") is not None else "-"
+                    dirs = ",".join(r.get("directions") or [])
+                    print(f"{r['id']:58s} {r['status'] or '-':11s} rec={rec:5s} dirs={dirs}")
                 print(f"total: {len(rows)}")
+            return 0
+        if cmd == "annotate":
+            conn = connect(_home(args))
+            ann = json.loads(Path(args.file).read_text(encoding="utf-8"))
+            if isinstance(ann, dict) and "annotations" in ann:
+                ann = ann["annotations"]
+            res = registry.apply_annotations(conn, ann)
+            if args.json:
+                print(json.dumps(res, ensure_ascii=False, indent=2))
+            else:
+                print(f"annotated {res['updated']} skills; missing={len(res['missing'])}")
+                if res["missing"][:10]:
+                    print("missing sample:", ", ".join(res["missing"][:10]))
             return 0
         if cmd == "show":
             return cmd_show(args)

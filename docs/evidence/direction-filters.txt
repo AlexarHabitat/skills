@@ -1,0 +1,63 @@
+# 方向筛选实测（data/skillman-home, 403 skills, 223 annotated）
+
+$ skillman search 打击感 顿帧 屏幕震动 受击反馈 --direction game-feel --min-score 80 --sort recommend --limit 5
+1. unity-juice-skills.juice-hit-stop  score=0.0741 rec=84/A dirs=game-feel  status=imported  ~963t  [lexical matched in description/body: freeze frame, hit pause, hit reaction, hit-stop, hitstop, impact]
+2. unity-juice-skills.juice-audit  score=0.0656 rec=82/A dirs=game-feel  status=imported  ~1985t  [lexical matched in description/body: freeze frame, hit pause, hit reaction, hit-stop, hitstop, impact]
+excluded: majid-threejs-game.threejs-gameplay-systems (direction_filter: not in game-feel); majid-threejs-game.threejs-game-director (direction_filter: not in game-feel); majid-threejs-game.threejs-aaa-vfx-builder (direction_filter: not in game-feel); agentic-gamedev-skills.directing-game-visuals (direction_filter: not in game-feel); openfairygui.fairygui-editor (direction_filter: not in game-feel); dylantarre-animation-principles.physics-intuition (direction_filter: not in game-feel)
+
+$ skillman search FairyGUI 设计图 控制器 组件 XML --direction fairygui --limit 5
+1. local.fairygui-ui-design  score=0.3901 rec=88/A dirs=fairygui,canvas-dom-ui,ui-animation  status=imported  ~1732t  [lexical matched in name/tags/description/body: design, design-system, fairygui, xml, 制器, 控制]
+2. fairygui-automation.image-to-fairygui  score=0.2139 rec=77/B dirs=fairygui,canvas-dom-ui  status=imported  ~1093t  [lexical matched in name/description/body: design, design-system, fairygui, xml, 制器, 控制]
+3. fgui-agent-bridge.fgui-agent-bridge  score=0.1802 rec=84/A dirs=fairygui,canvas-dom-ui  status=imported  ~5680t  [lexical matched in description/body: design, design-system, fairygui, xml, 制器, 控制]
+4. skill-fgui.fgui  score=0.1361 rec=78/B dirs=fairygui  status=imported  ~1131t  [lexical matched in description/body: design, design-system, fairygui, xml, 制器, 控制]
+5. openfairygui.fairygui-editor  score=0.1154 rec=84/A dirs=fairygui  status=imported  ~524t  [lexical matched in name/description/body: design, design-system, fairygui, xml, 制器, 控制]
+alternatives: openfairygui.fairygui-runtime
+excluded: gamedev.character-controller (direction_filter: not in fairygui); unity-juice-skills.juice-jump-forgiveness (direction_filter: not in fairygui); full-aigc-blender.blender-character-animation (direction_filter: not in fairygui); full-aigc-blender.blender-character-rigging (direction_filter: not in fairygui); gamedev.touch-input (direction_filter: not in fairygui); unity-juice-skills.juice-kit (direction_filter: not in fairygui)
+
+$ skillman search Cocos Creator 调试 分包 DrawCall --direction cocos-creator --min-score 80 --limit 5
+1. hsiaozzz-cocos.cocos-creator  score=0.2935 rec=82/A dirs=cocos-creator  status=imported  ~2611t  [lexical matched in name/description/body: cocos, creator, debug, debugging, drawcall, profiler]
+2. wade-awesome-cn.cocos-creator-drawcall  score=0.2602 rec=80/A dirs=cocos-creator  status=imported  ~3428t  [lexical matched in name/description/body: cocos, creator, debug, debugging, drawcall, profiler]
+3. dailiduzhou-cocos.cocos-creator-dev  score=0.2408 rec=84/A dirs=cocos-creator  status=imported  ~1183t  [lexical matched in name/description/body: cocos, creator, debug, debugging, drawcall, profiler]
+4. wade-awesome-cn.cocos-creator-bundle  score=0.2371 rec=80/A dirs=cocos-creator  status=imported  ~2652t  [lexical matched in name/description/body: cocos, creator, debug, debugging, drawcall, profiler]
+5. wade-awesome-cn.cocos-creator  score=0.2056 rec=80/A dirs=cocos-creator  status=imported  ~2757t  [lexical matched in name/description/body: cocos, creator, debug, debugging, drawcall, profiler]
+alternatives: wade-awesome-cn.cocos-creator-adaptation, wade-awesome-cn.cocos-creator-tween-anim, wade-awesome-cn.cocos-creator-ui-list, wade-awesome-cn.cocos-creator-hotupdate, crain99-cocos-re.cocos-reverse-engineering, funplay-skill.cocos-ui-node-retrofit
+excluded: zpqq-skills.cocos-creator-v2 (min_score_filter: 79 < 80); wechat-decompile.wechat-minigame-decompile (direction_filter: not in cocos-creator,min_score_filter: 78 < 80); zpqq-skills.cocos-creator-v3 (min_score_filter: 79 < 80); vajoy-douyin.douyin-minigame-helper (direction_filter: not in cocos-creator); gamedev.threejs-performance (direction_filter: not in cocos-creator,min_score_filter: 78 < 80); lottiefiles-motion-design.motion-design (direction_filter: not in cocos-creator)
+
+$ skillman search Unity IL2CPP 反编译 Cocos 解包 --direction unpack-decompile --min-score 78 --limit 5
+1. wechat-decompile.wechat-minigame-decompile  score=0.2856 rec=78/B dirs=minigame,unpack-decompile  status=imported  ~2432t  [lexical matched in description/body: cocos, il2cpp, unity, 反编, 编译, 解包]
+2. reversemcp.unity-il2cpp-analysis  score=0.2655 rec=79/B dirs=unpack-decompile  status=imported  ~458t  [lexical matched in name/description/body: cocos, il2cpp, unity, 反编, 编译, 解包]
+3. secskills.reversing-unity-il2cpp  score=0.2635 rec=84/A dirs=unpack-decompile  status=imported  ~1268t  [lexical matched in name/description/body: cocos, il2cpp, unity, 反编, 编译, 解包]
+4. il2cpp-to-csharp.il2cpp-to-csharp  score=0.1893 rec=80/A dirs=unpack-decompile  status=imported  ~935t  [lexical matched in name/description/body: cocos, il2cpp, unity, 反编, 编译, 解包]
+5. xyreverse.il2cpp-reverse-engineering  score=0.1892 rec=82/A dirs=unpack-decompile  status=imported  ~998t  [lexical matched in name/description/body: cocos, il2cpp, unity, 反编, 编译, 解包]
+alternatives: crain99-cocos-re.cocos-reverse-engineering, apex-re.apex-re, reversemcp.managed-runtime-analysis
+excluded: gamedev-awesome.unity-build-pipeline (direction_filter: not in unpack-decompile,min_score_filter: None < 78); game-re-skills.unity-il2cpp-offsets (min_score_filter: 77 < 78); openfairygui.fairygui-runtime (direction_filter: not in unpack-decompile); openfairygui.fairygui-editor (direction_filter: not in unpack-decompile); gamedev.cocos-ui-builder (direction_filter: not in unpack-decompile); unity-juice-skills.juice-hit-flash (direction_filter: not in unpack-decompile)
+
+$ skillman search UI 动画 微交互 转场 页面过渡 --direction ui-animation --min-score 80 --limit 5
+1. mblode-agent-skills.ui-animation  score=0.1157 rec=88/A dirs=ui-animation,game-motion  status=imported  ~4299t  [lexical matched in name/description/body: animate, animation, hud, input, interaction, interface]
+2. unity-juice-skills.juice-ui  score=0.0853 rec=84/A dirs=ui-animation,game-feel,game-motion  status=imported  ~1157t  [lexical matched in name/description/body: animate, animation, hud, input, interaction, interface]
+3. dylantarre-animation-principles.transition-sequences  score=0.0839 rec=85/A dirs=transition-fx,ui-animation  status=imported  ~562t  [lexical matched in name/description/body: animate, animation, hud, input, interaction, interface]
+4. gamedev-awesome.game-ui-ux  score=0.083 rec=87/A dirs=canvas-dom-ui,ui-animation,game-paradigm  status=imported  ~2111t  [lexical matched in name/description/body: animate, animation, hud, input, interaction, interface]
+5. dylantarre-animation-principles.micro-interactions  score=0.0805 rec=86/A dirs=ui-animation,game-feel  status=imported  ~751t  [lexical matched in name/description/body: animate, animation, hud, input, interaction, interface]
+alternatives: iart-motion-skills.animation-principles, majid-threejs-game.threejs-game-ui-designer, local.fairygui-ui-design, wondelai-skills.microinteractions, iart-motion-skills.javascript-animation, iart-motion-design-skills.logo-animation, mblode-agent-skills.ui-design
+excluded: iart-motion-skills.motion-art-direction (direction_filter: not in ui-animation); openfairygui.fairygui-runtime (direction_filter: not in ui-animation); skill-fgui.fgui (direction_filter: not in ui-animation,min_score_filter: 78 < 80); gamedev-awesome.unity-animation (direction_filter: not in ui-animation,min_score_filter: None < 80); gamedev-awesome.dialogue-systems (direction_filter: not in ui-animation,min_score_filter: None < 80); gamedev-awesome.audio-design (direction_filter: not in ui-animation,min_score_filter: None < 80)
+
+$ skillman search 游戏开发范式 体验引擎 原型迭代 --direction game-paradigm --min-score 82 --limit 5
+1. experience-engine.experience-engine  score=0.1365 rec=88/A dirs=game-paradigm  status=imported  ~2304t  [lexical matched in description/body: game, paradigm, 体验, 原型, 发范, 型迭]
+2. agentic-gamedev-skills.directing-game-visuals  score=0.0607 rec=84/A dirs=game-motion,vfx-particles,game-paradigm  status=imported  ~352t  [lexical matched in name/description/body: game, paradigm, 体验, 原型, 发范, 型迭]
+excluded: vajoy-douyin.douyin-minigame-helper (direction_filter: not in game-paradigm); zpqq-skills.cocos-creator-v3 (direction_filter: not in game-paradigm,min_score_filter: 79 < 82); zpqq-skills.cocos-creator-v2 (direction_filter: not in game-paradigm,min_score_filter: 79 < 82); wade-awesome-cn.cocos-creator-adaptation (direction_filter: not in game-paradigm,min_score_filter: 80 < 82); wade-awesome-cn.cocos-creator-hotupdate (direction_filter: not in game-paradigm,min_score_filter: 80 < 82); wechat-decompile.wechat-minigame-decompile (direction_filter: not in game-paradigm,min_score_filter: 78 < 82)
+
+$ skillman search PixiJS 精灵 渲染 音频 --direction pixi --min-score 90 --limit 5
+1. pixijs.pixijs-sound  score=0.2246 rec=90/S dirs=pixi  status=imported  ~1291t  [lexical matched in name/description/body: audio, pixijs, render, rendering, sound, 渲染]
+2. pixijs.pixijs  score=0.1237 rec=95/S dirs=pixi  status=imported  ~3862t  [lexical matched in name/description/body: audio, pixijs, render, rendering, sound, 渲染]
+3. pixijs.pixijs-3d  score=0.1082 rec=90/S dirs=pixi,threejs-rendering  status=imported  ~3392t  [lexical matched in name/description/body: audio, pixijs, render, rendering, sound, 渲染]
+excluded: gamedev-awesome.create-game-assets (direction_filter: not in pixi,min_score_filter: None < 90); gamedev.spatial-audio (direction_filter: not in pixi,min_score_filter: None < 90); arjun988-blender.cosmic-eldritch-horror (direction_filter: not in pixi,min_score_filter: None < 90); majid-threejs-game.threejs-debug-profiler (direction_filter: not in pixi,min_score_filter: 86 < 90); gamedev-awesome.router (direction_filter: not in pixi,min_score_filter: None < 90); iart-motion-design-skills.logo-animation (direction_filter: not in pixi,min_score_filter: 84 < 90)
+
+$ skillman search 图生3D AI模型生成 Poly Haven 公开模型 --direction ai-3d-generation --min-score 80 --limit 5
+1. blender-ai-character.blender-character-pipeline  score=0.1592 rec=83/A dirs=ai-3d-generation,rigging-animation,blender-procedural  status=imported  ~4648t  [lexical matched in name/description/body: 3d, ai, haven, model, models, poly]
+2. generative-media-skills.tripo-3d  score=0.145 rec=83/A dirs=ai-3d-generation  status=imported  ~3666t  [lexical matched in name/description/body: 3d, ai, haven, model, models, poly]
+3. majid-threejs-game.threejs-3d-generator  score=0.1288 rec=86/A dirs=threejs-rendering,ai-3d-generation  status=imported  ~1828t  [lexical matched in name/description/body: 3d, ai, haven, model, models, poly]
+4. arjun988-blender.meshy-3d  score=0.1256 rec=92/S dirs=ai-3d-generation  status=imported  ~1431t  [lexical matched in name/tags/description/body: 3d, ai, haven, model, models, poly]
+5. meshy-3d-agent.meshy-3d-generation  score=0.1006 rec=88/A dirs=ai-3d-generation  status=imported  ~1431t  [lexical matched in name/description/body: 3d, ai, haven, model, models, poly]
+alternatives: majid-blender-game.blender-image-to-3d, image-to-sculpt.image-to-sculpt, generative-media-skills.3d-asset-production
+excluded: kevinbadi-blender.image-to-3d (min_score_filter: 78 < 80); arjun988-blender.unity-export (direction_filter: not in ai-3d-generation,min_score_filter: None < 80); kevinbadi-blender.multi-image-to-3d (min_score_filter: 78 < 80); kevinbadi-blender.polyhaven-scene-builder (min_score_filter: 78 < 80); arjun988-blender.character-artist (direction_filter: not in ai-3d-generation,min_score_filter: None < 80); arjun988-blender.sculpting (direction_filter: not in ai-3d-generation,min_score_filter: None < 80)
+

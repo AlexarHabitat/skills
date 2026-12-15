@@ -99,7 +99,8 @@ class ImportAndSearchTests(unittest.TestCase):
     def test_unverified_real_skill_needs_verification(self):
         # import one skill without compatibility sidecar
         src = self.home.parent / "plain"
-        make_skill(src, "plain-skill", "plain-skill", "Plain skill about lighting and shaders.")
+        make_skill(src, "plain-skill", "plain-skill", "Plain skill about lighting and shaders.",
+                   body="# Plain\n\nlighting shader glsl workflow for lighting and shader.\n")
         conn2 = connect(self.home)
         registry.import_path(conn2, self.home, src, namespace="plain")
         env = router.search(conn2, self.home, task="lighting shader", profile_name="threejs-browser", limit=5)
@@ -261,6 +262,82 @@ class SecurityAndLifecycleTests(unittest.TestCase):
         self.assertEqual(rep["status"], "ok")
         ev = conn.execute("SELECT COUNT(*) AS n FROM evaluations").fetchone()["n"]
         self.assertEqual(ev, 1)
+
+
+class CurationAnnotationTests(unittest.TestCase):
+    def setUp(self):
+        self.home = new_home()
+        self.conn, _ = import_samples(self.home)
+        self.ann = {
+            "gamedev.threejs-pbr": {"directions": ["threejs-rendering"], "keywords": ["PBR", "光照", "环境贴图"],
+                                    "score": 92, "reason": "unit-test"},
+            "gamedev.webgl2-shaders": {"directions": ["threejs-rendering"], "keywords": ["GLSL", "着色器"], "score": 80},
+            "gamedev.game-hud": {"directions": ["canvas-dom-ui"], "keywords": ["HUD", "布局"], "score": 85},
+        }
+        self.res = registry.apply_annotations(self.conn, self.ann)
+
+    def tearDown(self):
+        self.conn.close()
+        cleanup(self.home)
+
+    def test_apply_annotations_and_show(self):
+        self.assertEqual(self.res["updated"], 3)
+        self.assertEqual(self.res["missing"], [])
+        detail = router.show_skill(self.conn, self.home, "gamedev.threejs-pbr")
+        self.assertEqual(detail["recommend_score"], 92)
+        self.assertEqual(detail["recommend_level"], "S")
+        self.assertEqual(detail["directions"], ["threejs-rendering"])
+        self.assertIn("PBR", detail["keywords"])
+        self.assertEqual(detail["recommend_reason"], "unit-test")
+
+    def test_direction_min_score_and_keyword_filters(self):
+        env = router.search(self.conn, self.home, task="光照 材质 PBR", direction="threejs-rendering")
+        ids = [c["id"] for c in env["data"]["candidates"]]
+        self.assertIn("gamedev.threejs-pbr", ids)
+        self.assertNotIn("gamedev.game-hud", ids)
+
+        env2 = router.search(self.conn, self.home, task="光照 材质 PBR", direction="canvas-dom-ui")
+        self.assertEqual(env2["data"]["candidates"], [])
+        self.assertTrue(any("direction_filter" in " ".join(e["reasons"]) for e in env2["data"]["excluded"]))
+
+        env3 = router.search(self.conn, self.home, task="光照 材质 PBR", min_score=90)
+        self.assertEqual([c["id"] for c in env3["data"]["candidates"]], ["gamedev.threejs-pbr"])
+
+        env4 = router.search(self.conn, self.home, task="着色器 shader", keyword="GLSL")
+        self.assertIn("gamedev.webgl2-shaders", [c["id"] for c in env4["data"]["candidates"]])
+        env5 = router.search(self.conn, self.home, task="着色器 shader", keyword="不存在关键词")
+        self.assertEqual(env5["data"]["candidates"], [])
+
+    def test_sort_by_recommendation(self):
+        env = router.search(self.conn, self.home, task="threejs lighting shader pbr", sort="recommend", limit=5)
+        ids = [c["id"] for c in env["data"]["candidates"]]
+        self.assertTrue(ids)
+        self.assertEqual(ids[0], "gamedev.threejs-pbr")
+
+    def test_list_skills_filters(self):
+        rows = router.list_skills(self.conn, direction="threejs-rendering")
+        self.assertEqual(sorted(r["id"] for r in rows), ["gamedev.threejs-pbr", "gamedev.webgl2-shaders"])
+        rows2 = router.list_skills(self.conn, direction="threejs-rendering", min_score=85)
+        self.assertEqual([r["id"] for r in rows2], ["gamedev.threejs-pbr"])
+
+    def test_import_path_accepts_annotations(self):
+        src = self.home.parent / "annot"
+        make_skill(src, "annot-skill", "annot-skill", "annotated sample skill")
+        registry.import_path(self.conn, self.home, src, namespace="annot",
+                             annotations={"annot.annot-skill": {"directions": ["pixi"], "score": 88, "keywords": ["kw"]}})
+        rows = router.list_skills(self.conn, direction="pixi")
+        self.assertEqual([r["id"] for r in rows], ["annot.annot-skill"])
+        self.assertEqual(rows[0]["recommend_level"], "A")
+
+    def test_gbk_skill_md_fallback(self):
+        src = self.home.parent / "gbk"
+        d = make_skill(src, "gbk-skill", "gbk-skill", "placeholder")
+        (d / "SKILL.md").write_bytes(
+            "---\nname: gbk-skill\ndescription: 中文编码的着色器技能\n---\n\n# 中文正文\n".encode("gb18030")
+        )
+        parsed = skill_parser.parse_skill_dir(d)
+        self.assertIn("中文编码的着色器技能", parsed["description"])
+        self.assertIn("中文正文", parsed["body"])
 
 
 if __name__ == "__main__":

@@ -8,10 +8,10 @@
 [PASS] dir:runtime: D:\skills\data\skillman-home\runtime
 [PASS] dir:adapters: D:\skills\data\skillman-home\adapters
 [PASS] dir:logs: D:\skills\data\skillman-home\logs
-[PASS] skills>0: 251 skills / 251 versions
-[PASS] fts_count==skills: fts=251, skills=251
+[PASS] skills>0: 403 skills / 403 versions
+[PASS] fts_count==skills: fts=403, skills=403
 [PASS] profiles_seeded: 4 profiles
-[PASS] schema_version: user_version=1 (expected 1)
+[PASS] schema_version: user_version=2 (expected 2)
 [PASS] store_files_present: missing=0
 [PASS] active_hashes_match: mismatch=0
 overall: OK
