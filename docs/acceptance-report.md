@@ -86,7 +86,7 @@
 4. **原生技能刷新行为依赖版本**：Codex 0.178 在 resume 时会刷新；其他版本/交互模式未测。
 5. **语义检索有限**：同义词表 + CJK bigram 对长尾/跨语言表达可能失效；Embedding 混合检索需评测驱动。
 6. **安全**：静态审查为启发式，不构成安全保证；未执行任何第三方技能脚本。
-7. **数据规模**：当前 403 技能（223 个带策展标注）；SQLite FTS5 与 Python 排序可扩到千级（已测 1000），万级以上未测。
+7. **数据规模**：仓库可复现 404 技能（224 个带策展标注）；SQLite FTS5 与 Python 排序可扩到千级（已测 1000），万级以上未测。
 8. **策展评分主观性**：推荐分为人工/规则打分，未经真实使用效果验证；部分仓库许可证未知。
 
 ## 6. 复现步骤
@@ -99,4 +99,4 @@ python skillman.py --home data/skillman-home search "打击感 震动 受击" --
 # 真实 Harness smoke：见 docs/harness-integration.md §2
 ```
 
-第三方技能仓库不随本仓库分发；用 `scripts/bootstrap_demo.py` 复现首批 251 条目，用 `scripts/curate.py --home <home>` 按 `curated/sources.json` 的 commit 复现 46 个来源/152 个新增技能与 223 条标注（commit 固定，不受仓库后续更新影响）。
+第三方技能仓库不随本仓库分发；用 `scripts/bootstrap_demo.py` 复现首批 251 条目，用 `scripts/curate.py --home <home>` 按 `curated/sources.json` 的 commit 复现 46 个来源/153 个新增技能与 224 条标注（commit 固定，不受仓库后续更新影响）。

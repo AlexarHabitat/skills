@@ -1,0 +1,19 @@
+{
+  "directions": ["minigame", "threejs-rendering"],
+  "keywords": ["Three.js", "抖音小游戏", "CDN", "开发者工具", "真机调试", "WebGL 黑屏", "GLTFLoader", "资源清单", "douyinide", "tt.createCanvas", "分包", "上传", "发布"],
+  "triggers": ["Three.js 游戏移植抖音小游戏", "抖音小游戏 CDN 上传与校验", "Three.js 抖音开发者工具调试"],
+  "tags": ["threejs", "douyin-minigame", "cdn", "webgl2", "glb", "ktx2"],
+  "phases": ["implementation", "debug", "release"],
+  "compatibility": {
+    "engines": ["threejs"],
+    "renderer": ["webgl2", "webgl"],
+    "platform": ["douyin-minigame"],
+    "requires_dom": false
+  },
+  "recommendation": {
+    "score": 88,
+    "level": "A",
+    "reason": "从多个 Three.js 项目的移植记录、构建器和上传脚本提炼，覆盖抖音运行时、两种 CDN 清单的离线校验、模拟器与真机验证。"
+  },
+  "mcp": []
+}

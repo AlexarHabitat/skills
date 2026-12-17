@@ -697,7 +697,10 @@ SOURCES = [
         "license": "MIT", "stars": None, "installs_ref": None, "base_score": 88,
         "note": "本仓库技能（.opencode/skills）：FairyGUI UI Design，从 p_one_more_pack 项目同步（含 references、Window 弹窗/列表推理/设计图定位参考、design_locator 与 XML 生成/校验脚本）。",
         "default_dirs": ["fairygui", "canvas-dom-ui", "ui-animation"],
-        "skills": {"fgui-ui-design": {"score": 88, "kw": ["FairyGUI UI Design", "FGUI 包搭建", "设计图还原", "设计图元素定位", "design_locator", "控制器/Gear", "组件 XML", "GList 列表", "列表推理", "Window 弹窗", "窗口系统", "SVN 素材同步", "发布", "UI 动画"]}},
+        "skills": {
+            "threejs-douyin-minigame": {"use_sidecar": True},
+            "fgui-ui-design": {"score": 88, "kw": ["FairyGUI UI Design", "FGUI 包搭建", "设计图还原", "设计图元素定位", "design_locator", "控制器/Gear", "组件 XML", "GList 列表", "列表推理", "Window 弹窗", "窗口系统", "SVN 素材同步", "发布", "UI 动画"]},
+        },
     },
 ]
 
@@ -899,6 +902,10 @@ def build(clones_dir: Path, home: Path) -> dict:
                 md = ROOT / local_rel / skill_name / "SKILL.md"
                 meta, _b, _h = parse_frontmatter(read_text_auto(md))
                 fname = str(meta.get("name") or skill_name)
+                if spec.get("use_sidecar"):
+                    sidecar = json.loads(read_text_auto(md.with_name("skill-manager.json")))
+                    spec = {"dirs": sidecar["directions"], "kw": sidecar["keywords"],
+                            "mcp": sidecar["mcp"], **sidecar["recommendation"]}
             else:
                 rel_path, fname = find_skill_dir(repo_dir, skill_name, spec.get("path"))
             slug = slugify(fname)
@@ -907,7 +914,7 @@ def build(clones_dir: Path, home: Path) -> dict:
             score = int(spec.get("score", src.get("base_score", 75)))
             kw = uniq(spec.get("kw", []) + split_name_tokens(fname))
             keywords = uniq(kw + [k for d in dirs for k in DIRECTION_KEYWORDS.get(d, [])])
-            mcp = mcp_for_dirs(dirs)
+            mcp = spec.get("mcp", mcp_for_dirs(dirs))
             sig = []
             if src.get("stars") is not None:
                 sig.append(f"★{src['stars']}")
@@ -917,7 +924,7 @@ def build(clones_dir: Path, home: Path) -> dict:
             if commit:
                 sig.append(f"commit {commit[:10]}")
             repo_label = src["repo"] or f"本仓库 {local_rel}"
-            reason = f"{repo_label}（{'，'.join(sig)}）。{src['note']}"
+            reason = spec.get("reason") or f"{repo_label}（{'，'.join(sig)}）。{src['note']}"
             ann = {
                 "directions": dirs, "keywords": keywords, "score": score, "level": level_for(score),
                 "reason": reason, "mcp": mcp,
@@ -1028,7 +1035,7 @@ def write_docs(catalog: dict) -> None:
             kw = "、".join(sk["keywords"][:8])
             reason = sk["reason"].replace("|", "/")
             m = ", ".join(sk["mcp"])
-            lines.append(f"| `{sk['id']}` | {sk['score']} ({sk['level']}) | {src['repo']} / {src['license']} | {kw} | {reason} | {m} |")
+            lines.append(f"| `{sk['id']}` | {sk['score']} ({sk['level']}) | {src['repo'] or src['local_path']} / {src['license']} | {kw} | {reason} | {m} |")
         for sid, a in sorted(existing, key=lambda x: (-(x[1].get("score") or 0), x[0])):
             kw = "、".join(a.get("keywords", [])[:8])
             reason = (a.get("reason") or "").replace("|", "/")

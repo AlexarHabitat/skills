@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T09:07:03+00:00",
+  "generated_at": "2026-12-17T01:41:10+00:00",
   "sources": [
     {
       "namespace": "cesartevisual-threejs",
@@ -6921,6 +6921,59 @@
       "base_score": 88,
       "note": "本仓库技能（.opencode/skills）：FairyGUI UI Design，从 p_one_more_pack 项目同步（含 references、Window 弹窗/列表推理/设计图定位参考、design_locator 与 XML 生成/校验脚本）。",
       "skills": [
+        {
+          "id": "local.threejs-douyin-minigame",
+          "name": "threejs-douyin-minigame",
+          "path": "threejs-douyin-minigame",
+          "dir": "threejs-douyin-minigame",
+          "directions": [
+            "minigame",
+            "threejs-rendering"
+          ],
+          "keywords": [
+            "Three.js",
+            "抖音小游戏",
+            "CDN",
+            "开发者工具",
+            "真机调试",
+            "WebGL 黑屏",
+            "GLTFLoader",
+            "资源清单",
+            "douyinide",
+            "tt.createCanvas",
+            "分包",
+            "上传",
+            "发布",
+            "threejs",
+            "douyin",
+            "minigame",
+            "douyin minigame",
+            "微信小游戏",
+            "wechat minigame",
+            "tt api",
+            "wx api",
+            "subpackage",
+            "审核",
+            "调试",
+            "wxapkg",
+            "webgl2",
+            "webgpu",
+            "pbr",
+            "postprocessing",
+            "shader",
+            "bloom",
+            "渲染管线",
+            "后期处理",
+            "着色器",
+            "光照",
+            "材质",
+            "高性能"
+          ],
+          "score": 88,
+          "level": "A",
+          "reason": "从多个 Three.js 项目的移植记录、构建器和上传脚本提炼，覆盖抖音运行时、两种 CDN 清单的离线校验、模拟器与真机验证。",
+          "mcp": []
+        },
         {
           "id": "local.fairygui-ui-design",
           "name": "FairyGUI UI Design",

@@ -1,0 +1,3 @@
+interface:
+  display_name: "Three.js 抖音小游戏移植与发布"
+  short_description: "适配 Three.js 小游戏，校验 CDN 资源，在抖音开发者工具中调试并验证真机预览"
