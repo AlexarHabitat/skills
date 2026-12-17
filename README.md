@@ -96,7 +96,7 @@ python skillman.py --home data/skillman-home list --direction unpack-decompile -
 python skillman.py --home data/skillman-home show local.fairygui-ui-design
 ```
 
-- [Three.js 抖音小游戏](.opencode/skills/threejs-douyin-minigame/SKILL.md)（`local.threejs-douyin-minigame`）覆盖运行时移植、开发者工具验证和 CDN 发布。离线清单校验需 Python 3.11+，实际上传使用本机 `cdn-upload` 共享服务。
+- [Three.js 抖音小游戏](.opencode/skills/threejs-douyin-minigame/SKILL.md)（`local.threejs-douyin-minigame`）覆盖运行时移植、开发者工具验证和 CDN 发布。主包和本地合计分别按 4 MB 和 20 MB 检查，远程包只放静态资源。离线校验需 Python 3.11+，实际上传使用本机 `cdn-upload` 共享服务。
 - **本地 fgui 技能**：`local.fairygui-ui-design`（源目录 `.opencode/skills/fgui-ui-design/`，从 `E:/p_one_more_pack/.../.opencode/skills/fgui-ui-design/` 同步；含 `references/` 与 XML 生成/校验脚本，以及 Window 弹窗、GList 列表推理、设计图元素定位与 `scripts/design_locator.py`。`SKILL.md` 的 name 为 `FairyGUI UI Design`，故 Skill Manager ID 为 `local.fairygui-ui-design`。更新后重新 `import .opencode/skills --namespace local` 即生成新版本，MCP `get_reference` 可读取新增引用）。
 - **MCP 与技能搭配**：每个技能返回 `mcp` 建议（如 `blender-mcp`、`meshy-mcp`、`funplay-cocos-mcp`、`kaohum-fairygui-mcp`、`playwright-mcp`）；按方向的 MCP 调研见 `docs/mcp-recommendations.md`（18 个主 MCP + 2 个辅助）。
 - **评分口径**：0–100，S≥90 / A≥80 / B≥70 / C<70，综合来源热度（stars / skills.sh 安装量）、维护活跃度、许可证清晰度、与关注方向的贴合度和内容完整度；是**策展推荐分，不是效果实测分**。许可证标为 `UNKNOWN`/`custom` 的仅建议本地个人使用。
@@ -237,5 +237,5 @@ scripts/                     # gen_samples.py / bootstrap_demo.py / build_curati
 evals/                       # benchmark_tasks.jsonl / report.json
 experiments/p0/              # P0 最小 MCP 实验脚本与真实日志
 docs/                        # P0-research / ADR-0001 / MVP-plan / curated-catalog / mcp-recommendations / operations / harness-integration / acceptance-report / evidence
-tests/                       # unittest 自动化测试（35 项）
+tests/                       # unittest 自动化测试（38 项）
 ```

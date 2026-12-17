@@ -9,6 +9,27 @@ import sys
 from urllib.parse import urlsplit
 
 
+CODE = re.compile(r"\.(?:[cm]?[jt]sx?|wasm|wat|lua|py|glsl|wgsl|vert|frag|shader|wxs|swf)(?:\.|$)", re.I)
+ACTIVE = re.compile(rb"<script\b|javascript\s*:|\bon(?:load|error|click)\s*=", re.I)
+
+
+def screen_asset(key, name, path):
+    for label in (key, name):
+        if CODE.search(label.split("/")[-1]):
+            raise ValueError("code belongs in the local package")
+    with path.open("rb") as stream:
+        head = stream.read(4096)
+        if head.startswith(b"\0asm"):
+            raise ValueError("WebAssembly belongs in the local package")
+        if head.startswith((b"PK\x03\x04", b"\x1f\x8b")) or name.lower().endswith(
+            (".zip", ".gz", ".br", ".7z", ".tar", ".rar")
+        ):
+            raise ValueError("inspect archive contents and stage unpacked static assets")
+        if name.lower().endswith((".html", ".htm", ".svg", ".xml", ".xhtml")) or head.lstrip().startswith(b"<"):
+            if ACTIVE.search(head + stream.read()):
+                raise ValueError("active markup is not a static CDN asset")
+
+
 def check(manifest, stage, export=None):
     data = json.loads(manifest.read_text(encoding="utf-8-sig"))
     if not isinstance(data, dict) or (data.get("platform"), data.get("strategy")) != ("douyin", "remote"):
@@ -34,6 +55,7 @@ def check(manifest, stage, export=None):
             path = (stage / name).resolve()
             if not path.is_relative_to(stage) or not path.is_file():
                 raise ValueError("missing file or outside stage")
+            screen_asset(key, name, path)
             size = path.stat().st_size
             if size != entry["size"]:
                 raise ValueError("size mismatch")
