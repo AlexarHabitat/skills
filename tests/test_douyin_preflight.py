@@ -40,7 +40,30 @@ class DouyinPreflightTests(unittest.TestCase):
             f.write(b"x")
         self.run_check("check_package.py", 1, self.root)
         game.write_text("{}")
+        self.assertIn(b"entry=unmeasured", self.run_check("check_package.py", 0, self.root))
+
+    def test_directory_is_not_entry_package(self):
+        (self.root / "game.json").write_bytes(b"{}")
+        with (self.root / "game.js").open("wb") as f:
+            f.truncate(10549564)
+        with (self.root / "assets.bin").open("wb") as f:
+            f.truncate(19887635 - 10549564 - 2)
+        result = self.run_check("check_package.py", 0, self.root)
+        self.assertIn(b"local_total=19887635/", result)
+        self.assertIn(b"entry=unmeasured", result)
+        with (self.root / "extra").open("wb") as f:
+            f.truncate(20*MIB - 19887635 + 1)
         self.run_check("check_package.py", 1, self.root)
+
+    def test_report_takes_precedence(self):
+        (self.root / "game.json").write_text("{}")
+        (self.root / "game.js").touch()
+        for entry, total, code in [(4*MIB, 20*MIB, 0), (4*MIB+1, 20*MIB, 1),
+                                   (4*MIB, 20*MIB+1, 1), (5, 4, 2)]:
+            result = self.run_check("check_package.py", code, self.root,
+                                    "--entry-bytes", str(entry), "--local-bytes", str(total))
+            if code == 0:
+                self.assertIn(b"other_local=16777216", result)
 
     def test_reject_ambiguous_or_missing_roots(self):
         (self.root / "game.js").touch()

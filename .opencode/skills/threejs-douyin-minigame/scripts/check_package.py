@@ -1,4 +1,4 @@
-"""Estimate main and combined package sizes from a clean Douyin build directory."""
+"""Check local totals and, when available, the separate Douyin entry package."""
 import argparse
 import json
 from pathlib import Path
@@ -7,7 +7,7 @@ import sys
 MIB = 1024 * 1024
 
 
-def check(root):
+def check(root, entry_bytes=None, local_bytes=None):
     config = json.loads((root / "game.json").read_text(encoding="utf-8-sig"))
     if not isinstance(config, dict) or not (root / "game.js").is_file():
         raise ValueError("expected game.json object and game.js in build root")
@@ -33,7 +33,7 @@ def check(root):
             raise ValueError(f"overlapping subpackage: {rel}")
         sizes[path] = 0
 
-    main = 0
+    outside_roots = 0
     largest = []
     pending = [root]
     while pending:
@@ -49,24 +49,41 @@ def check(root):
             size = path.stat().st_size
             group = next((p for p in sizes if path.is_relative_to(p)), None)
             if group is None:
-                main += size
+                outside_roots += size
                 largest.append((size, path.relative_to(root).as_posix()))
             else:
                 sizes[group] += size
-    total = main + sum(sizes.values())
-    print(f"main={main}/{4*MIB} total={total}/{20*MIB} bytes")
+    raw = outside_roots + sum(sizes.values())
+    if (entry_bytes is None) != (local_bytes is None):
+        raise ValueError("provide both byte counts from the same package report")
+    if entry_bytes is not None:
+        if not 0 < entry_bytes <= local_bytes:
+            raise ValueError("expected 0 < entry bytes <= local bytes")
+        source = "report"
+    else:
+        source = "directory-estimate"
+        local_bytes = raw
+        if sizes:
+            entry_bytes = outside_roots
+    print(f"source={source} directory_bytes={raw} local_total={local_bytes}/{20*MIB} bytes")
+    if entry_bytes is None:
+        print("entry=unmeasured other_local=unmeasured (local total only)")
+    else:
+        print(f"entry={entry_bytes}/{4*MIB} other_local={local_bytes-entry_bytes} bytes")
     for path, size in sizes.items():
-        print(f"subpackage {path.relative_to(root)}: {size}")
+        print(f"directory subpackage {path.relative_to(root)}: {size}")
     for size, name in sorted(largest, reverse=True)[:5]:
-        print(f"main {size} {name}")
-    return int(main > 4*MIB or total > 20*MIB)
+        print(f"outside declared roots {size} {name}")
+    return int((entry_bytes is not None and entry_bytes > 4*MIB) or local_bytes > 20*MIB)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
+    parser.add_argument("--entry-bytes", type=int, help="entry size from IDE package report")
+    parser.add_argument("--local-bytes", type=int, help="combined local size including entry from same report")
     args = parser.parse_args()
     try:
-        sys.exit(check(args.root.resolve()))
+        sys.exit(check(args.root.resolve(), args.entry_bytes, args.local_bytes))
     except (KeyError, TypeError, ValueError, OSError, RuntimeError) as exc:
         parser.error(str(exc))

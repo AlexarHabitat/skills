@@ -54,4 +54,4 @@ douyinide miniapp-get-console-messages -c Codex --window-id $wid
 
 需要真机时确认已绑定目标项目、版本和预览权限，使用 IDE 小游戏预览扫码。记录系统、机型、宿主和基础库版本、运行模式和资源版本。在 Android 和 iOS 上分别复测冷启动、切后台恢复、多指和关键玩法。用同一关卡比较两端帧耗时。遇到周期性卡顿先记录内存变化、解码并发和 JS 尖峰，再隔离变量。参考[字节小游戏 iOS 卡顿案例](https://forum.cocos.org/t/topic/157480)与[平台运行环境差异](https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/develop/guide/performance-optimization-both/performance-optimization/runtime-performance/performance-optimization)，不要套用其他引擎的修复。
 
-发布包去除 GM、测试地址和调试探针，按[分包和 CDN 发布](cdn.md)复核最终包。交付记录分别列出主包大小、本地合计、远程无代码审查结果、CDN 版本和真机覆盖范围。用户要求上传测试版时记录 IDE 返回的版本和状态，提审或上线按单独授权范围执行。
+发布包去除 GM、测试地址和调试探针，按[分包和 CDN 发布](cdn.md)复核最终包。交付记录分别列出入口包、其他本地包、本地合计及其数据来源，缺少拆分数据时标明未单独测量。另列远程无代码审查结果、CDN 版本和真机覆盖范围。用户要求上传测试版时记录 IDE 返回的版本和状态，提审或上线按单独授权范围执行。

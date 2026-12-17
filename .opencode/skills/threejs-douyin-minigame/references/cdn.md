@@ -4,13 +4,25 @@
 
 从一张首屏图和一个带纹理的模型追踪逻辑名 → 清单 → 暂存文件 → 对象路径 → 公网 URL → 下载缓存 → 解码。H5 使用独立配置和 web 目录。主包保留启动代码、平台层、加载界面及其依赖。其他本地代码或静态资源按需放分包，加载完成后再引用。大模型、图片、声音和数据可走 CDN。
 
-按本技能的交付要求同时检查主包 ≤ 4 MB 和本地总包 ≤ 20 MB。总包已包含主包。即使未配置分包或后台显示其他额度，也沿用这两个上限。CDN 下载量另计。平台区分不同配置，见[抖音代码包说明](https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/develop/guide/basic-function/subpackages/introduction)。
+### 分开记录三类内容
 
-对干净的小游戏产物运行 `python "$skill/scripts/check_package.py" "$buildRoot"`。按 1 MB = 1,048,576 字节估算，输出各包字节数和主包前五大文件。退出 1 表示超限，2 表示配置或目录异常。仅排除根目录 .dy-game-cache，未模拟 IDE 的忽略规则、转译和压缩，提包前复核 IDE 包分析。检查最终包中模型、纹理和 WASM 是否实际存在，对照[可上传文件类型](https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/develop/guide/dev-guide/bytedance-mini-game)逐个排查被过滤的扩展名。
+| 范围 | 核对方法 |
+|---|---|
+| 入口包（主包） | 首次启动所需的包，按 4 MB 上限核对。优先读取同一构建的 IDE 包分析或上传结果。单个 game.js 的磁盘大小不能代表打包后的入口包 |
+| 其他本地包 | 同在抖音本地包空间。与入口包相加后按 20 MB 上限核对。报告中的本地合计已含入口包，不能重复相加 |
+| 远程包 | 独立统计 CDN 静态资源和首局实际下载量，不计入本地合计，禁止包含代码 |
+
+[抖音代码包说明](https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/develop/guide/basic-function/subpackages/introduction)区分未配置分包和配置分包的场景。未声明 subPackages 时仅凭目录无法拆出入口包。即使目录超过 4 MB，也不能据此判入口包超限或要求改造。例：某项目实测通过，本地产物合计 18.97 MiB，低于 20 MiB。保留该版本的实测结论，入口包具体大小没有报告就留空。
+
+在干净产物上运行 `python "$skill/scripts/check_package.py" "$buildRoot"`。有同一版本的实测字节数时可追加 `--entry-bytes $entryBytes --local-bytes $localBytes`，本地合计须含入口包。脚本按 1 MB = 1,048,576 字节估算。
+
+- source=report 使用输入的实测值。source=directory-estimate 只给目录估算。显式配置分包时按各 root 估算分包，剩余文件估算入口。未配置时显示 entry=unmeasured，只检查合计。
+- 退出 0 表示有数据的项目未超限，1 表示有项目超过预算，2 表示输入异常。目录估算只排除根目录 .dy-game-cache，未模拟 IDE 的忽略、转译和压缩。估算与实测冲突时核对版本，优先同版平台结果。
+- 检查最终包中模型、纹理和 WASM 是否实际存在，对照[可上传文件类型](https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/develop/guide/dev-guide/bytedance-mini-game)逐个排查被过滤的扩展名。
 
 ### 分包时最容易漏的三件事
 
-1. 以 game.json 的 subPackages 为准。root 可指定含 game.js 的目录或单个 JS 文件。只生成 chunks 或建立名为 subpackages 的目录，未声明的内容仍计入主包。检查 bundler 的静态 import 和公共依赖是否把大块代码又拉回入口。
+1. 以下规则仅用于显式分包的工程。检查 game.json 的 subPackages。root 可指定含 game.js 的目录或单个 JS 文件。只生成 chunks 或建立名为 subpackages 的目录，未声明的内容仍计入主包。检查 bundler 的静态 import 和公共依赖是否把大块代码又拉回入口。
 2. [tt.loadSubpackage](https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/develop/api/javascript-api/foundation/subpackages/tt-loadsubpackage) 会自动执行入口。让入口注册模块，在 success 后使用，避免再次执行初始化。合并同一分包的并发请求，显示进度，失败后允许重试。按[分包引用规则](https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/develop/guide/basic-function/subpackages/basic)，兄弟分包不能直接依赖彼此的代码或资源。共享逻辑可由主包注入，注意 Three 和解码器是否被重复打包。
 3. 主包超限而总包未超时，延后非首屏功能和本地解码器。总包也超限时，仅挪进分包不会降低合计值。用哈希查重复文件，剔除调试产物和未用解码路径，再外置静态素材。
 
