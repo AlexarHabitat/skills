@@ -1,0 +1,67 @@
+{
+  "directions": [
+    "character-3d",
+    "game-motion",
+    "threejs-rendering"
+  ],
+  "keywords": [
+    "固定镜头",
+    "五人同屏",
+    "多人演出",
+    "视觉小说",
+    "剧情演出",
+    "机位",
+    "跳过读档",
+    "帧时间",
+    "KTX2",
+    "Meshopt"
+  ],
+  "triggers": [
+    "2D 剧情转 3D 演出",
+    "固定机位多人对话",
+    "同屏最多5人",
+    "五人会议室站位",
+    "轻微转动镜头",
+    "视觉小说跳过读档"
+  ],
+  "tags": [
+    "固定镜头",
+    "固定机位",
+    "五人同屏",
+    "多人演出",
+    "站位",
+    "剧情",
+    "对话",
+    "视觉小说",
+    "读档",
+    "threejs",
+    "ktx2",
+    "meshopt"
+  ],
+  "phases": [
+    "design",
+    "implementation",
+    "debug"
+  ],
+  "compatibility": {
+    "engines": [
+      "threejs"
+    ],
+    "renderer": [
+      "webgl2",
+      "webgpu"
+    ],
+    "platform": [
+      "browser"
+    ]
+  },
+  "recommendation": {
+    "score": 88,
+    "level": "A",
+    "reason": "用原剧情事件驱动演出，提供五人排练单、镜头边界、分支恢复和分档性能验收。"
+  },
+  "mcp": [
+    "chrome-devtools-mcp",
+    "playwright-mcp"
+  ]
+}

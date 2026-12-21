@@ -1,0 +1,3 @@
+interface:
+  display_name: "对话表情与口型"
+  short_description: "核对 VRM 和 GLB 面部通道，处理说话、眨眼、注视和打断恢复"

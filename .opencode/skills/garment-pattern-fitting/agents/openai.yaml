@@ -1,0 +1,3 @@
+interface:
+  display_name: "角色制衣与试装"
+  short_description: "把服装参考和参数化版片转为可换装网格，检查权重与动作穿模"

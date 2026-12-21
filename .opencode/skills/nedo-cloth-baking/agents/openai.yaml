@@ -1,0 +1,3 @@
+interface:
+  display_name: "布料离线烘焙与转骨骼"
+  short_description: "在 Blender 试算服装碰撞，把缓存简化成修正形状或骨骼动画"

@@ -1,0 +1,54 @@
+{
+  "directions": [
+    "character-3d",
+    "blender-procedural",
+    "rigging-animation"
+  ],
+  "keywords": [
+    "NeDO",
+    "布料烘焙",
+    "Cloth2Bones",
+    "Dem Bones",
+    "PC2",
+    "Alembic",
+    "NeDO-Metal",
+    "Shape Keys"
+  ],
+  "triggers": [
+    "Blender 布料模拟烘焙",
+    "裙摆缓存转骨骼",
+    "布料固定点漂移",
+    "布料碰撞修复"
+  ],
+  "tags": [
+    "nedo",
+    "nedo-blender",
+    "nedo-metal",
+    "blender",
+    "cloth2bones",
+    "dem-bones",
+    "pc2",
+    "alembic",
+    "布料",
+    "烘焙",
+    "裙摆"
+  ],
+  "phases": [
+    "design",
+    "implementation",
+    "debug"
+  ],
+  "compatibility": {
+    "engines": [
+      "blender"
+    ]
+  },
+  "recommendation": {
+    "score": 86,
+    "level": "A",
+    "reason": "从短片段的固定点与碰撞试验，到缓存简化、绑定空间核对和引擎回放。"
+  },
+  "mcp": [
+    "blender-mcp"
+  ]
+}

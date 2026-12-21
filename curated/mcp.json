@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T01:41:10+00:00",
+  "generated_at": "2026-12-21T02:03:14+00:00",
   "directions": [
     {
       "id": "threejs-rendering",
@@ -20,6 +20,11 @@
       "id": "rigging-animation",
       "name": "骨骼绑定与动画",
       "description": "角色绑定、蒙皮权重、IK、面部 Shape Key、动画与动作制作"
+    },
+    {
+      "id": "character-3d",
+      "name": "3D 角色与固定镜头演出",
+      "description": "立绘与服装参考、Humanoit 捏人、布料烘焙与实时解算、动作重定向、VRM 表情口型和多人调度"
     },
     {
       "id": "vfx-particles",
@@ -100,6 +105,12 @@
     "rigging-animation": [
       "blender-mcp"
     ],
+    "character-3d": [
+      "posewear-mcp",
+      "humanoit-mcp",
+      "blender-mcp",
+      "chrome-devtools-mcp"
+    ],
     "vfx-particles": [
       "blender-mcp",
       "playwright-mcp",
@@ -169,6 +180,30 @@
       ],
       "summary": "社区最流行的 Blender MCP：让 Agent 直接操作 Blender 场景、建模、材质与渲染（需安装 Blender 插件）。",
       "usage": "配合 blender-mcp-setup / Blender 类技能使用；GPL-3.0 注意分发约束。"
+    },
+    "humanoit-mcp": {
+      "name": "Humanoit MCP",
+      "repo": "azakhary/humanoit",
+      "url": "https://github.com/azakhary/humanoit/tree/main/mcp",
+      "license": "MIT",
+      "stars": null,
+      "directions": [
+        "character-3d"
+      ],
+      "summary": "通过本地服务检查已配对的 Humanoit 编辑器，按授权调整体型、脸、发型与服装。",
+      "usage": "按编辑器提供的连接配置配对。先用 humanoit_inspect 核对权限和忙碌状态，配对码不入库。模型、发型等素材另查 LICENSES.md。"
+    },
+    "posewear-mcp": {
+      "name": "PoseWear MCP",
+      "repo": "atuizz/posewear",
+      "url": "https://github.com/atuizz/posewear/tree/main/mcp",
+      "license": "MIT",
+      "stars": null,
+      "directions": [
+        "character-3d"
+      ],
+      "summary": "查询姿势、服装和场景图库，返回参考图链接及组合提示词。图片许可随图源而异。",
+      "usage": "在上游项目中配置 Node.js stdio 服务 mcp/server.mjs。按素材 ID 和角度选图，使用 posewear_compose_brief 整理参考。"
     },
     "sozai-search-mcp": {
       "name": "Sozai Search MCP",

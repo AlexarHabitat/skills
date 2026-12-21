@@ -1,0 +1,3 @@
+interface:
+  display_name: "Three.js 实时布料选型"
+  short_description: "比较 XPBD、Three-Drape、ClothLab 3D 与预烘焙方案的交互和性能"

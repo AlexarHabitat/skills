@@ -1,0 +1,62 @@
+{
+  "directions": [
+    "character-3d",
+    "threejs-rendering"
+  ],
+  "keywords": [
+    "实时布料",
+    "Three-Drape",
+    "ClothLab 3D",
+    "XPBD",
+    "布料碰撞",
+    "WebGPU",
+    "VRM 试衣",
+    "弹簧骨",
+    "realtime-cloth-sim",
+    "MediaPipe"
+  ],
+  "triggers": [
+    "网页实时布料解算",
+    "三维衣物物理仿真",
+    "布料自碰撞与抓取",
+    "五人同屏布料优化"
+  ],
+  "tags": [
+    "threejs",
+    "webgpu",
+    "xpbd",
+    "three-drape",
+    "clothlab-3d",
+    "clothlab",
+    "cloth",
+    "vrm",
+    "mediapipe",
+    "实时布料",
+    "自碰撞"
+  ],
+  "phases": [
+    "design",
+    "implementation",
+    "debug"
+  ],
+  "compatibility": {
+    "engines": [
+      "threejs"
+    ],
+    "renderer": [
+      "webgl2",
+      "webgpu"
+    ],
+    "platform": [
+      "browser"
+    ]
+  },
+  "recommendation": {
+    "score": 85,
+    "level": "A",
+    "reason": "按画面与交互选择低模代理或烘焙，列明 ClothLab 的导入限制与多角色回退条件。"
+  },
+  "mcp": [
+    "chrome-devtools-mcp"
+  ]
+}

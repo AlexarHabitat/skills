@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T01:41:10+00:00",
+  "generated_at": "2026-12-21T02:03:14+00:00",
   "sources": [
     {
       "namespace": "cesartevisual-threejs",
@@ -6909,6 +6909,432 @@
       "review_notes": {}
     },
     {
+      "namespace": "humanoit",
+      "repo": "azakhary/humanoit",
+      "clone_dir": "humanoit",
+      "url": "https://github.com/azakhary/humanoit",
+      "local_path": null,
+      "commit": "7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4",
+      "license": "MIT",
+      "stars": null,
+      "installs_ref": null,
+      "base_score": 85,
+      "note": "编辑器技能与文档采用 MIT。模型、发型与其他素材按上游 LICENSES.md 分别核对。",
+      "skills": [
+        {
+          "id": "humanoit.humanoit",
+          "name": "humanoit",
+          "path": "mcp",
+          "dir": "humanoit",
+          "directions": [
+            "character-3d"
+          ],
+          "keywords": [
+            "编辑器配对",
+            "权限检查",
+            "humanoit_inspect",
+            "humanoit",
+            "3D 角色",
+            "角色演出",
+            "3D character"
+          ],
+          "score": 85,
+          "level": "A",
+          "reason": "检查编辑器状态和权限，连接本地 Humanoit MCP。",
+          "mcp": [
+            "humanoit-mcp"
+          ]
+        },
+        {
+          "id": "humanoit.humanoit-wizard",
+          "name": "humanoit-wizard",
+          "path": "skills/humanoit-wizard",
+          "dir": "humanoit-wizard",
+          "directions": [
+            "character-3d"
+          ],
+          "keywords": [
+            "New Human",
+            "角色向导",
+            "分步审核",
+            "humanoit",
+            "wizard",
+            "3D 角色",
+            "角色演出",
+            "3D character"
+          ],
+          "score": 85,
+          "level": "A",
+          "reason": "用 New Human 组织建角、分项确认、返工与恢复。",
+          "mcp": [
+            "humanoit-mcp"
+          ]
+        },
+        {
+          "id": "humanoit.humanoit-fitting",
+          "name": "humanoit-fitting",
+          "path": "skills/humanoit-fitting",
+          "dir": "humanoit-fitting",
+          "directions": [
+            "character-3d"
+          ],
+          "keywords": [
+            "相似度",
+            "角色拟合",
+            "多视图",
+            "humanoit",
+            "fitting",
+            "3D 角色",
+            "角色演出",
+            "3D character"
+          ],
+          "score": 85,
+          "level": "A",
+          "reason": "对齐视角和姿态，定位参考图与模型的轮廓差异。",
+          "mcp": [
+            "humanoit-mcp"
+          ]
+        },
+        {
+          "id": "humanoit.humanoit-body",
+          "name": "humanoit-body",
+          "path": "skills/humanoit-body",
+          "dir": "humanoit-body",
+          "directions": [
+            "character-3d"
+          ],
+          "keywords": [
+            "体型",
+            "人体比例",
+            "肩背",
+            "humanoit",
+            "body",
+            "3D 角色",
+            "角色演出",
+            "3D character"
+          ],
+          "score": 85,
+          "level": "A",
+          "reason": "从量体数据、图像或代理模型拟合可编辑体型。",
+          "mcp": [
+            "humanoit-mcp"
+          ]
+        },
+        {
+          "id": "humanoit.humanoit-face",
+          "name": "humanoit-face",
+          "path": "skills/humanoit-face",
+          "dir": "humanoit-face",
+          "directions": [
+            "character-3d"
+          ],
+          "keywords": [
+            "捏脸",
+            "五官",
+            "表情测试",
+            "humanoit",
+            "face",
+            "3D 角色",
+            "角色演出",
+            "3D character"
+          ],
+          "score": 85,
+          "level": "A",
+          "reason": "比对脸型、眼睑与唇部，检查表情和头颈连接。",
+          "mcp": [
+            "humanoit-mcp"
+          ]
+        },
+        {
+          "id": "humanoit.humanoit-hands",
+          "name": "humanoit-hands",
+          "path": "skills/humanoit-hands",
+          "dir": "humanoit-hands",
+          "directions": [
+            "character-3d"
+          ],
+          "keywords": [
+            "手型",
+            "手指",
+            "手部拟合",
+            "humanoit",
+            "hands",
+            "3D 角色",
+            "角色演出",
+            "3D character"
+          ],
+          "score": 85,
+          "level": "A",
+          "reason": "校准手掌和手指比例，区分姿态与形体问题。",
+          "mcp": [
+            "humanoit-mcp"
+          ]
+        },
+        {
+          "id": "humanoit.humanoit-feet",
+          "name": "humanoit-feet",
+          "path": "skills/humanoit-feet",
+          "dir": "humanoit-feet",
+          "directions": [
+            "character-3d"
+          ],
+          "keywords": [
+            "脚型",
+            "脚趾",
+            "足部拟合",
+            "humanoit",
+            "feet",
+            "3D 角色",
+            "角色演出",
+            "3D character"
+          ],
+          "score": 85,
+          "level": "A",
+          "reason": "检查足部形状、比例与参考图的一致性。",
+          "mcp": [
+            "humanoit-mcp"
+          ]
+        },
+        {
+          "id": "humanoit.humanoit-smoothing",
+          "name": "humanoit-smoothing",
+          "path": "skills/humanoit-smoothing",
+          "dir": "humanoit-smoothing",
+          "directions": [
+            "character-3d"
+          ],
+          "keywords": [
+            "下巴",
+            "颈部",
+            "阴影断层",
+            "humanoit",
+            "smoothing",
+            "3D 角色",
+            "角色演出",
+            "3D character"
+          ],
+          "score": 85,
+          "level": "A",
+          "reason": "排查下颌与颈部的凹陷、光照和阴影伪影。",
+          "mcp": [
+            "humanoit-mcp"
+          ]
+        },
+        {
+          "id": "humanoit.humanoit-hair",
+          "name": "humanoit-hair",
+          "path": "skills/humanoit-hair",
+          "dir": "humanoit-hair",
+          "directions": [
+            "character-3d"
+          ],
+          "keywords": [
+            "发型",
+            "发色",
+            "头发",
+            "humanoit",
+            "hair",
+            "3D 角色",
+            "角色演出",
+            "3D character"
+          ],
+          "score": 85,
+          "level": "A",
+          "reason": "按参考图调整发型轮廓与颜色。发型资源另查授权。",
+          "mcp": [
+            "humanoit-mcp"
+          ]
+        },
+        {
+          "id": "humanoit.humanoit-clothing",
+          "name": "humanoit-clothing",
+          "path": "skills/humanoit-clothing",
+          "dir": "humanoit-clothing",
+          "directions": [
+            "character-3d"
+          ],
+          "keywords": [
+            "服装",
+            "换装",
+            "鞋履",
+            "配饰",
+            "humanoit",
+            "clothing",
+            "3D 角色",
+            "角色演出",
+            "3D character"
+          ],
+          "score": 85,
+          "level": "A",
+          "reason": "在角色上制作和评估可编辑服装、鞋履及配饰。",
+          "mcp": [
+            "humanoit-mcp"
+          ]
+        },
+        {
+          "id": "humanoit.humanoit-stylization",
+          "name": "humanoit-stylization",
+          "path": "skills/humanoit-stylization",
+          "dir": "humanoit-stylization",
+          "directions": [
+            "character-3d"
+          ],
+          "keywords": [
+            "风格化",
+            "写实",
+            "Anime",
+            "humanoit",
+            "stylization",
+            "3D 角色",
+            "角色演出",
+            "3D character"
+          ],
+          "score": 85,
+          "level": "A",
+          "reason": "区分角色比例、面部风格和预览光照。",
+          "mcp": [
+            "humanoit-mcp"
+          ]
+        },
+        {
+          "id": "humanoit.humanoit-anime",
+          "name": "humanoit-anime",
+          "path": "skills/humanoit-anime",
+          "dir": "humanoit-anime",
+          "directions": [
+            "character-3d"
+          ],
+          "keywords": [
+            "动漫角色",
+            "立绘拟合",
+            "补光",
+            "humanoit",
+            "anime",
+            "3D 角色",
+            "角色演出",
+            "3D character"
+          ],
+          "score": 85,
+          "level": "A",
+          "reason": "按立绘匹配风格化比例，检查 Anime 面部与补光。",
+          "mcp": [
+            "humanoit-mcp"
+          ]
+        },
+        {
+          "id": "humanoit.humanoit-tripo",
+          "name": "humanoit-tripo",
+          "path": "skills/humanoit-tripo",
+          "dir": "humanoit-tripo",
+          "directions": [
+            "character-3d"
+          ],
+          "keywords": [
+            "Tripo",
+            "扫描配准",
+            "代理网格",
+            "GLB",
+            "humanoit",
+            "3D 角色",
+            "角色演出",
+            "3D character"
+          ],
+          "score": 85,
+          "level": "A",
+          "reason": "用授权的 3D 代理辅助拟合，保留可编辑拓扑。",
+          "mcp": [
+            "humanoit-mcp"
+          ]
+        }
+      ],
+      "reviewed_ids": [],
+      "review_notes": {}
+    },
+    {
+      "namespace": "posewear",
+      "repo": "atuizz/posewear",
+      "clone_dir": "posewear",
+      "url": "https://github.com/atuizz/posewear",
+      "local_path": null,
+      "commit": "069d3946634be6a128dcb85970e3f7ee24ea1a7b",
+      "license": "MIT",
+      "stars": null,
+      "installs_ref": null,
+      "base_score": 84,
+      "note": "选择姿势和服装参考图，保留角度、图源链接及组合提示词。图片需另查许可，图库不提供可蒙皮服装。",
+      "skills": [
+        {
+          "id": "posewear.posewear",
+          "name": "posewear",
+          "path": ".agents/skills/posewear",
+          "dir": "posewear",
+          "directions": [
+            "character-3d"
+          ],
+          "keywords": [
+            "PoseWear",
+            "服装参考",
+            "姿势参考",
+            "选图",
+            "3D 角色",
+            "角色演出",
+            "3D character"
+          ],
+          "score": 84,
+          "level": "A",
+          "reason": "atuizz/posewear（license=MIT，commit 069d394663）。选择姿势和服装参考图，保留角度、图源链接及组合提示词。图片需另查许可，图库不提供可蒙皮服装。",
+          "mcp": [
+            "posewear-mcp"
+          ]
+        }
+      ],
+      "reviewed_ids": [],
+      "review_notes": {}
+    },
+    {
+      "namespace": "sleepy-zone",
+      "repo": "sleepy-zone/sleepy-character-lab",
+      "clone_dir": "sleepy-character-lab",
+      "url": "https://github.com/sleepy-zone/sleepy-character-lab",
+      "local_path": null,
+      "commit": "a97e6b0953599c8e01885fda8bbd40e379964e83",
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "stars": null,
+      "installs_ref": null,
+      "base_score": 78,
+      "note": "整理角色卡、参考图、发型、服装和姿势。仅限许可允许的非商业用途，商用另查 COMMERCIAL-LICENSE.md。",
+      "skills": [
+        {
+          "id": "sleepy-zone.sleepy-character-studio",
+          "name": "sleepy-character-studio",
+          "path": "skills/sleepy-character-studio",
+          "dir": "sleepy-character-studio",
+          "directions": [
+            "character-3d"
+          ],
+          "keywords": [
+            "SleepyZone",
+            "角色卡",
+            "立绘",
+            "角色一致性",
+            "参考图",
+            "sleepy",
+            "character",
+            "studio",
+            "3D 角色",
+            "角色演出",
+            "3D character"
+          ],
+          "score": 78,
+          "level": "B",
+          "reason": "sleepy-zone/sleepy-character-lab（license=PolyForm-Noncommercial-1.0.0，commit a97e6b0953）。整理角色卡、参考图、发型、服装和姿势。仅限许可允许的非商业用途，商用另查 COMMERCIAL-LICENSE.md。",
+          "mcp": []
+        }
+      ],
+      "reviewed_ids": [],
+      "review_notes": {}
+    },
+    {
       "namespace": "local",
       "repo": null,
       "clone_dir": null,
@@ -6919,8 +7345,383 @@
       "stars": null,
       "installs_ref": null,
       "base_score": 88,
-      "note": "本仓库技能（.opencode/skills）：FairyGUI UI Design，从 p_one_more_pack 项目同步（含 references、Window 弹窗/列表推理/设计图定位参考、design_locator 与 XML 生成/校验脚本）。",
+      "note": "本仓库自带的 3D 角色与演出、Three.js 小游戏和 FairyGUI 设计技能。",
       "skills": [
+        {
+          "id": "local.character-3d-handoff",
+          "name": "character-3d-handoff",
+          "path": "character-3d-handoff",
+          "dir": "character-3d-handoff",
+          "directions": [
+            "character-3d",
+            "ai-3d-generation"
+          ],
+          "keywords": [
+            "立绘转3D",
+            "Humanoit",
+            "PoseWear",
+            "Sleepy",
+            "角色卡",
+            "多视图",
+            "GLB",
+            "捏人",
+            "character",
+            "3d",
+            "handoff",
+            "3D 角色",
+            "角色演出",
+            "3D character",
+            "image to 3d",
+            "text to 3d",
+            "图生模型",
+            "文生模型",
+            "AI建模",
+            "meshy",
+            "tripo",
+            "hunyuan3d",
+            "polyhaven",
+            "cc0",
+            "公开模型下载",
+            "sketchfab",
+            "hdri"
+          ],
+          "score": 86,
+          "level": "A",
+          "reason": "从同机位参考对照到骨架、表情和衣装验收，区分预览与实际导出。",
+          "mcp": [
+            "humanoit-mcp",
+            "posewear-mcp"
+          ]
+        },
+        {
+          "id": "local.garment-pattern-fitting",
+          "name": "garment-pattern-fitting",
+          "path": "garment-pattern-fitting",
+          "dir": "garment-pattern-fitting",
+          "directions": [
+            "character-3d",
+            "blender-procedural",
+            "rigging-animation"
+          ],
+          "keywords": [
+            "GarmentCode",
+            "服装制版",
+            "PoseWear",
+            "蒙皮权重",
+            "换装",
+            "试衣",
+            "穿模",
+            "UV",
+            "Meshy",
+            "Tripo",
+            "Hunyuan3D",
+            "garment",
+            "pattern",
+            "fitting",
+            "3D 角色",
+            "角色演出",
+            "3D character",
+            "blender",
+            "procedural",
+            "geometry nodes",
+            "程序化建模",
+            "几何节点",
+            "重拓扑",
+            "雕刻",
+            "贴图烘焙",
+            "程序化资产",
+            "rigging",
+            "skinning",
+            "骨骼绑定",
+            "蒙皮",
+            "权重",
+            "animation",
+            "动画",
+            "IK",
+            "面部绑定",
+            "shape key",
+            "动作"
+          ],
+          "score": 85,
+          "level": "A",
+          "reason": "按服装结构选择制作路线，用关键动作验证版型、共用骨架与身体遮挡。",
+          "mcp": [
+            "blender-mcp",
+            "posewear-mcp"
+          ]
+        },
+        {
+          "id": "local.nedo-cloth-baking",
+          "name": "nedo-cloth-baking",
+          "path": "nedo-cloth-baking",
+          "dir": "nedo-cloth-baking",
+          "directions": [
+            "character-3d",
+            "blender-procedural",
+            "rigging-animation"
+          ],
+          "keywords": [
+            "NeDO",
+            "布料烘焙",
+            "Cloth2Bones",
+            "Dem Bones",
+            "PC2",
+            "Alembic",
+            "NeDO-Metal",
+            "Shape Keys",
+            "cloth",
+            "baking",
+            "3D 角色",
+            "角色演出",
+            "3D character",
+            "blender",
+            "procedural",
+            "geometry nodes",
+            "程序化建模",
+            "几何节点",
+            "重拓扑",
+            "雕刻",
+            "UV",
+            "贴图烘焙",
+            "程序化资产",
+            "rigging",
+            "skinning",
+            "骨骼绑定",
+            "蒙皮",
+            "权重",
+            "animation",
+            "动画",
+            "IK",
+            "面部绑定",
+            "shape key",
+            "动作"
+          ],
+          "score": 86,
+          "level": "A",
+          "reason": "从短片段的固定点与碰撞试验，到缓存简化、绑定空间核对和引擎回放。",
+          "mcp": [
+            "blender-mcp"
+          ]
+        },
+        {
+          "id": "local.threejs-runtime-cloth",
+          "name": "threejs-runtime-cloth",
+          "path": "threejs-runtime-cloth",
+          "dir": "threejs-runtime-cloth",
+          "directions": [
+            "character-3d",
+            "threejs-rendering"
+          ],
+          "keywords": [
+            "实时布料",
+            "Three-Drape",
+            "ClothLab 3D",
+            "XPBD",
+            "布料碰撞",
+            "WebGPU",
+            "VRM 试衣",
+            "弹簧骨",
+            "realtime-cloth-sim",
+            "MediaPipe",
+            "threejs",
+            "runtime",
+            "cloth",
+            "3D 角色",
+            "角色演出",
+            "3D character",
+            "webgl2",
+            "pbr",
+            "postprocessing",
+            "shader",
+            "bloom",
+            "渲染管线",
+            "后期处理",
+            "着色器",
+            "光照",
+            "材质",
+            "高性能"
+          ],
+          "score": 85,
+          "level": "A",
+          "reason": "按画面与交互选择低模代理或烘焙，列明 ClothLab 的导入限制与多角色回退条件。",
+          "mcp": [
+            "chrome-devtools-mcp"
+          ]
+        },
+        {
+          "id": "local.threejs-character-acting",
+          "name": "threejs-character-acting",
+          "path": "threejs-character-acting",
+          "dir": "threejs-character-acting",
+          "directions": [
+            "character-3d",
+            "rigging-animation",
+            "game-motion"
+          ],
+          "keywords": [
+            "Mixamo",
+            "动作重定向",
+            "AnimationMixer",
+            "多人动作",
+            "IK",
+            "递物",
+            "NLA",
+            "SkeletonUtils",
+            "CCDIKSolver",
+            "threejs",
+            "character",
+            "acting",
+            "3D 角色",
+            "角色演出",
+            "3D character",
+            "rigging",
+            "skinning",
+            "骨骼绑定",
+            "蒙皮",
+            "权重",
+            "animation",
+            "动画",
+            "面部绑定",
+            "shape key",
+            "动作",
+            "游戏动效",
+            "动画原则",
+            "animation principles",
+            "timing",
+            "easing",
+            "节奏",
+            "编排",
+            "choreography",
+            "动效设计",
+            "motion design",
+            "feedback",
+            "手感动效"
+          ],
+          "score": 87,
+          "level": "A",
+          "reason": "从骨架姿态校准、接触帧烘焙到独立播放器与多人共用时间轴。",
+          "mcp": [
+            "blender-mcp"
+          ]
+        },
+        {
+          "id": "local.vrm-dialogue-animation",
+          "name": "vrm-dialogue-animation",
+          "path": "vrm-dialogue-animation",
+          "dir": "vrm-dialogue-animation",
+          "directions": [
+            "character-3d",
+            "rigging-animation",
+            "game-motion"
+          ],
+          "keywords": [
+            "VRM",
+            "three-vrm",
+            "TalkingHead",
+            "口型同步",
+            "眨眼",
+            "视线",
+            "ARKit",
+            "Oculus viseme",
+            "表情",
+            "弹簧骨",
+            "dialogue",
+            "animation",
+            "3D 角色",
+            "角色演出",
+            "3D character",
+            "rigging",
+            "skinning",
+            "骨骼绑定",
+            "蒙皮",
+            "权重",
+            "动画",
+            "IK",
+            "面部绑定",
+            "shape key",
+            "动作",
+            "游戏动效",
+            "动画原则",
+            "animation principles",
+            "timing",
+            "easing",
+            "节奏",
+            "编排",
+            "choreography",
+            "动效设计",
+            "motion design",
+            "feedback",
+            "手感动效"
+          ],
+          "score": 86,
+          "level": "A",
+          "reason": "核对实际面部通道，为语音、纯文字、多人切换和缺少形变的角色分别提供方案。",
+          "mcp": [
+            "chrome-devtools-mcp"
+          ]
+        },
+        {
+          "id": "local.fixed-camera-3d-staging",
+          "name": "fixed-camera-3d-staging",
+          "path": "fixed-camera-3d-staging",
+          "dir": "fixed-camera-3d-staging",
+          "directions": [
+            "character-3d",
+            "game-motion",
+            "threejs-rendering"
+          ],
+          "keywords": [
+            "固定镜头",
+            "五人同屏",
+            "多人演出",
+            "视觉小说",
+            "剧情演出",
+            "机位",
+            "跳过读档",
+            "帧时间",
+            "KTX2",
+            "Meshopt",
+            "fixed",
+            "camera",
+            "3d",
+            "staging",
+            "3D 角色",
+            "角色演出",
+            "3D character",
+            "游戏动效",
+            "动画原则",
+            "animation principles",
+            "timing",
+            "easing",
+            "节奏",
+            "编排",
+            "choreography",
+            "动效设计",
+            "motion design",
+            "feedback",
+            "手感动效",
+            "threejs",
+            "webgl2",
+            "webgpu",
+            "pbr",
+            "postprocessing",
+            "shader",
+            "bloom",
+            "渲染管线",
+            "后期处理",
+            "着色器",
+            "光照",
+            "材质",
+            "高性能"
+          ],
+          "score": 88,
+          "level": "A",
+          "reason": "用原剧情事件驱动演出，提供五人排练单、镜头边界、分支恢复和分档性能验收。",
+          "mcp": [
+            "chrome-devtools-mcp",
+            "playwright-mcp"
+          ]
+        },
         {
           "id": "local.threejs-douyin-minigame",
           "name": "threejs-douyin-minigame",

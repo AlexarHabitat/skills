@@ -1,0 +1,58 @@
+{
+  "directions": [
+    "character-3d",
+    "rigging-animation",
+    "game-motion"
+  ],
+  "keywords": [
+    "Mixamo",
+    "动作重定向",
+    "AnimationMixer",
+    "多人动作",
+    "IK",
+    "递物",
+    "NLA",
+    "SkeletonUtils",
+    "CCDIKSolver"
+  ],
+  "triggers": [
+    "多人动作同步",
+    "Mixamo 骨骼重定向",
+    "动作叠加和手势",
+    "两人递文件",
+    "脚滑与手部接触"
+  ],
+  "tags": [
+    "threejs",
+    "blender",
+    "mixamo",
+    "ik",
+    "ccdik",
+    "glb",
+    "fbx",
+    "骨骼",
+    "动作",
+    "重定向",
+    "递物",
+    "手势"
+  ],
+  "phases": [
+    "design",
+    "implementation",
+    "debug"
+  ],
+  "compatibility": {
+    "engines": [
+      "threejs",
+      "blender"
+    ]
+  },
+  "recommendation": {
+    "score": 87,
+    "level": "A",
+    "reason": "从骨架姿态校准、接触帧烘焙到独立播放器与多人共用时间轴。"
+  },
+  "mcp": [
+    "blender-mcp"
+  ]
+}

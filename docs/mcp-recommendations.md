@@ -1,6 +1,6 @@
 # MCP 推荐清单（按方向）
 
-面向本仓库关注方向的 MCP 服务器调研结果（2026-12-15）。连接方式均为 MCP stdio/本地服务或 HTTP，**使用前请核对各仓库 README、许可证与凭据要求**；本仓库不自动安装 MCP。
+面向本仓库关注方向的 MCP 服务器调研结果。连接方式均为 MCP stdio/本地服务或 HTTP，**使用前请核对各仓库 README、许可证与凭据要求**；本仓库不自动安装 MCP。
 
 ## Three.js 高端渲染管线（`threejs-rendering`）
 
@@ -40,6 +40,21 @@
 - **Blender MCP (mcp-for-blender)**（`blender-mcp`）：社区最流行的 Blender MCP：让 Agent 直接操作 Blender 场景、建模、材质与渲染（需安装 Blender 插件）。  
   仓库：https://github.com/ahujasid/mcp-for-blender ｜ 许可证：GPL-3.0 ｜ ★39070  
   用法：配合 blender-mcp-setup / Blender 类技能使用；GPL-3.0 注意分发约束。
+
+## 3D 角色与固定镜头演出（`character-3d`）
+
+- **PoseWear MCP**（`posewear-mcp`）：查询姿势、服装和场景图库，返回参考图链接及组合提示词。图片许可随图源而异。  
+  仓库：https://github.com/atuizz/posewear/tree/main/mcp ｜ 许可证：MIT ｜ ★N/A  
+  用法：在上游项目中配置 Node.js stdio 服务 mcp/server.mjs。按素材 ID 和角度选图，使用 posewear_compose_brief 整理参考。
+- **Humanoit MCP**（`humanoit-mcp`）：通过本地服务检查已配对的 Humanoit 编辑器，按授权调整体型、脸、发型与服装。  
+  仓库：https://github.com/azakhary/humanoit/tree/main/mcp ｜ 许可证：MIT ｜ ★N/A  
+  用法：按编辑器提供的连接配置配对。先用 humanoit_inspect 核对权限和忙碌状态，配对码不入库。模型、发型等素材另查 LICENSES.md。
+- **Blender MCP (mcp-for-blender)**（`blender-mcp`）：社区最流行的 Blender MCP：让 Agent 直接操作 Blender 场景、建模、材质与渲染（需安装 Blender 插件）。  
+  仓库：https://github.com/ahujasid/mcp-for-blender ｜ 许可证：GPL-3.0 ｜ ★39070  
+  用法：配合 blender-mcp-setup / Blender 类技能使用；GPL-3.0 注意分发约束。
+- **Chrome DevTools MCP**（`chrome-devtools-mcp`）：Chrome DevTools for agents：性能 trace、网络、Console、DOM 与 WebGL 调试。  
+  仓库：https://github.com/ChromeDevTools/chrome-devtools-mcp ｜ 许可证：BSD-3-Clause ｜ ★63672  
+  用法：定位 Three.js/Pixi 帧率与 Draw Call 问题；Web 端 JS 逆向时抓请求与调试。
 
 ## 动效与粒子特效（`vfx-particles`）
 

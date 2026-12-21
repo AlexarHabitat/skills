@@ -1,6 +1,6 @@
 # 精选技能目录（按方向标注 / 打分）
 
-生成时间：2026-12-17T01:41:10+00:00
+生成时间：2026-12-21T02:03:14+00:00
 
 > 评分（0–100，S≥90 / A≥80 / B≥70 / C<70）是**面向本用户关注方向的策展推荐分**，综合来源热度（stars / skills.sh 安装量）、维护活跃度、许可证清晰度、与方向的贴合度与技能内容完整度；不是效果实测分。
 > 许可证以仓库实际 LICENSE 为准；标为 `UNKNOWN`/`custom` 的仅建议本地个人使用，再分发/商用前请自行确认。
@@ -13,6 +13,7 @@
 | `blender-procedural` | Blender 程序化建模 | Geometry Nodes、程序化/参考驱动建模、重拓扑、雕刻、材质烘焙与资产流水线 | `blender-mcp` |
 | `ai-3d-generation` | 公开模型下载 + AI 模型生成 / 图生模型 | Meshy/Tripo/Hunyuan3D 等 AI 3D 生成、图生 3D、Poly Haven/Sketchfab 公开素材 | `blender-mcp`, `meshy-mcp`, `tripo-mcp`, `sozai-search-mcp`, `sketchfab-mcp` |
 | `rigging-animation` | 骨骼绑定与动画 | 角色绑定、蒙皮权重、IK、面部 Shape Key、动画与动作制作 | `blender-mcp` |
+| `character-3d` | 3D 角色与固定镜头演出 | 立绘与服装参考、Humanoit 捏人、布料烘焙与实时解算、动作重定向、VRM 表情口型和多人调度 | `posewear-mcp`, `humanoit-mcp`, `blender-mcp`, `chrome-devtools-mcp` |
 | `vfx-particles` | 动效与粒子特效 | 粒子系统、Shader 特效、VFX 制作与评审（Effekseer/WebGL/Niagara 等） | `blender-mcp`, `playwright-mcp`, `chrome-devtools-mcp` |
 | `cocos-creator` | Cocos Creator 编辑器与调试 | Cocos Creator 3.x/2.x 开发、编辑器与 CLI 调试、UI/分包/热更/DrawCall/构建 | `funplay-cocos-mcp`, `cc-3-8-x-mcp`, `cocos-mcp-server`, `cocos-ai-mcp` |
 | `fairygui` | FairyGUI 编辑器与运行时 | FairyGUI/FGUI 包与组件 XML、编辑器自动化、运行时接入与发布 | `kaohum-fairygui-mcp`, `fgui-agent-bridge-mcp` |
@@ -31,10 +32,12 @@
 | 技能 ID | 推荐分 | 来源 / 许可 | 关键词 | 推荐理由 | MCP |
 |---|---|---|---|---|---|
 | `pixijs.pixijs-3d` | 90 (S) | pixijs/pixijs-skills / MIT | PixiJS 3D、View3D、Mesh3D、glTF、pixijs、3d、pixi.js、pixi v8 | pixijs/pixijs-skills（skills.sh 安装量参考 10933，license=MIT，commit d87a2c50b5）。PixiJS 官方技能仓库（MIT）：v8 核心（按主题拆 references）、3D、Sound；skills.sh 安装量 7k–10.9k。 | playwright-mcp, chrome-devtools-mcp |
+| `local.fixed-camera-3d-staging` | 88 (A) | .opencode/skills / MIT | 固定镜头、五人同屏、多人演出、视觉小说、剧情演出、机位、跳过读档、帧时间 | 用原剧情事件驱动演出，提供五人排练单、镜头边界、分支恢复和分档性能验收。 | chrome-devtools-mcp, playwright-mcp |
 | `local.threejs-douyin-minigame` | 88 (A) | .opencode/skills / MIT | Three.js、抖音小游戏、CDN、开发者工具、真机调试、WebGL 黑屏、GLTFLoader、资源清单 | 从多个 Three.js 项目的移植记录、构建器和上传脚本提炼，覆盖抖音运行时、两种 CDN 清单的离线校验、模拟器与真机验证。 |  |
 | `cesartevisual-threejs.threejs-postprocessing` | 86 (A) | cesartevisual/threejs-skills / MIT | EffectComposer、bloom、后期处理、渲染管线、threejs、postprocessing、webgl2、webgpu | cesartevisual/threejs-skills（skills.sh 安装量参考 1271，license=MIT，commit b7d31cb4a0）。26 个 Three.js 专项技能（MIT）：后处理、Shader、WebGPU、粒子、物理、调试/部署等，直接补高端渲染管线。 | playwright-mcp, chrome-devtools-mcp |
 | `cesartevisual-threejs.threejs-shaders` | 86 (A) | cesartevisual/threejs-skills / MIT | GLSL、ShaderMaterial、着色器、threejs、shaders、webgl2、webgpu、pbr | cesartevisual/threejs-skills（skills.sh 安装量参考 1271，license=MIT，commit b7d31cb4a0）。26 个 Three.js 专项技能（MIT）：后处理、Shader、WebGPU、粒子、物理、调试/部署等，直接补高端渲染管线。 | playwright-mcp, chrome-devtools-mcp |
 | `cesartevisual-threejs.threejs-webgpu` | 85 (A) | cesartevisual/threejs-skills / MIT | WebGPU、WGSL、TSL、threejs、webgl2、pbr、postprocessing、shader | cesartevisual/threejs-skills（skills.sh 安装量参考 1271，license=MIT，commit b7d31cb4a0）。26 个 Three.js 专项技能（MIT）：后处理、Shader、WebGPU、粒子、物理、调试/部署等，直接补高端渲染管线。 | playwright-mcp, chrome-devtools-mcp |
+| `local.threejs-runtime-cloth` | 85 (A) | .opencode/skills / MIT | 实时布料、Three-Drape、ClothLab 3D、XPBD、布料碰撞、WebGPU、VRM 试衣、弹簧骨 | 按画面与交互选择低模代理或烘焙，列明 ClothLab 的导入限制与多角色回退条件。 | chrome-devtools-mcp |
 | `cesartevisual-threejs.threejs-lighting` | 84 (A) | cesartevisual/threejs-skills / MIT | lights、阴影、光照、threejs、lighting、webgl2、webgpu、pbr | cesartevisual/threejs-skills（skills.sh 安装量参考 1271，license=MIT，commit b7d31cb4a0）。26 个 Three.js 专项技能（MIT）：后处理、Shader、WebGPU、粒子、物理、调试/部署等，直接补高端渲染管线。 | playwright-mcp, chrome-devtools-mcp |
 | `iart-webgl-animation.particle-system` | 84 (A) | iart-ai/webgl-animation-skills / MIT | 粒子系统、particle system、particle、system、threejs、webgl2、webgpu、pbr | iart-ai/webgl-animation-skills（skills.sh 安装量参考 4505，license=MIT，commit e4430a8537）。WebGL 动效技能（MIT）：粒子系统、GLSL 着色器与 Three.js 动画，skills.sh 安装量 4.5k。 | playwright-mcp, chrome-devtools-mcp, blender-mcp |
 | `secskills.reversing-obfuscated-javascript` | 84 (A) | trilwu/secskills / MIT | JS 反混淆、Webpack、SourceMap、Three.js 解包、reversing、obfuscated、javascript、解包 | trilwu/secskills（skills.sh 安装量参考 148，license=MIT，commit ca53957bcd）。安全/逆向技能集（MIT）：Unity IL2CPP 逆向与混淆 JavaScript 还原（适合 Three.js/Web 前端解包）。 | ghidra-mcp, ida-pro-mcp, chrome-devtools-mcp, playwright-mcp |
@@ -83,6 +86,8 @@
 | `cc-blender-skill.blender-pro-workflow` | 86 (A) | roble3/cc-blender-skill / MIT | 生产工作流、pro workflow、blender、pro、workflow、procedural、geometry nodes、程序化建模 | roble3/cc-blender-skill（skills.sh 安装量参考 6982，license=MIT，commit a2634b588e）。31 个 Blender 生产技能（MIT）：建模/工作流/轮廓转网格/参考图转 3D/线框转 3D/文本转 Blender/动画；核心技能 skills.sh 安装量 6.9k。 | blender-mcp |
 | `full-aigc-blender.blender-procedural-modeling` | 86 (A) | full-aigc-skills/blender-skills / Apache-2.0 | 程序化建模、geometry nodes、blender、procedural、modeling、几何节点、重拓扑、雕刻 | full-aigc-skills/blender-skills（skills.sh 安装量参考 18，license=Apache-2.0，commit 9b5c4c71df）。AIGC Blender 技能集（Apache-2.0）：程序化建模、角色绑定/动画、重拓扑、MCP 配置与质量验收。 | blender-mcp |
 | `image-to-sculpt.image-to-sculpt` | 86 (A) | gokayfem/image-to-sculpt / MIT | 图生3D、image to 3d、3D sculpt、image、to、sculpt、text to 3d、图生模型 | gokayfem/image-to-sculpt（★679，skills.sh 安装量参考 427，license=MIT，commit 0fc2e072d9）。单图生成 3D 雕塑的完整流程（MIT，★679）：视图配准、贴合迭代与 Blender 校验。 | blender-mcp, meshy-mcp, tripo-mcp, sozai-search-mcp, sketchfab-mcp |
+| `local.nedo-cloth-baking` | 86 (A) | .opencode/skills / MIT | NeDO、布料烘焙、Cloth2Bones、Dem Bones、PC2、Alembic、NeDO-Metal、Shape Keys | 从短片段的固定点与碰撞试验，到缓存简化、绑定空间核对和引擎回放。 | blender-mcp |
+| `local.garment-pattern-fitting` | 85 (A) | .opencode/skills / MIT | GarmentCode、服装制版、PoseWear、蒙皮权重、换装、试衣、穿模、UV | 按服装结构选择制作路线，用关键动作验证版型、共用骨架与身体遮挡。 | blender-mcp, posewear-mcp |
 | `majid-blender-game.blender-image-to-3d` | 85 (A) | majidmanzarpour/blender-game-skills / MIT | 图生3D、image to 3d、blender、image、to、3d、text to 3d、图生模型 | majidmanzarpour/blender-game-skills（skills.sh 安装量参考 1709，license=MIT，commit f5a1a73aad）。majidmanzarpour 的 Blender 游戏生产技能（MIT），blender-image-to-3d 安装量 1.7k。 | blender-mcp, meshy-mcp, tripo-mcp, sozai-search-mcp, sketchfab-mcp |
 | `cc-blender-skill.blender-materials` | 84 (A) | roble3/cc-blender-skill / MIT | 材质、materials、blender、procedural、geometry nodes、程序化建模、几何节点、重拓扑 | roble3/cc-blender-skill（skills.sh 安装量参考 6982，license=MIT，commit a2634b588e）。31 个 Blender 生产技能（MIT）：建模/工作流/轮廓转网格/参考图转 3D/线框转 3D/文本转 Blender/动画；核心技能 skills.sh 安装量 6.9k。 | blender-mcp |
 | `cc-blender-skill.blender-modeling` | 84 (A) | roble3/cc-blender-skill / MIT | 建模、modeling、blender、procedural、geometry nodes、程序化建模、几何节点、重拓扑 | roble3/cc-blender-skill（skills.sh 安装量参考 6982，license=MIT，commit a2634b588e）。31 个 Blender 生产技能（MIT）：建模/工作流/轮廓转网格/参考图转 3D/线框转 3D/文本转 Blender/动画；核心技能 skills.sh 安装量 6.9k。 | blender-mcp |
@@ -127,6 +132,7 @@
 | `dream-loop.dream-loop` | 88 (A) | achimala/dream-loop / MIT | 3D视觉、概念设计、自动评审、Blender、dream、loop、procedural、geometry nodes | achimala/dream-loop（★2799，skills.sh 安装量参考 1500，license=MIT，commit 9bddb901f7）。Blender + 图像生成 + 子代理评审的 3D 视觉迭代技能（MIT，★2799，活跃维护）。 | blender-mcp, meshy-mcp, tripo-mcp, sozai-search-mcp, sketchfab-mcp |
 | `meshy-3d-agent.meshy-3d-generation` | 88 (A) | meshy-dev/meshy-3d-agent / MIT | meshy、文生3D、图生3D、AI模型生成、3d、generation、image to 3d、text to 3d | meshy-dev/meshy-3d-agent（skills.sh 安装量参考 6754，license=MIT，commit d0aaf51927）。Meshy 官方 3D Agent 技能（MIT），meshy-3d-generation 在 skills.sh 安装量 6.7k，覆盖文/图生 3D。 | blender-mcp, meshy-mcp, tripo-mcp, sozai-search-mcp, sketchfab-mcp |
 | `image-to-sculpt.image-to-sculpt` | 86 (A) | gokayfem/image-to-sculpt / MIT | 图生3D、image to 3d、3D sculpt、image、to、sculpt、text to 3d、图生模型 | gokayfem/image-to-sculpt（★679，skills.sh 安装量参考 427，license=MIT，commit 0fc2e072d9）。单图生成 3D 雕塑的完整流程（MIT，★679）：视图配准、贴合迭代与 Blender 校验。 | blender-mcp, meshy-mcp, tripo-mcp, sozai-search-mcp, sketchfab-mcp |
+| `local.character-3d-handoff` | 86 (A) | .opencode/skills / MIT | 立绘转3D、Humanoit、PoseWear、Sleepy、角色卡、多视图、GLB、捏人 | 从同机位参考对照到骨架、表情和衣装验收，区分预览与实际导出。 | humanoit-mcp, posewear-mcp |
 | `majid-blender-game.blender-image-to-3d` | 85 (A) | majidmanzarpour/blender-game-skills / MIT | 图生3D、image to 3d、blender、image、to、3d、text to 3d、图生模型 | majidmanzarpour/blender-game-skills（skills.sh 安装量参考 1709，license=MIT，commit f5a1a73aad）。majidmanzarpour 的 Blender 游戏生产技能（MIT），blender-image-to-3d 安装量 1.7k。 | blender-mcp, meshy-mcp, tripo-mcp, sozai-search-mcp, sketchfab-mcp |
 | `blender-ai-character.blender-character-pipeline` | 83 (A) | donk569/blender-ai-character-skill / MIT | 角色流水线、图生模型、自动绑定、动画、blender、character、pipeline、image to 3d | donk569/blender-ai-character-skill（★20，skills.sh 安装量参考 20，license=MIT，commit 27843c658b）。MIT 角色流水线技能：角色图 → 模型 → 骨架 → 动画，支持任意图生 3D 后端与人工确认点。 | blender-mcp, meshy-mcp, tripo-mcp, sozai-search-mcp, sketchfab-mcp |
 | `generative-media-skills.3d-asset-production` | 83 (A) | calesthio/generative-media-skills / MIT | 3D资产管线、AI资产、3d、asset、production、image to 3d、text to 3d、图生模型 | calesthio/generative-media-skills（skills.sh 安装量参考 240，license=MIT，commit 8c85352d5d）。生成式媒体技能合集（MIT，153 技能）：覆盖 Tripo、腾讯混元 3D、3D 资产生产与实景重建等。 | blender-mcp, meshy-mcp, tripo-mcp, sozai-search-mcp, sketchfab-mcp |
@@ -148,6 +154,10 @@
 
 | 技能 ID | 推荐分 | 来源 / 许可 | 关键词 | 推荐理由 | MCP |
 |---|---|---|---|---|---|
+| `local.threejs-character-acting` | 87 (A) | .opencode/skills / MIT | Mixamo、动作重定向、AnimationMixer、多人动作、IK、递物、NLA、SkeletonUtils | 从骨架姿态校准、接触帧烘焙到独立播放器与多人共用时间轴。 | blender-mcp |
+| `local.nedo-cloth-baking` | 86 (A) | .opencode/skills / MIT | NeDO、布料烘焙、Cloth2Bones、Dem Bones、PC2、Alembic、NeDO-Metal、Shape Keys | 从短片段的固定点与碰撞试验，到缓存简化、绑定空间核对和引擎回放。 | blender-mcp |
+| `local.vrm-dialogue-animation` | 86 (A) | .opencode/skills / MIT | VRM、three-vrm、TalkingHead、口型同步、眨眼、视线、ARKit、Oculus viseme | 核对实际面部通道，为语音、纯文字、多人切换和缺少形变的角色分别提供方案。 | chrome-devtools-mcp |
+| `local.garment-pattern-fitting` | 85 (A) | .opencode/skills / MIT | GarmentCode、服装制版、PoseWear、蒙皮权重、换装、试衣、穿模、UV | 按服装结构选择制作路线，用关键动作验证版型、共用骨架与身体遮挡。 | blender-mcp, posewear-mcp |
 | `cc-blender-skill.blender-animation` | 84 (A) | roble3/cc-blender-skill / MIT | 动画、animation、blender、rigging、skinning、骨骼绑定、蒙皮、权重 | roble3/cc-blender-skill（skills.sh 安装量参考 6982，license=MIT，commit a2634b588e）。31 个 Blender 生产技能（MIT）：建模/工作流/轮廓转网格/参考图转 3D/线框转 3D/文本转 Blender/动画；核心技能 skills.sh 安装量 6.9k。 | blender-mcp |
 | `full-aigc-blender.blender-character-animation` | 84 (A) | full-aigc-skills/blender-skills / Apache-2.0 | 角色动画、animation、blender、character、rigging、skinning、骨骼绑定、蒙皮 | full-aigc-skills/blender-skills（skills.sh 安装量参考 18，license=Apache-2.0，commit 9b5c4c71df）。AIGC Blender 技能集（Apache-2.0）：程序化建模、角色绑定/动画、重拓扑、MCP 配置与质量验收。 | blender-mcp |
 | `full-aigc-blender.blender-character-rigging` | 84 (A) | full-aigc-skills/blender-skills / Apache-2.0 | 角色绑定、rigging、blender、character、skinning、骨骼绑定、蒙皮、权重 | full-aigc-skills/blender-skills（skills.sh 安装量参考 18，license=Apache-2.0，commit 9b5c4c71df）。AIGC Blender 技能集（Apache-2.0）：程序化建模、角色绑定/动画、重拓扑、MCP 配置与质量验收。 | blender-mcp |
@@ -157,6 +167,33 @@
 | `el4cteo-blender.blender-animation` | 90 (S) | 既有目录 | blender、animation、rigging、skinning、骨骼绑定、蒙皮、权重、动画 | EL4CTEO/blender-skills（★6061，skills.sh 安装量参考 2885，license=MIT）。Blender 5.3 专业工作流技能（MIT，★6061）：建模/UV/烘焙/材质/动画/绑定/模拟/天气特效等 32 个技能。 | blender-mcp |
 | `el4cteo-blender.blender-character-rigging` | 90 (S) | 既有目录 | blender、character、rigging、skinning、骨骼绑定、蒙皮、权重、animation | EL4CTEO/blender-skills（★6061，skills.sh 安装量参考 2885，license=MIT）。Blender 5.3 专业工作流技能（MIT，★6061）：建模/UV/烘焙/材质/动画/绑定/模拟/天气特效等 32 个技能。 | blender-mcp |
 | `el4cteo-blender.blender-facial-shapekeys` | 90 (S) | 既有目录 | blender、facial、shapekeys、rigging、skinning、骨骼绑定、蒙皮、权重 | EL4CTEO/blender-skills（★6061，skills.sh 安装量参考 2885，license=MIT）。Blender 5.3 专业工作流技能（MIT，★6061）：建模/UV/烘焙/材质/动画/绑定/模拟/天气特效等 32 个技能。 | blender-mcp |
+
+## 3D 角色与固定镜头演出（`character-3d`）
+
+| 技能 ID | 推荐分 | 来源 / 许可 | 关键词 | 推荐理由 | MCP |
+|---|---|---|---|---|---|
+| `local.fixed-camera-3d-staging` | 88 (A) | .opencode/skills / MIT | 固定镜头、五人同屏、多人演出、视觉小说、剧情演出、机位、跳过读档、帧时间 | 用原剧情事件驱动演出，提供五人排练单、镜头边界、分支恢复和分档性能验收。 | chrome-devtools-mcp, playwright-mcp |
+| `local.threejs-character-acting` | 87 (A) | .opencode/skills / MIT | Mixamo、动作重定向、AnimationMixer、多人动作、IK、递物、NLA、SkeletonUtils | 从骨架姿态校准、接触帧烘焙到独立播放器与多人共用时间轴。 | blender-mcp |
+| `local.character-3d-handoff` | 86 (A) | .opencode/skills / MIT | 立绘转3D、Humanoit、PoseWear、Sleepy、角色卡、多视图、GLB、捏人 | 从同机位参考对照到骨架、表情和衣装验收，区分预览与实际导出。 | humanoit-mcp, posewear-mcp |
+| `local.nedo-cloth-baking` | 86 (A) | .opencode/skills / MIT | NeDO、布料烘焙、Cloth2Bones、Dem Bones、PC2、Alembic、NeDO-Metal、Shape Keys | 从短片段的固定点与碰撞试验，到缓存简化、绑定空间核对和引擎回放。 | blender-mcp |
+| `local.vrm-dialogue-animation` | 86 (A) | .opencode/skills / MIT | VRM、three-vrm、TalkingHead、口型同步、眨眼、视线、ARKit、Oculus viseme | 核对实际面部通道，为语音、纯文字、多人切换和缺少形变的角色分别提供方案。 | chrome-devtools-mcp |
+| `humanoit.humanoit` | 85 (A) | azakhary/humanoit / MIT | 编辑器配对、权限检查、humanoit_inspect、humanoit、3D 角色、角色演出、3D character | 检查编辑器状态和权限，连接本地 Humanoit MCP。 | humanoit-mcp |
+| `humanoit.humanoit-anime` | 85 (A) | azakhary/humanoit / MIT | 动漫角色、立绘拟合、补光、humanoit、anime、3D 角色、角色演出、3D character | 按立绘匹配风格化比例，检查 Anime 面部与补光。 | humanoit-mcp |
+| `humanoit.humanoit-body` | 85 (A) | azakhary/humanoit / MIT | 体型、人体比例、肩背、humanoit、body、3D 角色、角色演出、3D character | 从量体数据、图像或代理模型拟合可编辑体型。 | humanoit-mcp |
+| `humanoit.humanoit-clothing` | 85 (A) | azakhary/humanoit / MIT | 服装、换装、鞋履、配饰、humanoit、clothing、3D 角色、角色演出 | 在角色上制作和评估可编辑服装、鞋履及配饰。 | humanoit-mcp |
+| `humanoit.humanoit-face` | 85 (A) | azakhary/humanoit / MIT | 捏脸、五官、表情测试、humanoit、face、3D 角色、角色演出、3D character | 比对脸型、眼睑与唇部，检查表情和头颈连接。 | humanoit-mcp |
+| `humanoit.humanoit-feet` | 85 (A) | azakhary/humanoit / MIT | 脚型、脚趾、足部拟合、humanoit、feet、3D 角色、角色演出、3D character | 检查足部形状、比例与参考图的一致性。 | humanoit-mcp |
+| `humanoit.humanoit-fitting` | 85 (A) | azakhary/humanoit / MIT | 相似度、角色拟合、多视图、humanoit、fitting、3D 角色、角色演出、3D character | 对齐视角和姿态，定位参考图与模型的轮廓差异。 | humanoit-mcp |
+| `humanoit.humanoit-hair` | 85 (A) | azakhary/humanoit / MIT | 发型、发色、头发、humanoit、hair、3D 角色、角色演出、3D character | 按参考图调整发型轮廓与颜色。发型资源另查授权。 | humanoit-mcp |
+| `humanoit.humanoit-hands` | 85 (A) | azakhary/humanoit / MIT | 手型、手指、手部拟合、humanoit、hands、3D 角色、角色演出、3D character | 校准手掌和手指比例，区分姿态与形体问题。 | humanoit-mcp |
+| `humanoit.humanoit-smoothing` | 85 (A) | azakhary/humanoit / MIT | 下巴、颈部、阴影断层、humanoit、smoothing、3D 角色、角色演出、3D character | 排查下颌与颈部的凹陷、光照和阴影伪影。 | humanoit-mcp |
+| `humanoit.humanoit-stylization` | 85 (A) | azakhary/humanoit / MIT | 风格化、写实、Anime、humanoit、stylization、3D 角色、角色演出、3D character | 区分角色比例、面部风格和预览光照。 | humanoit-mcp |
+| `humanoit.humanoit-tripo` | 85 (A) | azakhary/humanoit / MIT | Tripo、扫描配准、代理网格、GLB、humanoit、3D 角色、角色演出、3D character | 用授权的 3D 代理辅助拟合，保留可编辑拓扑。 | humanoit-mcp |
+| `humanoit.humanoit-wizard` | 85 (A) | azakhary/humanoit / MIT | New Human、角色向导、分步审核、humanoit、wizard、3D 角色、角色演出、3D character | 用 New Human 组织建角、分项确认、返工与恢复。 | humanoit-mcp |
+| `local.garment-pattern-fitting` | 85 (A) | .opencode/skills / MIT | GarmentCode、服装制版、PoseWear、蒙皮权重、换装、试衣、穿模、UV | 按服装结构选择制作路线，用关键动作验证版型、共用骨架与身体遮挡。 | blender-mcp, posewear-mcp |
+| `local.threejs-runtime-cloth` | 85 (A) | .opencode/skills / MIT | 实时布料、Three-Drape、ClothLab 3D、XPBD、布料碰撞、WebGPU、VRM 试衣、弹簧骨 | 按画面与交互选择低模代理或烘焙，列明 ClothLab 的导入限制与多角色回退条件。 | chrome-devtools-mcp |
+| `posewear.posewear` | 84 (A) | atuizz/posewear / MIT | PoseWear、服装参考、姿势参考、选图、3D 角色、角色演出、3D character | atuizz/posewear（license=MIT，commit 069d394663）。选择姿势和服装参考图，保留角度、图源链接及组合提示词。图片需另查许可，图库不提供可蒙皮服装。 | posewear-mcp |
+| `sleepy-zone.sleepy-character-studio` | 78 (B) | sleepy-zone/sleepy-character-lab / PolyForm-Noncommercial-1.0.0 | SleepyZone、角色卡、立绘、角色一致性、参考图、sleepy、character、studio | sleepy-zone/sleepy-character-lab（license=PolyForm-Noncommercial-1.0.0，commit a97e6b0953）。整理角色卡、参考图、发型、服装和姿势。仅限许可允许的非商业用途，商用另查 COMMERCIAL-LICENSE.md。 |  |
 
 ## 动效与粒子特效（`vfx-particles`）
 
@@ -319,12 +356,15 @@
 |---|---|---|---|---|---|
 | `lottiefiles-motion-design.motion-design` | 90 (S) | LottieFiles/motion-design-skill / MIT | motion design、easing、timing、choreography、Lottie、motion、design、游戏动效 | LottieFiles/motion-design-skill（★4558，skills.sh 安装量参考 36504，license=MIT，commit d77a9fc8cb）。LottieFiles 通用动效设计技能（MIT，★4558，skills.sh 安装量 3.6万）：timing/easing/编排/迪士尼动画原则，适合 UI 动画与游戏动效。 | playwright-mcp, chrome-devtools-mcp |
 | `iart-motion-skills.animation-principles` | 88 (A) | iart-ai/motion-skills / MIT | 动画原则、easing、timing、迪士尼原则、animation、principles、游戏动效、animation principles | iart-ai/motion-skills（★3120，skills.sh 安装量参考 1269，license=MIT，commit eaa73411fc）。iart.ai 动效技能集（MIT，★3120）：动画原则、动态视觉方向、JS 动画等，适用于游戏动效/UI 动效/交互反馈。 | playwright-mcp, chrome-devtools-mcp, funplay-unity-mcp |
+| `local.fixed-camera-3d-staging` | 88 (A) | .opencode/skills / MIT | 固定镜头、五人同屏、多人演出、视觉小说、剧情演出、机位、跳过读档、帧时间 | 用原剧情事件驱动演出，提供五人排练单、镜头边界、分支恢复和分档性能验收。 | chrome-devtools-mcp, playwright-mcp |
 | `mblode-agent-skills.ui-animation` | 88 (A) | mblode/agent-skills / MIT | UI 动画、Web 动效、交互反馈、ui、animation、UI动画、UI 动效、微交互 | mblode/agent-skills（skills.sh 安装量参考 11774，license=MIT，commit 63e973e12d）。UI 动画/设计/验证技能集（MIT，63 技能，ui-animation 安装量 1.2万）。 | playwright-mcp, chrome-devtools-mcp |
+| `local.threejs-character-acting` | 87 (A) | .opencode/skills / MIT | Mixamo、动作重定向、AnimationMixer、多人动作、IK、递物、NLA、SkeletonUtils | 从骨架姿态校准、接触帧烘焙到独立播放器与多人共用时间轴。 | blender-mcp |
 | `agentic-gamedev-skills.maximizing-game-feel` | 86 (A) | abagames/agentic-gamedev-skills / MIT | game feel、打击感、手感、juice、maximizing、game、feel、hit stop | abagames/agentic-gamedev-skills（skills.sh 安装量参考 113，license=MIT，commit 23cc9763a2）。abagames 的游戏设计与实验技能集（MIT，76 技能）：最大化 game feel、玩法验证、最小规则、可读性/排版、原型迭代等。 | funplay-unity-mcp, playwright-mcp, chrome-devtools-mcp |
 | `dylantarre-animation-principles.animation-principles-universal-reference` | 86 (A) | dylantarre/animation-principles / MIT | 动画原则、universal reference、animation、principles、universal、reference、游戏动效、animation principles | dylantarre/animation-principles（skills.sh 安装量参考 3002，license=MIT，commit 83597134ba）。动画原则技能库（MIT，144 技能，安装量 600–3000）：timing/反馈/转场/微交互/无障碍动效等，适合 UI 动画与转场特效。 | playwright-mcp, chrome-devtools-mcp |
 | `gstack-game.feel-pass` | 86 (A) | fagemx/gstack-game / MIT | 手感、打击感、game feel、feel、pass、juice、hit stop、顿帧 | fagemx/gstack-game（★96，license=MIT，commit 7259ab9782）。游戏生产全流程技能集（MIT，★96，27 技能）：从概念到发布，覆盖方向、手感、UX、视觉 QA、调试、复盘与平衡评审。 | funplay-unity-mcp, playwright-mcp, chrome-devtools-mcp |
 | `iart-motion-skills.javascript-animation` | 86 (A) | iart-ai/motion-skills / MIT | JS 动画、Web 动效、javascript、animation、游戏动效、动画原则、animation principles、timing | iart-ai/motion-skills（★3120，skills.sh 安装量参考 1269，license=MIT，commit eaa73411fc）。iart.ai 动效技能集（MIT，★3120）：动画原则、动态视觉方向、JS 动画等，适用于游戏动效/UI 动效/交互反馈。 | playwright-mcp, chrome-devtools-mcp |
 | `iart-motion-skills.motion-art-direction` | 86 (A) | iart-ai/motion-skills / MIT | 动效美术方向、动效风格、motion、art、direction、游戏动效、动画原则、animation principles | iart-ai/motion-skills（★3120，skills.sh 安装量参考 1269，license=MIT，commit eaa73411fc）。iart.ai 动效技能集（MIT，★3120）：动画原则、动态视觉方向、JS 动画等，适用于游戏动效/UI 动效/交互反馈。 | playwright-mcp, chrome-devtools-mcp |
+| `local.vrm-dialogue-animation` | 86 (A) | .opencode/skills / MIT | VRM、three-vrm、TalkingHead、口型同步、眨眼、视线、ARKit、Oculus viseme | 核对实际面部通道，为语音、纯文字、多人切换和缺少形变的角色分别提供方案。 | chrome-devtools-mcp |
 | `iart-motion-design-skills.color-motion` | 85 (A) | iart-ai/motion-design-skills / MIT | 色彩动效、color motion、color、motion、游戏动效、动画原则、animation principles、timing | iart-ai/motion-design-skills（skills.sh 安装量参考 9868，license=MIT，commit 1af52293e1）。iart.ai 动效设计技能（MIT；color-motion 安装量 9.8k）：色彩动效、背景动效、Logo 动画等。 | playwright-mcp, chrome-devtools-mcp |
 | `wondelai-skills.microinteractions` | 85 (A) | wondelai/skills / MIT | 微交互、microinteractions、UI动画、UI 动效、micro-interactions、按钮反馈、弹层动画、加载态 | wondelai/skills（skills.sh 安装量参考 8973，license=MIT，commit 436074a615）。产品/UX 技能集（MIT，199 技能；microinteractions 安装量 9k）：微交互与交互细节。 | playwright-mcp, chrome-devtools-mcp, funplay-unity-mcp |
 | `agentic-gamedev-skills.directing-game-visuals` | 84 (A) | abagames/agentic-gamedev-skills / MIT | 视觉导演、画面、directing、game、visuals、游戏动效、动画原则、animation principles | abagames/agentic-gamedev-skills（skills.sh 安装量参考 113，license=MIT，commit 23cc9763a2）。abagames 的游戏设计与实验技能集（MIT，76 技能）：最大化 game feel、玩法验证、最小规则、可读性/排版、原型迭代等。 | playwright-mcp, chrome-devtools-mcp, blender-mcp |
@@ -419,6 +459,8 @@
 | MCP id | 名称 | 仓库 | 许可 | ★ | 适用方向 | 说明 |
 |---|---|---|---|---|---|---|
 | `blender-mcp` | Blender MCP (mcp-for-blender) | [ahujasid/mcp-for-blender](https://github.com/ahujasid/mcp-for-blender) | GPL-3.0 | 39070 | blender-procedural, rigging-animation, vfx-particles, ai-3d-generation | 社区最流行的 Blender MCP：让 Agent 直接操作 Blender 场景、建模、材质与渲染（需安装 Blender 插件）。 |
+| `humanoit-mcp` | Humanoit MCP | [azakhary/humanoit](https://github.com/azakhary/humanoit/tree/main/mcp) | MIT | N/A | character-3d | 通过本地服务检查已配对的 Humanoit 编辑器，按授权调整体型、脸、发型与服装。 |
+| `posewear-mcp` | PoseWear MCP | [atuizz/posewear](https://github.com/atuizz/posewear/tree/main/mcp) | MIT | N/A | character-3d | 查询姿势、服装和场景图库，返回参考图链接及组合提示词。图片许可随图源而异。 |
 | `sozai-search-mcp` | Sozai Search MCP | [kanaworksai-hue/sozai-search-mcp](https://github.com/kanaworksai-hue/sozai-search-mcp) | MIT | 64 | ai-3d-generation | 搜索约 36,000 个免费（多为 CC0）3D 模型、材质和 HDRI，并返回真实尺寸，适合“公开模型下载”。 |
 | `sketchfab-mcp` | Sketchfab MCP | [gregkop/sketchfab-mcp-server](https://github.com/gregkop/sketchfab-mcp-server) | UNKNOWN (no LICENSE file) | 51 | ai-3d-generation | 发现、浏览并下载 Sketchfab 3D 模型（需要 Sketchfab API 凭据）。 |
 | `meshy-mcp` | Meshy MCP Server | [meshy-dev/meshy-mcp-server](https://github.com/meshy-dev/meshy-mcp-server) | MIT | 109 | ai-3d-generation | Meshy AI 3D 生成平台 MCP：文生/图生 3D、任务查询与模型下载。 |

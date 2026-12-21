@@ -32,6 +32,7 @@ DIRECTIONS = [
     {"id": "blender-procedural", "name": "Blender 程序化建模", "description": "Geometry Nodes、程序化/参考驱动建模、重拓扑、雕刻、材质烘焙与资产流水线"},
     {"id": "ai-3d-generation", "name": "公开模型下载 + AI 模型生成 / 图生模型", "description": "Meshy/Tripo/Hunyuan3D 等 AI 3D 生成、图生 3D、Poly Haven/Sketchfab 公开素材"},
     {"id": "rigging-animation", "name": "骨骼绑定与动画", "description": "角色绑定、蒙皮权重、IK、面部 Shape Key、动画与动作制作"},
+    {"id": "character-3d", "name": "3D 角色与固定镜头演出", "description": "立绘与服装参考、Humanoit 捏人、布料烘焙与实时解算、动作重定向、VRM 表情口型和多人调度"},
     {"id": "vfx-particles", "name": "动效与粒子特效", "description": "粒子系统、Shader 特效、VFX 制作与评审（Effekseer/WebGL/Niagara 等）"},
     {"id": "cocos-creator", "name": "Cocos Creator 编辑器与调试", "description": "Cocos Creator 3.x/2.x 开发、编辑器与 CLI 调试、UI/分包/热更/DrawCall/构建"},
     {"id": "fairygui", "name": "FairyGUI 编辑器与运行时", "description": "FairyGUI/FGUI 包与组件 XML、编辑器自动化、运行时接入与发布"},
@@ -51,6 +52,7 @@ DIRECTION_KEYWORDS = {
     "blender-procedural": ["blender", "procedural", "geometry nodes", "程序化建模", "几何节点", "重拓扑", "雕刻", "UV", "贴图烘焙", "程序化资产"],
     "ai-3d-generation": ["image to 3d", "text to 3d", "图生模型", "文生模型", "AI建模", "meshy", "tripo", "hunyuan3d", "polyhaven", "cc0", "公开模型下载", "sketchfab", "hdri"],
     "rigging-animation": ["rigging", "skinning", "骨骼绑定", "蒙皮", "权重", "animation", "动画", "IK", "面部绑定", "shape key", "动作"],
+    "character-3d": ["3D 角色", "角色演出", "3D character"],
     "vfx-particles": ["vfx", "particle", "粒子特效", "粒子系统", "动效", "effects", "effekseer", "niagara", "shader fx", "trail", "motion"],
     "cocos-creator": ["cocos creator", "cocos creator 3.x", "cocos creator 2.x", "编辑器", "调试", "debug", "prefab", "bundle", "分包", "drawcall", "热更新", "ui"],
     "fairygui": ["fairygui", "fgui", "编辑器", "runtime", "运行时", "package.xml", "组件", "controller", "gear", "transition", "发布"],
@@ -72,6 +74,20 @@ MCP_DEFS = {
         "directions": ["blender-procedural", "rigging-animation", "vfx-particles", "ai-3d-generation"],
         "summary": "社区最流行的 Blender MCP：让 Agent 直接操作 Blender 场景、建模、材质与渲染（需安装 Blender 插件）。",
         "usage": "配合 blender-mcp-setup / Blender 类技能使用；GPL-3.0 注意分发约束。",
+    },
+    "humanoit-mcp": {
+        "name": "Humanoit MCP", "repo": "azakhary/humanoit",
+        "url": "https://github.com/azakhary/humanoit/tree/main/mcp", "license": "MIT", "stars": None,
+        "directions": ["character-3d"],
+        "summary": "通过本地服务检查已配对的 Humanoit 编辑器，按授权调整体型、脸、发型与服装。",
+        "usage": "按编辑器提供的连接配置配对。先用 humanoit_inspect 核对权限和忙碌状态，配对码不入库。模型、发型等素材另查 LICENSES.md。",
+    },
+    "posewear-mcp": {
+        "name": "PoseWear MCP", "repo": "atuizz/posewear",
+        "url": "https://github.com/atuizz/posewear/tree/main/mcp", "license": "MIT", "stars": None,
+        "directions": ["character-3d"],
+        "summary": "查询姿势、服装和场景图库，返回参考图链接及组合提示词。图片许可随图源而异。",
+        "usage": "在上游项目中配置 Node.js stdio 服务 mcp/server.mjs。按素材 ID 和角度选图，使用 posewear_compose_brief 整理参考。",
     },
     "sozai-search-mcp": {
         "name": "Sozai Search MCP", "repo": "kanaworksai-hue/sozai-search-mcp",
@@ -199,6 +215,7 @@ DIRECTION_MCP = {
     "blender-procedural": ["blender-mcp"],
     "ai-3d-generation": ["blender-mcp", "meshy-mcp", "tripo-mcp", "sozai-search-mcp", "sketchfab-mcp"],
     "rigging-animation": ["blender-mcp"],
+    "character-3d": ["posewear-mcp", "humanoit-mcp", "blender-mcp", "chrome-devtools-mcp"],
     "vfx-particles": ["blender-mcp", "playwright-mcp", "chrome-devtools-mcp"],
     "cocos-creator": ["funplay-cocos-mcp", "cc-3-8-x-mcp", "cocos-mcp-server", "cocos-ai-mcp"],
     "fairygui": ["kaohum-fairygui-mcp", "fgui-agent-bridge-mcp"],
@@ -693,13 +710,71 @@ SOURCES = [
         },
     },
     {
+        "namespace": "humanoit", "repo": "azakhary/humanoit", "dir": "humanoit",
+        "license": "MIT", "stars": None, "installs_ref": None, "base_score": 85,
+        "note": "编辑器技能与文档采用 MIT。模型、发型与其他素材按上游 LICENSES.md 分别核对。",
+        "default_dirs": ["character-3d"],
+        "skills": {
+            "humanoit": {"path": "mcp", "kw": ["编辑器配对", "权限检查", "humanoit_inspect"],
+                         "mcp": ["humanoit-mcp"], "reason": "检查编辑器状态和权限，连接本地 Humanoit MCP。"},
+            **{
+                f"humanoit-{name}": {
+                    "path": f"skills/humanoit-{name}", "kw": keywords,
+                    "mcp": ["humanoit-mcp"], "reason": reason,
+                }
+                for name, keywords, reason in [
+                    ("wizard", ["New Human", "角色向导", "分步审核"], "用 New Human 组织建角、分项确认、返工与恢复。"),
+                    ("fitting", ["相似度", "角色拟合", "多视图"], "对齐视角和姿态，定位参考图与模型的轮廓差异。"),
+                    ("body", ["体型", "人体比例", "肩背"], "从量体数据、图像或代理模型拟合可编辑体型。"),
+                    ("face", ["捏脸", "五官", "表情测试"], "比对脸型、眼睑与唇部，检查表情和头颈连接。"),
+                    ("hands", ["手型", "手指", "手部拟合"], "校准手掌和手指比例，区分姿态与形体问题。"),
+                    ("feet", ["脚型", "脚趾", "足部拟合"], "检查足部形状、比例与参考图的一致性。"),
+                    ("smoothing", ["下巴", "颈部", "阴影断层"], "排查下颌与颈部的凹陷、光照和阴影伪影。"),
+                    ("hair", ["发型", "发色", "头发"], "按参考图调整发型轮廓与颜色。发型资源另查授权。"),
+                    ("clothing", ["服装", "换装", "鞋履", "配饰"], "在角色上制作和评估可编辑服装、鞋履及配饰。"),
+                    ("stylization", ["风格化", "写实", "Anime"], "区分角色比例、面部风格和预览光照。"),
+                    ("anime", ["动漫角色", "立绘拟合", "补光"], "按立绘匹配风格化比例，检查 Anime 面部与补光。"),
+                    ("tripo", ["Tripo", "扫描配准", "代理网格", "GLB"], "用授权的 3D 代理辅助拟合，保留可编辑拓扑。"),
+                ]
+            },
+        },
+    },
+    {
+        "namespace": "posewear", "repo": "atuizz/posewear", "dir": "posewear",
+        "license": "MIT", "stars": None, "installs_ref": None, "base_score": 84,
+        "note": "选择姿势和服装参考图，保留角度、图源链接及组合提示词。图片需另查许可，图库不提供可蒙皮服装。",
+        "default_dirs": ["character-3d"],
+        "skills": {
+            "posewear": {"path": ".agents/skills/posewear", "kw": ["PoseWear", "服装参考", "姿势参考", "选图"],
+                         "mcp": ["posewear-mcp"]},
+        },
+    },
+    {
+        "namespace": "sleepy-zone", "repo": "sleepy-zone/sleepy-character-lab", "dir": "sleepy-character-lab",
+        "license": "PolyForm-Noncommercial-1.0.0", "stars": None, "installs_ref": None, "base_score": 78,
+        "note": "整理角色卡、参考图、发型、服装和姿势。仅限许可允许的非商业用途，商用另查 COMMERCIAL-LICENSE.md。",
+        "default_dirs": ["character-3d"],
+        "skills": {
+            "sleepy-character-studio": {"path": "skills/sleepy-character-studio",
+                                        "kw": ["SleepyZone", "角色卡", "立绘", "角色一致性", "参考图"], "mcp": []},
+        },
+    },
+    {
         "namespace": "local", "repo": None, "dir": None, "local_path": ".opencode/skills",
         "license": "MIT", "stars": None, "installs_ref": None, "base_score": 88,
-        "note": "本仓库技能（.opencode/skills）：FairyGUI UI Design，从 p_one_more_pack 项目同步（含 references、Window 弹窗/列表推理/设计图定位参考、design_locator 与 XML 生成/校验脚本）。",
+        "note": "本仓库自带的 3D 角色与演出、Three.js 小游戏和 FairyGUI 设计技能。",
         "default_dirs": ["fairygui", "canvas-dom-ui", "ui-animation"],
         "skills": {
+            "character-3d-handoff": {"use_sidecar": True},
+            "garment-pattern-fitting": {"use_sidecar": True},
+            "nedo-cloth-baking": {"use_sidecar": True},
+            "threejs-runtime-cloth": {"use_sidecar": True},
+            "threejs-character-acting": {"use_sidecar": True},
+            "vrm-dialogue-animation": {"use_sidecar": True},
+            "fixed-camera-3d-staging": {"use_sidecar": True},
             "threejs-douyin-minigame": {"use_sidecar": True},
-            "fgui-ui-design": {"score": 88, "kw": ["FairyGUI UI Design", "FGUI 包搭建", "设计图还原", "设计图元素定位", "design_locator", "控制器/Gear", "组件 XML", "GList 列表", "列表推理", "Window 弹窗", "窗口系统", "SVN 素材同步", "发布", "UI 动画"]},
+            "fgui-ui-design": {"score": 88, "reason": "本仓库 .opencode/skills（license=MIT）。本仓库技能（.opencode/skills）：FairyGUI UI Design，从 p_one_more_pack 项目同步（含 references、Window 弹窗/列表推理/设计图定位参考、design_locator 与 XML 生成/校验脚本）。",
+                               "kw": ["FairyGUI UI Design", "FGUI 包搭建", "设计图还原", "设计图元素定位", "design_locator", "控制器/Gear", "组件 XML", "GList 列表", "列表推理", "Window 弹窗", "窗口系统", "SVN 素材同步", "发布", "UI 动画"]},
         },
     },
 ]
@@ -1056,7 +1131,7 @@ def write_docs(catalog: dict) -> None:
 
     mlines = [
         "# MCP 推荐清单（按方向）", "",
-        "面向本仓库关注方向的 MCP 服务器调研结果（2026-12-15）。连接方式均为 MCP stdio/本地服务或 HTTP，**使用前请核对各仓库 README、许可证与凭据要求**；本仓库不自动安装 MCP。", "",
+        "面向本仓库关注方向的 MCP 服务器调研结果。连接方式均为 MCP stdio/本地服务或 HTTP，**使用前请核对各仓库 README、许可证与凭据要求**；本仓库不自动安装 MCP。", "",
     ]
     for d in catalog["mcp"]["directions"]:
         did = d["id"]

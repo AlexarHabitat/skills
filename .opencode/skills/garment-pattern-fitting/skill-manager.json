@@ -1,0 +1,57 @@
+{
+  "directions": [
+    "character-3d",
+    "blender-procedural",
+    "rigging-animation"
+  ],
+  "keywords": [
+    "GarmentCode",
+    "服装制版",
+    "PoseWear",
+    "蒙皮权重",
+    "换装",
+    "试衣",
+    "穿模",
+    "UV",
+    "Meshy",
+    "Tripo",
+    "Hunyuan3D"
+  ],
+  "triggers": [
+    "服装参考图转三维衣服",
+    "Blender 试衣与权重传递",
+    "裙子坐下穿模",
+    "服装版片缝合"
+  ],
+  "tags": [
+    "garmentcode",
+    "posewear",
+    "服装",
+    "制衣",
+    "试衣",
+    "权重",
+    "蒙皮",
+    "换装",
+    "穿模",
+    "blender"
+  ],
+  "phases": [
+    "design",
+    "implementation",
+    "debug"
+  ],
+  "compatibility": {
+    "engines": [
+      "blender"
+    ]
+  },
+  "recommendation": {
+    "score": 85,
+    "level": "A",
+    "reason": "按服装结构选择制作路线，用关键动作验证版型、共用骨架与身体遮挡。"
+  },
+  "mcp": [
+    "blender-mcp",
+    "posewear-mcp"
+  ]
+}

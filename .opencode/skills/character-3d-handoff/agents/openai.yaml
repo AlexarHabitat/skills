@@ -1,0 +1,3 @@
+interface:
+  display_name: "从立绘到 3D 角色"
+  short_description: "整理多视图与授权，使用 Humanoit 拟合角色并验收游戏用 GLB"

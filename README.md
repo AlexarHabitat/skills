@@ -16,9 +16,12 @@
 | P3 管理 UI | ⏳ 未开始 | — |
 | P4 专项库与真实项目 A/B/C 效果评测 | ⏳ 未开始（不伪造数据） | — |
 
-实测摘要（2026-12-15，Windows / Python 3.13.14 / SQLite 3.53.1 本机）：
+当前策展清单包含 **175 个技能**，其中 166 个来自 48 个 GitHub 仓库，9 个随本仓库提供。按既有演示库的 251 项快照合计 426 项。共 **246 项**带有方向、关键词、推荐分和 MCP 标注，详见[精选目录](docs/curated-catalog.md)。
 
-- 仓库可复现目录：**404 个技能** = 251 个既有技能（18 个自写样本 + 233 个真实开源技能，来自 5 个仓库）+ **153 个方向策展技能**（来自 45 个 GitHub 仓库，按 16 个关注方向标注；含本仓库的 `local.fairygui-ui-design` 和 `local.threejs-douyin-minigame`）。全部带来源、commit、许可证；其中 **224 个技能**有方向/关键词/推荐分/MCP 标注（见 `docs/curated-catalog.md`）。
+[3D 角色与固定镜头演出](docs/character-3d.md) 收录 7 个本仓库工作流及 15 个固定版本的上游技能。可按 `character-3d` 检索捏人、制衣、布料、动作、口型和五人同屏调度。
+
+历史实测摘要（2026-12-15，Windows / Python 3.13.14 / SQLite 3.53.1 本机，未包含本次新增项）
+
 - 检索基准（`evals/benchmark_tasks.jsonl`，62 条，含中英文/同义词/同名不同源/硬约束/空结果）：**Recall@5 = 62/62 (100%)**，硬冲突进入候选 **0 次**，重复运行排序一致。
 - 延迟：403 条目热缓存 p95 **~32 ms**；1000 条目合成规模 p95 **~163 ms**（< 200 ms 目标，见 `evals/report.json`）。
 - 自动化测试：**35 项全部通过**（`docs/evidence/tests.txt`，含策展标注/筛选、繁简归一化、GBK 解析、MCP 参数过滤等）。
@@ -64,14 +67,15 @@ python scripts/bootstrap_demo.py --home data/skillman-home --repos-dir <克隆�
 
 ## 关注方向与标注筛选（Curated Catalog）
 
-围绕以下 16 个方向从 GitHub 检索并导入技能，每条标注 **directions / keywords / recommendation(score,level,reason) / mcp**（写入 `skill-manager.json` sidecar 或 `curated/annotations.json`，API/MCP/CLI 都可过滤）：
+按以下 17 个方向整理本仓库和 GitHub 来源的技能，每条标注 **directions / keywords / recommendation(score,level,reason) / mcp**（写入 `skill-manager.json` sidecar 或 `curated/annotations.json`，API/MCP/CLI 都可过滤）：
 
 | 方向 id | 方向 | 技能数 |
 |---|---|---|
-| `threejs-rendering` | Three.js 高端渲染管线 | 44 |
-| `blender-procedural` | Blender 程序化建模 | 40 |
-| `ai-3d-generation` | 公开模型下载 + AI 模型生成/图生模型 | 19 |
-| `rigging-animation` | 骨骼绑定与动画 | 9 |
+| `threejs-rendering` | Three.js 高端渲染管线 | 46 |
+| `blender-procedural` | Blender 程序化建模 | 42 |
+| `ai-3d-generation` | 公开模型下载 + AI 模型生成/图生模型 | 20 |
+| `rigging-animation` | 骨骼绑定与动画 | 13 |
+| `character-3d` | [3D 角色与固定镜头演出](docs/character-3d.md) | 22 |
 | `vfx-particles` | 动效与粒子特效 | 14 |
 | `cocos-creator` | Cocos Creator 编辑器与调试 | 14 |
 | `fairygui` | FairyGUI 编辑器与运行时 | 6 |
@@ -80,7 +84,7 @@ python scripts/bootstrap_demo.py --home data/skillman-home --repos-dir <克隆�
 | `canvas-dom-ui` | 单一 Canvas 的 DOM UI 转化 | 13 |
 | `unpack-decompile` | Three.js/Web、Unity、Cocos、UE、Godot 解包反编译 | 23 |
 | `game-paradigm` | 游戏开发范式 | 34 |
-| `game-motion` | 游戏动效 | 24 |
+| `game-motion` | 游戏动效 | 27 |
 | `game-feel` | 打击感调校 | 22 |
 | `ui-animation` | UI 动画 | 26 |
 | `transition-fx` | 转场特效 | 9 |
@@ -96,9 +100,10 @@ python skillman.py --home data/skillman-home list --direction unpack-decompile -
 python skillman.py --home data/skillman-home show local.fairygui-ui-design
 ```
 
+- [3D 工作流导入与使用](docs/character-3d.md)覆盖 Humanoit、PoseWear、Sleepy、GarmentCode、NeDO、ClothLab 3D、Three-Drape、Mixamo 和 VRM 等技术。Sleepy 商用需另获许可，图片、模型和动作按各自来源核对授权。
 - [Three.js 抖音小游戏](.opencode/skills/threejs-douyin-minigame/SKILL.md)（`local.threejs-douyin-minigame`）覆盖运行时移植、开发者工具验证和 CDN 发布。入口包和本地合计分别按 4 MB 和 20 MB 检查，缺少拆分数据时仅核对合计，远程包只放静态资源。离线校验需 Python 3.11+，实际上传使用本机 `cdn-upload` 共享服务。
 - **本地 fgui 技能**：`local.fairygui-ui-design`（源目录 `.opencode/skills/fgui-ui-design/`，从 `E:/p_one_more_pack/.../.opencode/skills/fgui-ui-design/` 同步；含 `references/` 与 XML 生成/校验脚本，以及 Window 弹窗、GList 列表推理、设计图元素定位与 `scripts/design_locator.py`。`SKILL.md` 的 name 为 `FairyGUI UI Design`，故 Skill Manager ID 为 `local.fairygui-ui-design`。更新后重新 `import .opencode/skills --namespace local` 即生成新版本，MCP `get_reference` 可读取新增引用）。
-- **MCP 与技能搭配**：每个技能返回 `mcp` 建议（如 `blender-mcp`、`meshy-mcp`、`funplay-cocos-mcp`、`kaohum-fairygui-mcp`、`playwright-mcp`）；按方向的 MCP 调研见 `docs/mcp-recommendations.md`（18 个主 MCP + 2 个辅助）。
+- **MCP 与技能搭配**：每个技能返回 `mcp` 建议（如 `blender-mcp`、`meshy-mcp`、`funplay-cocos-mcp`、`kaohum-fairygui-mcp`、`playwright-mcp`）；按方向的 MCP 调研见 `docs/mcp-recommendations.md`（20 个主 MCP + 2 个辅助）。
 - **评分口径**：0–100，S≥90 / A≥80 / B≥70 / C<70，综合来源热度（stars / skills.sh 安装量）、维护活跃度、许可证清晰度、与关注方向的贴合度和内容完整度；是**策展推荐分，不是效果实测分**。许可证标为 `UNKNOWN`/`custom` 的仅建议本地个人使用。
 - **复现**：`python scripts/build_curation.py --clones <克隆目录> --home data/skillman-home` 生成 `curated/*.json` 与 `docs/curated-catalog.md`；`python scripts/curate.py --home data/skillman-home` 按 `curated/sources.json` 的固定 commit 克隆/导入并应用标注（`skillman annotate --file curated/annotations.json` 可只更新标注）。
 
@@ -222,7 +227,7 @@ python skillman.py --home data/skillman-home eval --tasks evals/benchmark_tasks.
 - 许可不明的第三方技能仓库不导入；导入内容的许可证以来源记录为准，不随本仓库分发第三方正文。当前精选集中有 4 个无 LICENSE 仓库（`kevinbadi-blender`、`zpqq-skills`、`fairygui-automation`、`skill-fgui`）仅作本地个人参考并已在 `docs/curated-catalog.md` 标注。
 - 策展推荐分/关键词是本次按方向人工规则 + 热度信号给出的，不是长期实测质量分；同一方向内技能可能存在重叠（检索结果会给出 `alternatives` 与 `overlap_with`）。
 - 检索已做简繁归一化（OpenCC 繁→简单字表，`zhconv.py`）与最低相关度阈值 0.06；繁体/简体同义与长尾中文语义仍有限。
-- 更新 `scripts/curate.py` 会按 `curated/sources.json` 的固定 commit 重新克隆（约 45 个仓库）；离线环境需先提供 `--clones-dir` 克隆缓存。`data/` 不入 git，本地专用。
+- 更新 `scripts/curate.py` 会按 `curated/sources.json` 的固定 commit 重新克隆（48 个仓库）；离线环境需先提供 `--clones-dir` 克隆缓存。`data/` 不入 git，本地专用。
 
 ## 仓库结构
 
@@ -232,10 +237,10 @@ skillman.py                  # 免安装 launcher
 src/skill_manager/           # parser / registry / router / profiles / mcp_server / adapters / evaluator / cli / zhconv
 samples/skills/              # 18 个内置样本技能（含 sidecar 元数据与引用文件）
 samples/plans/               # 阶段计划示例
-curated/                     # sources.json（来源+commit+所选技能）/ annotations.json / mcp.json（16 方向、224 标注、18+2 MCP）
+curated/                     # sources.json（来源+commit+所选技能）/ annotations.json / mcp.json（17 方向、246 标注、20+2 MCP）
 scripts/                     # gen_samples.py / bootstrap_demo.py / build_curation.py / curate.py
 evals/                       # benchmark_tasks.jsonl / report.json
 experiments/p0/              # P0 最小 MCP 实验脚本与真实日志
-docs/                        # P0-research / ADR-0001 / MVP-plan / curated-catalog / mcp-recommendations / operations / harness-integration / acceptance-report / evidence
-tests/                       # unittest 自动化测试（40 项）
+docs/                        # P0-research / ADR-0001 / MVP-plan / character-3d / curated-catalog / mcp-recommendations / operations / harness-integration / acceptance-report / evidence
+tests/                       # unittest 自动化测试
 ```

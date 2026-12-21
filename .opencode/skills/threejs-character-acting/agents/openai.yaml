@@ -1,0 +1,3 @@
+interface:
+  display_name: "多人动作与道具接触"
+  short_description: "重定向 Mixamo 动作，编排手势、手脚 IK 与多角色道具交接"

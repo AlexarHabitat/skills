@@ -1,0 +1,63 @@
+{
+  "directions": [
+    "character-3d",
+    "rigging-animation",
+    "game-motion"
+  ],
+  "keywords": [
+    "VRM",
+    "three-vrm",
+    "TalkingHead",
+    "口型同步",
+    "眨眼",
+    "视线",
+    "ARKit",
+    "Oculus viseme",
+    "表情",
+    "弹簧骨"
+  ],
+  "triggers": [
+    "唇形同步和视线控制",
+    "人物说话口型",
+    "VRM 表情眨眼",
+    "多角色对话面部动画"
+  ],
+  "tags": [
+    "vrm",
+    "three-vrm",
+    "talkinghead",
+    "arkit",
+    "viseme",
+    "morph",
+    "lip-sync",
+    "表情",
+    "口型",
+    "视线",
+    "眨眼"
+  ],
+  "phases": [
+    "design",
+    "implementation",
+    "debug"
+  ],
+  "compatibility": {
+    "engines": [
+      "threejs"
+    ],
+    "renderer": [
+      "webgl2",
+      "webgpu"
+    ],
+    "platform": [
+      "browser"
+    ]
+  },
+  "recommendation": {
+    "score": 86,
+    "level": "A",
+    "reason": "核对实际面部通道，为语音、纯文字、多人切换和缺少形变的角色分别提供方案。"
+  },
+  "mcp": [
+    "chrome-devtools-mcp"
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "directions": [
+    "character-3d",
+    "ai-3d-generation"
+  ],
+  "keywords": [
+    "立绘转3D",
+    "Humanoit",
+    "PoseWear",
+    "Sleepy",
+    "角色卡",
+    "多视图",
+    "GLB",
+    "捏人"
+  ],
+  "triggers": [
+    "从 2D 立绘制作 3D 角色",
+    "角色一致性和三视图",
+    "Humanoit 游戏模型导出"
+  ],
+  "tags": [
+    "humanoit",
+    "posewear",
+    "sleepy",
+    "立绘",
+    "角色卡",
+    "建模",
+    "捏人",
+    "glb"
+  ],
+  "phases": [
+    "design",
+    "implementation",
+    "debug"
+  ],
+  "compatibility": {},
+  "recommendation": {
+    "score": 86,
+    "level": "A",
+    "reason": "从同机位参考对照到骨架、表情和衣装验收，区分预览与实际导出。"
+  },
+  "mcp": [
+    "humanoit-mcp",
+    "posewear-mcp"
+  ]
+}
