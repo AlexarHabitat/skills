@@ -1,0 +1,62 @@
+.stepLayout{display:grid;grid-template-columns:minmax(292px,31fr) minmax(0,69fr);gap:var(--gap);align-items:start}
+.stepRail{padding:18px 0 9px;overflow:hidden}
+.stepRail>header{padding:0 17px;margin-bottom:11px}
+.stepRail select{font-size:.86rem;padding:5px 31px 5px 10px;min-height:33px}
+.stepTabs{display:flex;gap:2px;border-bottom:1px solid var(--line);padding:0 12px;justify-content:space-between}
+.stepTabs button{font-size:.84rem;color:#72778d;border-bottom:2px solid transparent;padding:8px 3px 10px;white-space:nowrap}
+.stepTabs button.on{border-color:var(--accent);font-weight:600;color:#6545e5}
+.stepList{overflow:auto;max-height:clamp(414px,calc(100vh - 300px),835px);padding:10px 9px 0;scrollbar-width:thin;scrollbar-color:#dadce8 transparent;overscroll-behavior:contain}
+.stepRow{display:flex;width:100%;padding:13px 10px;align-items:center;gap:10px;justify-content:flex-start;border:1px solid transparent;border-radius:10px}
+.stepRow:hover,.milestones button:hover{background:#f5f6fc}
+.stepRow.selected{background:#f1efff;border-color:#e3ddff}
+.stepRow.selected b,.stepRow.selected .fraction{color:#5f44db}
+.stepRow b,.stepRow small{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stepRow b{font-size:.93rem}
+.stepRow small{margin-top:3px;color:#696f83}
+.fraction{font-weight:500;font-size:.8125rem;color:#797e91}
+.stepRow i.brandmark{width:32px;height:32px;font-size:.82rem}
+.stepDetail{display:grid;gap:var(--gap);min-width:0;grid-template-columns:minmax(0,1fr)}
+.stepCard{padding:0;overflow:hidden}
+.stepCard>header{margin:0;padding:20px 24px 17px}
+.stepCard .brandmark{width:34px;height:34px;font-size:.83rem;border-radius:10px}
+.stepCard>header b{font-size:1.06rem;overflow-wrap:anywhere}
+.stepCard .inline{min-width:0;flex-wrap:wrap}
+.milestones{background:#fafafe;border-block:1px solid #eceef6;display:flex;gap:5px;padding:10px 20px}
+.milestones button{position:relative;display:flex;flex:auto;gap:7px;padding:9px 4px;font-size:.875rem;border-radius:8px;color:#696f83}
+.milestones button.here{background:#ece8ff;color:#593add;font-weight:600}
+.milestones i{background:white;border:1px solid #d9dcea;border-radius:20px;display:grid;place-items:center;width:22px;height:22px;font-size:.79rem;font-style:normal}
+.milestones .complete i{background:#d6f5e9;color:#118867;border-color:transparent}
+.milestones .here i{background:var(--accent);border-color:transparent;color:white}
+.stepArea{padding:22px 26px 20px}
+.stepArea h2{font-size:1.37rem;margin:7px 0 8px}
+.stepArea p{font-size:.96rem;color:#505771}
+.memo{padding:10px 14px;background:#fff5e9;border-left:3px solid #f5b570;border-radius:6px;margin-top:15px;color:#794a24;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.9rem}
+.listlabel{margin:22px 0 13px}
+.listlabel h3{font-size:1rem}
+.listlabel h3 small{margin-left:7px;letter-spacing:.5px;font-size:.86rem;color:var(--accent)}
+.pieces{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:11px}
+.piece{display:flex;gap:10px;padding:12px 13px;align-items:center;background:#fafbfd;border:1px solid #e9ebf2;border-radius:9px;cursor:pointer;font-size:.93rem;color:#343b51;line-height:1.6;overflow-wrap:anywhere}
+.piece input{margin:0;flex:none;min-height:17px;height:17px;width:17px;accent-color:#119574;padding:0}
+.piece:hover{border-color:#aca0f4}
+.piece.prepared{background:#effaf6;border-color:#c9eee1;color:#167459}
+.stepActions{margin-top:22px;gap:14px}
+.stepFoot{padding:14px 25px;background:#fafbfe;border-top:1px solid var(--line);font-size:.9rem;display:flex;align-items:center;gap:17px;color:#717994}
+.stepFoot span{flex:none}
+.stepFoot .link{white-space:normal;overflow-wrap:anywhere;text-align:left}
+.btn.nextMini{padding:4px 9px;color:#684bef;border-color:#e2dcff;background:#f6f4ff;min-height:30px}
+.stepCard .stepActions .btn{min-height:41px;padding-inline:17px}
+@media(max-width:1180px){.stepArea{padding:19px 20px}.stepCard>header{padding:18px}.milestones{padding:9px 13px}.milestones button{font-size:.84rem}.stepLayout{grid-template-columns:288px minmax(0,1fr)}}
+@media(max-width:900px){.stepLayout{grid-template-columns:minmax(0,1fr)}.stepList{max-height:164px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.stepRail{padding:12px 0 6px}.stepRail>header{margin-bottom:5px}.stepTabs{justify-content:start;gap:17px}.stepTabs button{font-size:.875rem;padding-bottom:8px}.stepRow{padding:9px}.stepList .blank{grid-column:1/-1}}
+@media(max-width:580px){.stepList{display:block;max-height:142px}.stepArea{padding:16px}.stepCard>header{padding:15px 16px;gap:12px}.stepCard>header b{font-size:1rem}.stepCard .stepActions .btn{padding:9px 13px}.milestones button{flex-direction:column;gap:4px;font-size:.83rem}.milestones{padding:6px}.stepTabs{gap:4px;justify-content:space-between}.stepTabs button{font-size:.82rem}.stepArea h2{font-size:1.2rem}.pieces{grid-template-columns:minmax(0,1fr)}.piece{padding:10px 11px}.stepFoot{padding:13px 16px}.stepDetail .line{flex-wrap:nowrap}}
+.stepActions{margin:0;padding:0 26px 20px;background:#fff}
+@media(min-width:901px) and (max-height:805px){
+ .stepCard>header{padding:14px 19px}.milestones{padding:6px 15px}
+ .stepArea{padding:14px 20px 13px}.stepArea h2{margin:4px 0;font-size:1.23rem}.stepArea p{line-height:1.57;font-size:.92rem}
+ .stepActions{padding:0 20px 14px}.listlabel{margin:13px 0 9px}.pieces{gap:7px;margin-bottom:8px}
+ .piece{padding:9px 10px;font-size:.883rem}.stepFoot{padding:10px 20px}.stepCard .stepActions .btn{min-height:37px}
+ .nav{height:39px}nav label{padding-top:13px}.logo{min-height:62px;height:66px}
+ .sidefoot{padding:10px 0}
+}
+@media(max-width:900px){.stepActions{padding:0 16px 16px}.stepDetail{scroll-margin-top:12px}}
+
+
