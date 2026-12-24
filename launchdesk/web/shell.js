@@ -41,7 +41,7 @@ function render(){
  <div class="tools">${btn('find','搜索项目、平台…','search','quick','aria-label="全局搜索"')}<button class="round notification" data-do="tasks" aria-label="待办事项">${icon('bell',21)}${tasks.length?'<i></i>':''}</button>${btn('go:身份与收款','', 'user','round usericon','aria-label="身份与收款"')}</div></div>
  <main><div class="pagehead"><div class="inline"><h1>${titles[page]}</h1>${demo?btn('switch','演示数据','', 'tag purple sample','title="切换到我的工作区"'):''}</div><div class="tools">${actions[page]?.()||''}</div></div>
  ${sessionOnly?tip('此窗口禁用了持久存储，仅可试用演示。'):''}
- ${window.cfDesk?`<div class="cfbar"><strong>Cloudflare D1</strong><span id="cfUsage">读取中…</span><button id="cfRefresh">刷新</button><button id="cfUpload">上传项目 ZIP</button></div>`:""}${main()}</main></div>`
+ ${window.cfDesk?`<div class="cfbar"><strong>Cloudflare R2</strong><span id="cfUsage">读取中…</span><button id="cfRefresh">刷新</button><button id="cfUpload">上传项目 ZIP</button></div>`:""}${main()}</main></div>`
  if(page==='数据分析'||page==='总览')chartEvents()
  if(page==='下一步')stepReady()
  if(window.cfDesk){
@@ -49,7 +49,10 @@ function render(){
  const refresh=async()=>{
  try{
  const d=await api('storage'),mb=n=>(n/1048576).toFixed(2)+' MiB'
- label.textContent='本库占用 '+mb(d.databaseBytes)+' · '+d.packages+' 个包 / '+mb(d.packageBytes)
+ const gb=n=>(n/1e9).toFixed(2)+' GB'
+ label.textContent=(d.warning?'⚠ 已达 80% 用量提醒 · ':'')+d.packages+' 个包 · 已用 '+mb(d.packageBytes)+' · 中台剩余 '+gb(d.remainingBytes)+' / 10 GB · D1 '+mb(d.databaseBytes)
+ label.title='仅统计本桶实时占用。账户免费额度按月共享，操作次数单独计费。'
+ label.style.color=d.warning?'#a33d08':''
  }catch{label.textContent='暂时无法读取存储状态'}
  }
  $('#cfRefresh').onclick=refresh
@@ -80,5 +83,6 @@ function cover(p){
 }
 function pcell(p){return `<button class="pname" data-do="detail:${p.id}">${cover(p)}<span><b>${esc(p.name)}</b>${sub(p.type+' · v'+p.version)}</span></button>`}
 function barFilters(){return group(pick('project',[['','全部项目'],...pidList()],F.project),pick('platform',[['','全部平台'],...platformList()],F.platform))}
+
 
 

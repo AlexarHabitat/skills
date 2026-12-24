@@ -76,7 +76,8 @@ async function handle(request,env,store,html,monitors){
  return response({url:dest,hash,date:new Date(Date.now()+28800000).toISOString().slice(0,10)})
  }
  return err('无此操作',404)
- }catch(e){return err(/来源|信息源/.test(e.message)?e.message:'操作失败，请核对服务连接和数据格式',502)}
+ }catch(e){if(e.message==='R2_LIMIT')return err('超出中台 10 GB 存储上限，已停止上传',413);return err(/来源|信息源/.test(e.message)?e.message:'操作失败，请核对服务连接和数据格式',502)}
 }
 export {handle,readRSS}
+
 
